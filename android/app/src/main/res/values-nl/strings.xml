@@ -45,6 +45,7 @@
     <string name="home_button">Home-knop</string>
     <string name="home_ok">Klaar. De Home-knop op de afstandsbediening opent Launcher by Paker.</string>
     <string name="home_text">Stel dit scherm in als standaard om het met de Home-knop te openen. Staat de tv dat niet toe, kies dan ‘Toegankelijkheid’ en schakel daar Launcher by Paker in. De dienst reageert alleen op de Home-knop en op het openen van het oorspronkelijke startscherm. Hij leest het scherm niet en bewaart of verstuurt niets.\n\nHet oorspronkelijke startscherm blijft geïnstalleerd.</string>
+    <string name="home_refused">Deze tv houdt het eigen startscherm als standaard. Kies ‘Toegankelijkheid’ en schakel daar Launcher by Paker in, dan opent de Home-knop het.</string>
     <string name="home_default">Als standaard</string>
     <string name="home_access">Toegankelijkheid</string>
     <string name="home_key_desc">Laat de Home-knop Launcher by Paker openen. Reageert alleen op die knop en het oorspronkelijke startscherm. Leest het scherm niet, bewaart en verstuurt niets.</string>

@@ -45,6 +45,7 @@
     <string name="home_button">Ana ekran düğmesi</string>
     <string name="home_ok">Tamam. Kumandadaki ana ekran düğmesi Launcher by Paker’ı açar.</string>
     <string name="home_text">Ana ekran düğmesinin bu ekranı açması için onu varsayılan yapın. TV izin vermezse “Erişilebilirlik”i seçip Launcher by Paker’ı açın. Hizmet yalnızca ana ekran düğmesine ve özgün ana ekranın açılmasına tepki verir. Ekranı okumaz, hiçbir şey kaydetmez veya göndermez.\n\nÖzgün ana ekran yüklü kalır.</string>
+    <string name="home_refused">Bu TV kendi ana ekranını varsayılan olarak tutuyor. “Erişilebilirlik”i seçip orada Launcher by Paker’ı açın; ana ekran düğmesi onu açacaktır.</string>
     <string name="home_default">Varsayılan yap</string>
     <string name="home_access">Erişilebilirlik</string>
     <string name="home_key_desc">Ana ekran düğmesi Launcher by Paker’ı açar. Yalnızca bu düğmeye ve özgün ana ekrana tepki verir. Ekranı okumaz, hiçbir şey kaydetmez veya göndermez.</string>

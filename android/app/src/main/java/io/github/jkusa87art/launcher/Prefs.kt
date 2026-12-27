@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 
 class Prefs(c: Context) {
-    val sp: SharedPreferences = c.applicationContext.getSharedPreferences("launcher", Context.MODE_PRIVATE)
+    val sp: SharedPreferences = (c.applicationContext ?: c).getSharedPreferences("launcher", Context.MODE_PRIVATE)
 
     fun order(r: Row): List<String> = sp.getString("order.$r", "")!!.split('\n').filter { it.isNotEmpty() }
     fun order(r: Row, l: List<String>) = sp.edit().putString("order.$r", l.joinToString("\n")).apply()

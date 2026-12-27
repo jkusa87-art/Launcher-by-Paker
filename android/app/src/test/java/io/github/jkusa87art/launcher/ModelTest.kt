@@ -9,6 +9,7 @@ class ModelTest {
         assertEquals(Row.WATCH, Model.rowOf("io.github.jkusa87art.iptv", -1, false))
         assertEquals(Row.WATCH, Model.rowOf("com.netflix.ninja", -1, false))
         assertEquals(Row.WATCH, Model.rowOf("com.nieznana.telewizja", 2, false))
+        assertEquals(Row.TOOLS, Model.rowOf("com.google.android.tv.remote.service", -1, false))
         assertEquals(Row.TOOLS, Model.rowOf("io.github.jkusa87art.paker", -1, false))
         assertEquals(Row.TOOLS, Model.rowOf("com.nieznany.program", -1, false))
         assertEquals(Row.GAMES, Model.rowOf("com.jakas.gra", 0, false))

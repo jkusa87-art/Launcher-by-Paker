@@ -45,6 +45,7 @@
     <string name="home_button">Home-Taste</string>
     <string name="home_ok">Fertig. Die Home-Taste der Fernbedienung öffnet Launcher by Paker.</string>
     <string name="home_text">Damit die Home-Taste diesen Bildschirm öffnet, legen Sie ihn als Standard fest. Erlaubt der Fernseher das nicht, wählen Sie „Bedienungshilfen“ und schalten Sie dort Launcher by Paker ein. Der Dienst reagiert nur auf die Home-Taste und das Öffnen des werkseitigen Startbildschirms. Er liest den Bildschirm nicht und speichert oder sendet nichts.\n\nDer bisherige Startbildschirm bleibt installiert.</string>
+    <string name="home_refused">Dieser Fernseher behält seinen eigenen Startbildschirm als Standard. Wählen Sie „Bedienungshilfen“ und schalten Sie dort Launcher by Paker ein, dann öffnet ihn die Home-Taste.</string>
     <string name="home_default">Als Standard</string>
     <string name="home_access">Bedienungshilfen</string>
     <string name="home_key_desc">Lässt die Home-Taste Launcher by Paker öffnen. Reagiert nur auf die Home-Taste und den werkseitigen Startbildschirm. Liest den Bildschirm nicht, speichert und sendet nichts.</string>

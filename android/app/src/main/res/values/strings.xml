@@ -46,6 +46,7 @@
     <string name="home_button">Home button</string>
     <string name="home_ok">Done. The Home button on the remote opens Launcher by Paker.</string>
     <string name="home_text">To make the Home button open this screen, set it as the default. If the TV does not allow it, choose “Accessibility” and turn on Launcher by Paker there. The service reacts only to the Home button and to the TV’s own home screen opening. It does not read the screen, store or send anything.\n\nThe original home screen stays installed and you can go back at any time.</string>
+    <string name="home_refused">This TV keeps its own home screen as the default. Choose “Accessibility” and turn on Launcher by Paker there, then the Home button will open it.</string>
     <string name="home_default">Set as default</string>
     <string name="home_access">Accessibility</string>
     <string name="home_key_desc">Makes the Home button open Launcher by Paker. Reacts only to the Home button and to the TV’s own home screen opening. Does not read the screen, store or send anything.</string>

@@ -45,6 +45,7 @@
     <string name="home_button">Przycisk Home</string>
     <string name="home_ok">Gotowe. Przycisk Home na pilocie otwiera Launcher by Paker.</string>
     <string name="home_text">Żeby przycisk Home otwierał ten ekran, ustaw go jako domyślny. Jeśli telewizor na to nie pozwala, wybierz „Ułatwienia dostępu” i włącz tam Launcher by Paker. Usługa reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.\n\nPoprzedni ekran główny zostaje w telewizorze i zawsze możesz do niego wrócić.</string>
+    <string name="home_refused">Ten telewizor zostawia swój ekran główny jako domyślny. Wybierz „Ułatwienia dostępu” i włącz tam Launcher by Paker, wtedy przycisk Home będzie go otwierał.</string>
     <string name="home_default">Ustaw jako domyślny</string>
     <string name="home_access">Ułatwienia dostępu</string>
     <string name="home_key_desc">Dzięki tej usłudze przycisk Home otwiera Launcher by Paker. Reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.</string>

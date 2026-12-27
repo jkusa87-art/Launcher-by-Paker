@@ -13,12 +13,13 @@ object Model {
         "com.netflix.", "com.google.android.youtube", "com.hbo", "com.wbd.", "com.max.", "com.disney.", "com.amazon.amazonvideo", "com.amazon.avod",
         "com.skyshowtime", "com.canal", "com.apple.atve", "pl.tvn", "pl.redge", "pl.tvp", "pl.cyfrowypolsat", "pl.polsat", "pl.onet.vod", "com.rakuten", "com.viaplay",
         "com.cda", "pl.cda", "ar.tvplayer", "org.xbmc", "org.videolan", "com.plexapp", "org.jellyfin", "tv.emby", "com.stremio", "tv.twitch", "com.dazn", "com.eurosport",
-        "com.spotify", "com.google.android.apps.youtube.music", "deezer.android", "com.aspiro.tidal", "tunein.", "com.google.android.videos", "com.google.android.tv",
+        "com.spotify", "com.google.android.apps.youtube.music", "deezer.android", "com.aspiro.tidal", "tunein.", "com.google.android.videos",
         "com.mxtech", "com.brouken", "is.xyz.mpv", "com.nathnetwork", "com.gse", "com.plus", "pl.play", "com.orange.pl", "com.vectra", "com.mubi", "com.crunchyroll", "com.bbc", "uk.co.bbc", "de.zdf", "de.ard", "tv.arte", "tv.pluto", "com.tubitv")
     private val TOOLS = listOf("io.github.jkusa87art.pakermenedzer", PAKER, "pl.paker.", "com.android.vending")
 
     /** category: ApplicationInfo.category (0 gra, 1 dźwięk, 2 wideo), -1 gdy nieznana. */
     fun rowOf(pkg: String, category: Int, isGame: Boolean): Row = when {
+        pkg == "com.google.android.tv" -> Row.WATCH // Kanały na żywo
         WATCH.any { pkg.startsWith(it) } -> Row.WATCH
         pkg.startsWith(PAKER) -> Row.TOOLS
         category == 0 || isGame -> Row.GAMES

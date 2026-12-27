@@ -87,6 +87,16 @@ class HomeActivity : Activity() {
     fun px(v: Int) = (v * d).toInt()
     private fun text(size: Float, col: Int) = TextView(this).apply { setTextColor(col); textSize = size; setShadowLayer(6f, 0f, 1f, 0xCC000000.toInt()); gravity = Gravity.END }
 
+    @Deprecated("Deprecated in Java") override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        if (code == 1 && !isHome(this)) Dialogs.homeButton(this, true) // telewizor nie pozwolił: proponujemy drugi sposób
+    }
+
+    /** Tylko do zrzutów ekranu w wersji debug. */
+    override fun attachBaseContext(c: Context) {
+        val l = if (BuildConfig.DEBUG) Prefs(c).sp.getString("lang", null) else null
+        super.attachBaseContext(if (l == null) c else { Locale.setDefault(Locale(l)); c.createConfigurationContext(android.content.res.Configuration(c.resources.configuration).apply { setLocale(Locale(l)) }) })
+    }
+
     override fun onStart() {
         super.onStart()
         HomeKey.visiting = false

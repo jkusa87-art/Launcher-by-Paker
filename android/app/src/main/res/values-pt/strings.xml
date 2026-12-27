@@ -45,6 +45,7 @@
     <string name="home_button">Botão Início</string>
     <string name="home_ok">Pronto. O botão Início do controle abre o Launcher by Paker.</string>
     <string name="home_text">Para que o botão Início abra esta tela, defina-a como padrão. Se a TV não permitir, escolha “Acessibilidade” e ative lá o Launcher by Paker. O serviço reage apenas ao botão Início e à abertura da tela inicial original. Não lê a tela, não guarda nem envia nada.\n\nA tela inicial original continua instalada.</string>
+    <string name="home_refused">Esta TV mantém a própria tela inicial como padrão. Escolha “Acessibilidade” e ative lá o Launcher by Paker; assim o botão Início vai abri-lo.</string>
     <string name="home_default">Definir como padrão</string>
     <string name="home_access">Acessibilidade</string>
     <string name="home_key_desc">Faz o botão Início abrir o Launcher by Paker. Reage apenas a esse botão e à tela inicial original. Não lê a tela, não guarda nem envia nada.</string>

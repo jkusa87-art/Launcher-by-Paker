@@ -64,12 +64,15 @@ object Dialogs {
     }
 
     /** Dwa sposoby na przycisk Home: zwykły (ekran główny Androida) i przez usługę ułatwień dostępu, gdy telewizor nie pozwala na pierwszy. */
-    fun homeButton(a: HomeActivity) {
+    fun homeButton(a: HomeActivity, refused: Boolean = false) {
         val home = HomeActivity.isHome(a); val key = HomeKey.enabled(a)
         val b = AlertDialog.Builder(a).setTitle(R.string.home_button)
         if (home || key) b.setMessage(R.string.home_ok).setPositiveButton(android.R.string.ok, null)
-        else b.setMessage(R.string.home_text).setPositiveButton(R.string.home_default) { _, _ -> askDefault(a) }.setNegativeButton(R.string.later, null)
-        if (!home) b.setNeutralButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        else if (refused) {
+            b.setMessage(R.string.home_refused).setPositiveButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }.setNegativeButton(R.string.later, null).show()
+            return
+        } else b.setMessage(R.string.home_text).setPositiveButton(R.string.home_default) { _, _ -> askDefault(a) }.setNegativeButton(R.string.later, null)
+        if (!home && !key) b.setNeutralButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         b.show()
     }
 
@@ -82,6 +85,6 @@ object Dialogs {
                 if (runCatching { a.startActivityForResult(i, 1) }.isSuccess) return
             }
         }
-        if (runCatching { a.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }.isFailure) a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        if (runCatching { a.startActivityForResult(Intent(Settings.ACTION_HOME_SETTINGS), 1) }.isFailure) homeButton(a, true)
     }
 }

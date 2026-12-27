@@ -99,10 +99,12 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         if (now - prefs.sp.getLong("tried", 0) in 0..600_000L && have.isNotEmpty()) return
         prefs.sp.edit().putLong("tried", now).apply()
         val names = Commons.CATEGORIES.flatMap { Commons.titles(get("${Commons.API}&list=categorymembers&cmtype=file&cmlimit=500&cmtitle=" + Uri.encode("Category:$it"))) }.distinct().shuffled().take(24)
+        Log.i("Launcher", "tapety: ${names.size} propozycji")
         if (names.isEmpty()) return
         val width = if (low) 1280 else 1920
         val had = have.map { it.file }.toSet()
         val fresh = Commons.photos(get("${Commons.API}&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&iiurlwidth=$width&titles=" + Uri.encode(names.joinToString("|")))).filter { it.file !in had }
+        Log.i("Launcher", "tapety: ${fresh.size} pasuje")
         var need = if (have.size < KEEP) KEEP - have.size else 4
         for (p in fresh) {
             if (need <= 0) break

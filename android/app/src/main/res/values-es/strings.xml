@@ -45,6 +45,7 @@
     <string name="home_button">Botón Inicio</string>
     <string name="home_ok">Listo. El botón Inicio del mando abre Launcher by Paker.</string>
     <string name="home_text">Para que el botón Inicio abra esta pantalla, establécela como predeterminada. Si el televisor no lo permite, elige «Accesibilidad» y activa allí Launcher by Paker. El servicio solo reacciona al botón Inicio y a la apertura del inicio original. No lee la pantalla, ni guarda ni envía nada.\n\nEl inicio original sigue instalado.</string>
+    <string name="home_refused">Este televisor mantiene su propio inicio como predeterminado. Elige «Accesibilidad» y activa allí Launcher by Paker; así el botón Inicio lo abrirá.</string>
     <string name="home_default">Predeterminar</string>
     <string name="home_access">Accesibilidad</string>
     <string name="home_key_desc">Hace que el botón Inicio abra Launcher by Paker. Solo reacciona a ese botón y al inicio original. No lee la pantalla, ni guarda ni envía nada.</string>

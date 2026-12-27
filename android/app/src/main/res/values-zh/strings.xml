@@ -45,6 +45,7 @@
     <string name="home_button">主页键</string>
     <string name="home_ok">完成。遥控器的主页键会打开 Launcher by Paker。</string>
     <string name="home_text">要让主页键打开此屏幕，请将其设为默认。如果电视不允许，请选择“无障碍”并在其中启用 Launcher by Paker。该服务只响应主页键和原主屏幕的打开，不读取屏幕内容，也不保存或发送任何信息。\n\n原主屏幕会保留，可随时返回。</string>
+    <string name="home_refused">此电视保留自己的主屏幕为默认。请选择“无障碍”并在其中启用 Launcher by Paker，之后主页键就会打开它。</string>
     <string name="home_default">设为默认</string>
     <string name="home_access">无障碍</string>
     <string name="home_key_desc">让主页键打开 Launcher by Paker。只响应主页键和原主屏幕，不读取屏幕，不保存或发送任何信息。</string>

@@ -25,7 +25,7 @@ class Item(
 }
 
 object Items {
-    private val SKIP = setOf("com.android.tv.settings", "com.android.settings", "com.google.android.apps.tv.launcherx", "com.google.android.tvlauncher")
+    private val SKIP = setOf("com.android.tv.settings", "com.android.settings", "com.google.android.apps.tv.launcherx", "com.google.android.tvlauncher", "com.google.android.tv.remote.service")
 
     /** Wszystkie aplikacje podzielone na rzędy. Wołane w tle. */
     @Suppress("DEPRECATION")

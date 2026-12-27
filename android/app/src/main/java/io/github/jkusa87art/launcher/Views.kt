@@ -85,12 +85,12 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
     override fun getAccessibilityClassName(): CharSequence = "android.widget.Button"
 }
 
-/** Wybrany rząd trzyma się środka ekranu, a nie krawędzi. */
+/** Przewija dopiero, gdy wybrany rząd jest nisko: na starcie zegar zostaje cały. */
 class Rows(c: Context) : ScrollView(c) {
     init { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; clipToPadding = false; overScrollMode = OVER_SCROLL_NEVER }
     override fun computeScrollDeltaToGetChildRectOnScreen(r: Rect): Int {
         val max = (getChildAt(0)?.height ?: 0) + paddingTop + paddingBottom - height
-        return (r.centerY() + paddingTop - height * 11 / 20).coerceIn(0, maxOf(0, max)) - scrollY
+        return (r.centerY() + paddingTop - height * 2 / 3).coerceIn(0, maxOf(0, max)) - scrollY
     }
 }
 

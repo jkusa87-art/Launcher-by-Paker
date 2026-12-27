@@ -45,6 +45,7 @@
     <string name="home_button">Tasto Home</string>
     <string name="home_ok">Fatto. Il tasto Home del telecomando apre Launcher by Paker.</string>
     <string name="home_text">Per far aprire questa schermata dal tasto Home, impostala come predefinita. Se il televisore non lo permette, scegli «Accessibilità» e attiva lì Launcher by Paker. Il servizio reagisce solo al tasto Home e all’apertura della Home originale. Non legge lo schermo, non salva e non invia nulla.\n\nLa Home originale resta installata.</string>
+    <string name="home_refused">Questo televisore mantiene la propria Home come predefinita. Scegli «Accessibilità» e attiva lì Launcher by Paker: il tasto Home lo aprirà.</string>
     <string name="home_default">Imposta predefinita</string>
     <string name="home_access">Accessibilità</string>
     <string name="home_key_desc">Il tasto Home apre Launcher by Paker. Reagisce solo a quel tasto e alla Home originale. Non legge lo schermo, non salva e non invia nulla.</string>

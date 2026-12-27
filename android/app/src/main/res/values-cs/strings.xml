@@ -45,6 +45,7 @@
     <string name="home_button">Tlačítko Home</string>
     <string name="home_ok">Hotovo. Tlačítko Home na ovladači otevírá Launcher by Paker.</string>
     <string name="home_text">Aby tlačítko Home otevíralo tuto obrazovku, nastavte ji jako výchozí. Pokud to televize nedovolí, zvolte „Usnadnění“ a zapněte tam Launcher by Paker. Služba reaguje jen na tlačítko Home a na otevření původní domovské obrazovky. Nečte obrazovku, nic neukládá ani neodesílá.\n\nPůvodní domovská obrazovka zůstane nainstalovaná.</string>
+    <string name="home_refused">Tato televize ponechává jako výchozí vlastní domovskou obrazovku. Zvolte „Usnadnění“ a zapněte tam Launcher by Paker, tlačítko Home ho pak otevře.</string>
     <string name="home_default">Nastavit jako výchozí</string>
     <string name="home_access">Usnadnění</string>
     <string name="home_key_desc">Tlačítko Home otevře Launcher by Paker. Reaguje jen na toto tlačítko a na původní domovskou obrazovku. Nečte obrazovku, nic neukládá ani neodesílá.</string>

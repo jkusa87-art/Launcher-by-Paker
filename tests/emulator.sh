@@ -9,12 +9,16 @@ adb shell settings put global hide_error_dialogs 1
 echo "Android $(adb shell getprop ro.build.version.release), $(adb shell wm size)"
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell "settings put system time_12_24 24"; adb logcat -c
+echo "--- źródło tapet"; UA="LauncherByPaker/test (https://pakersoft.com; pakersoft@gmail.com)"; Q="https://commons.wikimedia.org/w/api.php?format=json&action=query"
+curl -s -A "$UA" "$Q&list=categorymembers&cmtype=file&cmlimit=3&cmtitle=Category%3AFeatured%20pictures%20of%20landscapes" | head -c 500; echo
+curl -s -A "$UA" "$Q&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&iiurlwidth=1920&titles=File%3AHvannhagi%209.jpg" | head -c 1200; echo; adb shell ping -c1 -W3 commons.wikimedia.org | tail -3
 echo "--- widok z przykładowymi wejściami (tylko wersja debug)"
 adb shell am start -W -n $P/.HomeActivity --ez demo true; sleep 4; shot 1-pierwsze-uruchomienie
-key KEYCODE_BACK; sleep 1
+key KEYCODE_DPAD_CENTER; sleep 3; shot 1b-domyslny; echo "po Ustaw jako domyślny: $(top)"; key KEYCODE_BACK; sleep 1; shot 1c-odmowa; key KEYCODE_BACK; sleep 1; echo "dalej: $(top)"
+adb shell am force-stop $P; adb shell "run-as $P sed -i 's#</map>#<string name=\"lang\">pl</string></map>#' shared_prefs/launcher.xml"; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2
 for i in $(seq 40); do n=$(adb shell run-as $P ls files/wall 2>/dev/null | grep -c '^p.*jpg'); [ "$n" -ge 2 ] && break; sleep 3; done
 [ "${n:-0}" -ge 1 ] && ok "tapety z internetu: $n" || no "tapety się nie pobrały"
-sleep 2; shot 2-start
+adb logcat -d -s Launcher | tail -8; adb shell run-as $P ls -la files/wall; sleep 2; shot 2-start; key KEYCODE_DPAD_UP KEYCODE_MENU KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_CENTER; key KEYCODE_DPAD_DOWN; sleep 3; shot 2b-nastepna-tapeta
 key KEYCODE_DPAD_UP; shot 3-wejscia; key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT; shot 4-wejscia-prawo
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 5-dol
 key KEYCODE_MENU; sleep 1; shot 6-ustawienia; key KEYCODE_BACK
@@ -41,7 +45,7 @@ fi
 adb shell settings put secure enabled_accessibility_services '""'; sleep 1
 echo "--- przycisk Home jako ekran domyślny"
 adb shell cmd package set-home-activity $P/.HomeActivity; adb shell am start -a android.settings.SETTINGS > /dev/null; sleep 3; key KEYCODE_HOME; sleep 3
-top | grep -q $P && ok "Home otwiera launcher (domyślny)" || no "Home domyślny: $(top)"
+top | grep -q $P && ok "Home otwiera launcher (domyślny)" || echo "INFO ten telewizor nie pozwala zmienić domyślnego: $(top)"
 adb logcat -d | grep -E 'FATAL EXCEPTION|ANR in '"$P" -A12 | grep -B2 -A12 $P && no "awaria w logu" || ok "bez awarii"
 adb logcat -d -s Launcher | tail -5
 exit $bad

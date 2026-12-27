@@ -45,6 +45,7 @@
     <string name="home_button">Bouton Accueil</string>
     <string name="home_ok">C’est fait. Le bouton Accueil de la télécommande ouvre Launcher by Paker.</string>
     <string name="home_text">Pour que le bouton Accueil ouvre cet écran, définissez-le par défaut. Si le téléviseur ne le permet pas, choisissez « Accessibilité » et activez-y Launcher by Paker. Le service réagit seulement au bouton Accueil et à l’ouverture de l’accueil d’origine. Il ne lit pas l’écran, n’enregistre et n’envoie rien.\n\nL’accueil d’origine reste installé.</string>
+    <string name="home_refused">Ce téléviseur garde son propre accueil par défaut. Choisissez « Accessibilité » et activez-y Launcher by Paker : le bouton Accueil l’ouvrira.</string>
     <string name="home_default">Définir par défaut</string>
     <string name="home_access">Accessibilité</string>
     <string name="home_key_desc">Le bouton Accueil ouvre Launcher by Paker. Réagit seulement à ce bouton et à l’accueil d’origine. Ne lit pas l’écran, n’enregistre et n’envoie rien.</string>
