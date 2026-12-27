@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Видеовходы</string>
+    <string name="row_watch">Просмотр и музыка</string>
+    <string name="row_tools">Инструменты</string>
+    <string name="row_games">Игры</string>
+    <string name="row_settings">Настройки</string>
+    <string name="tuner">Телеканалы</string>
+    <string name="all_inputs">Все источники</string>
+    <string name="tv_settings">Настройки ТВ</string>
+    <string name="network">Сеть</string>
+    <string name="app_list">Управление приложениями</string>
+    <string name="launcher_settings">Настройки лаунчера</string>
+    <string name="stock_home">Прежний главный экран</string>
+    <string name="more_paker">Больше от Paker</string>
+    <string name="offline">Нет интернета</string>
+    <string name="cannot_open">Этот телевизор не позволяет открыть это отсюда.</string>
+    <string name="open">Открыть</string>
+    <string name="move_left">Сдвинуть влево</string>
+    <string name="move_first">В начало</string>
+    <string name="move_right">Сдвинуть вправо</string>
+    <string name="move_to">Переместить в: %1$s</string>
+    <string name="hide">Скрыть</string>
+    <string name="app_info">О приложении</string>
+    <string name="uninstall">Удалить</string>
+    <string name="wallpaper">Обои</string>
+    <string name="wall_photos">Фото пейзажей (интернет)</string>
+    <string name="wall_drawn">Рисунки Paker (офлайн)</string>
+    <string name="wall_black">Однотонный тёмный фон</string>
+    <string name="wall_every">Менять обои каждые</string>
+    <string name="wall_next">Следующие обои</string>
+    <string name="min_5">5 мин</string>
+    <string name="min_15">15 мин</string>
+    <string name="hour_1">1 ч</string>
+    <string name="day_1">24 ч</string>
+    <string name="tile_size">Размер плиток</string>
+    <string name="small">Маленький</string>
+    <string name="medium">Средний</string>
+    <string name="large">Большой</string>
+    <string name="hidden">Скрытые приложения</string>
+    <string name="hidden_pick">Выберите приложение, чтобы снова показать</string>
+    <string name="reset">Восстановить вид по умолчанию</string>
+    <string name="reset_ask">Порядок, перемещённые и скрытые приложения вернутся к исходным. Ни одно приложение не будет удалено.</string>
+    <string name="home_button">Кнопка Home</string>
+    <string name="home_ok">Готово. Кнопка Home на пульте открывает Launcher by Paker.</string>
+    <string name="home_text">Чтобы кнопка Home открывала этот экран, сделайте его экраном по умолчанию. Если телевизор не разрешает, выберите «Спец. возможности» и включите там Launcher by Paker. Служба реагирует только на кнопку Home и открытие заводского главного экрана. Она не читает экран, ничего не сохраняет и не отправляет.\n\nПрежний главный экран остаётся установленным.</string>
+    <string name="home_default">По умолчанию</string>
+    <string name="home_access">Спец. возможности</string>
+    <string name="home_key_desc">Кнопка Home открывает Launcher by Paker. Реагирует только на эту кнопку и заводской главный экран. Не читает экран, ничего не сохраняет и не отправляет.</string>
+    <string name="later">Позже</string>
+    <string name="about">О программе</string>
+    <string name="about_text">Лёгкий и быстрый главный экран для Android TV (тестовая версия). Без рекламы, аккаунта и слежки.\n\nФото: Wikimedia Commons, автор и лицензия указаны на экране.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

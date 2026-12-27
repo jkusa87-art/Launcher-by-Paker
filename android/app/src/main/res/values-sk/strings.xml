@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Obrazové vstupy</string>
+    <string name="row_watch">Sledovanie a hudba</string>
+    <string name="row_tools">Nástroje</string>
+    <string name="row_games">Hry</string>
+    <string name="row_settings">Nastavenia</string>
+    <string name="tuner">TV kanály</string>
+    <string name="all_inputs">Všetky zdroje</string>
+    <string name="tv_settings">Nastavenia televízora</string>
+    <string name="network">Sieť</string>
+    <string name="app_list">Správa aplikácií</string>
+    <string name="launcher_settings">Nastavenia launchera</string>
+    <string name="stock_home">Pôvodná domovská obrazovka</string>
+    <string name="more_paker">Viac od Paker</string>
+    <string name="offline">Bez internetu</string>
+    <string name="cannot_open">Tento televízor to odtiaľto otvoriť nedovolí.</string>
+    <string name="open">Otvoriť</string>
+    <string name="move_left">Posunúť vľavo</string>
+    <string name="move_first">Presunúť na začiatok</string>
+    <string name="move_right">Posunúť vpravo</string>
+    <string name="move_to">Presunúť do: %1$s</string>
+    <string name="hide">Skryť</string>
+    <string name="app_info">Informácie o aplikácii</string>
+    <string name="uninstall">Odinštalovať</string>
+    <string name="wallpaper">Tapeta</string>
+    <string name="wall_photos">Fotky krajiny (internet)</string>
+    <string name="wall_drawn">Kresby Paker (offline)</string>
+    <string name="wall_black">Jednoliate tmavé pozadie</string>
+    <string name="wall_every">Meniť tapetu každých</string>
+    <string name="wall_next">Ďalšia tapeta</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 h</string>
+    <string name="day_1">24 h</string>
+    <string name="tile_size">Veľkosť dlaždíc</string>
+    <string name="small">Malá</string>
+    <string name="medium">Stredná</string>
+    <string name="large">Veľká</string>
+    <string name="hidden">Skryté aplikácie</string>
+    <string name="hidden_pick">Vyberte aplikáciu, ktorú chcete znova zobraziť</string>
+    <string name="reset">Obnoviť predvolené rozloženie</string>
+    <string name="reset_ask">Poradie, presunuté a skryté aplikácie sa vrátia do predvoleného stavu. Žiadna aplikácia sa neodinštaluje.</string>
+    <string name="home_button">Tlačidlo Home</string>
+    <string name="home_ok">Hotovo. Tlačidlo Home na ovládači otvára Launcher by Paker.</string>
+    <string name="home_text">Aby tlačidlo Home otváralo túto obrazovku, nastavte ju ako predvolenú. Ak to televízor nedovolí, zvoľte „Dostupnosť“ a zapnite tam Launcher by Paker. Služba reaguje len na tlačidlo Home a na otvorenie pôvodnej domovskej obrazovky. Nečíta obrazovku, nič neukladá ani neodosiela.\n\nPôvodná domovská obrazovka zostane nainštalovaná.</string>
+    <string name="home_default">Nastaviť ako predvolenú</string>
+    <string name="home_access">Dostupnosť</string>
+    <string name="home_key_desc">Tlačidlo Home otvorí Launcher by Paker. Reaguje len na toto tlačidlo a na pôvodnú domovskú obrazovku. Nečíta obrazovku, nič neukladá ani neodosiela.</string>
+    <string name="later">Neskôr</string>
+    <string name="about">O aplikácii</string>
+    <string name="about_text">Ľahká a rýchla domovská obrazovka pre Android TV (testovacia verzia). Bez reklám, účtu a sledovania.\n\nFotky: Wikimedia Commons, autor a licencia sú na obrazovke.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

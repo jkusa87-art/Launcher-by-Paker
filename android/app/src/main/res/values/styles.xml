@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Home" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:colorAccent">@color/orange</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:alertDialogTheme">@style/Box</item>
+    </style>
+    <style name="Box" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/orange</item>
+        <item name="android:colorBackground">#17233B</item>
+        <item name="android:colorControlHighlight">#66F08A24</item>
+    </style>
+    <color name="navy">#0E1626</color>
+    <color name="orange">#F08A24</color>
+</resources>

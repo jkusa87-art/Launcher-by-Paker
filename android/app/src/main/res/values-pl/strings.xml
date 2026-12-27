@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Wejścia obrazu</string>
+    <string name="row_watch">Oglądanie i muzyka</string>
+    <string name="row_tools">Narzędzia</string>
+    <string name="row_games">Gry</string>
+    <string name="row_settings">Ustawienia</string>
+    <string name="tuner">Kanały TV</string>
+    <string name="all_inputs">Wszystkie źródła</string>
+    <string name="tv_settings">Ustawienia telewizora</string>
+    <string name="network">Sieć i Wi-Fi</string>
+    <string name="app_list">Lista aplikacji</string>
+    <string name="launcher_settings">Ustawienia launchera</string>
+    <string name="stock_home">Poprzedni ekran główny</string>
+    <string name="more_paker">Więcej od Paker</string>
+    <string name="offline">Brak internetu</string>
+    <string name="cannot_open">Ten telewizor nie pozwala otworzyć tego z tego miejsca.</string>
+    <string name="open">Otwórz</string>
+    <string name="move_left">Przesuń w lewo</string>
+    <string name="move_first">Przenieś na początek</string>
+    <string name="move_right">Przesuń w prawo</string>
+    <string name="move_to">Przenieś do: %1$s</string>
+    <string name="hide">Ukryj</string>
+    <string name="app_info">Informacje o aplikacji</string>
+    <string name="uninstall">Odinstaluj</string>
+    <string name="wallpaper">Tapeta</string>
+    <string name="wall_photos">Zdjęcia krajobrazów (z internetu)</string>
+    <string name="wall_drawn">Rysunki Paker (bez internetu)</string>
+    <string name="wall_black">Jednolite ciemne tło</string>
+    <string name="wall_every">Zmiana tapety co</string>
+    <string name="wall_next">Następna tapeta teraz</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 godz.</string>
+    <string name="day_1">24 godz.</string>
+    <string name="tile_size">Wielkość kafelków</string>
+    <string name="small">Małe</string>
+    <string name="medium">Średnie</string>
+    <string name="large">Duże</string>
+    <string name="hidden">Ukryte aplikacje</string>
+    <string name="hidden_pick">Wybierz aplikację, którą chcesz znowu widzieć</string>
+    <string name="reset">Przywróć domyślny układ</string>
+    <string name="reset_ask">Kolejność oraz przeniesione i ukryte aplikacje wrócą do ustawień początkowych. Żadna aplikacja nie zostanie odinstalowana.</string>
+    <string name="home_button">Przycisk Home</string>
+    <string name="home_ok">Gotowe. Przycisk Home na pilocie otwiera Launcher by Paker.</string>
+    <string name="home_text">Żeby przycisk Home otwierał ten ekran, ustaw go jako domyślny. Jeśli telewizor na to nie pozwala, wybierz „Ułatwienia dostępu” i włącz tam Launcher by Paker. Usługa reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.\n\nPoprzedni ekran główny zostaje w telewizorze i zawsze możesz do niego wrócić.</string>
+    <string name="home_default">Ustaw jako domyślny</string>
+    <string name="home_access">Ułatwienia dostępu</string>
+    <string name="home_key_desc">Dzięki tej usłudze przycisk Home otwiera Launcher by Paker. Reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.</string>
+    <string name="later">Później</string>
+    <string name="about">O programie</string>
+    <string name="about_text">Lekki i szybki ekran główny na telewizor z Androidem (wersja testowa). Bez reklam, bez konta i bez śledzenia.\n\nZdjęcia: Wikimedia Commons, autor i licencja są podane na ekranie.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

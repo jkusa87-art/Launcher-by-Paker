@@ -1,0 +1,108 @@
+package io.github.jkusa87art.launcher
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Outline
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
+import android.text.TextUtils
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.widget.HorizontalScrollView
+import android.widget.ScrollView
+
+const val ORANGE = 0xFFF08A24.toInt()
+
+/** Kafelek rysowany w całości jednym widokiem: na słabym telewizorze to dużo taniej niż kilka widoków na kafelek. */
+@Suppress("DEPRECATION")
+class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
+    private val d = resources.displayMetrics.density
+    private val r = 9 * d
+    private val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 13 * d; isFakeBoldText = true }
+    private val sub = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC3CEDF.toInt(); textSize = 11 * d }
+    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3 * d; color = ORANGE }
+    private val pic = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val glyph = if (item.icon != 0) c.getDrawable(item.icon)?.mutate() else null
+    private val box = RectF()
+    private var text: StaticLayout? = null
+
+    init {
+        isFocusable = true; isClickable = true; isLongClickable = true
+        if (android.os.Build.VERSION.SDK_INT >= 26) defaultFocusHighlightEnabled = false
+        contentDescription = if (item.sub.isEmpty()) item.title else "${item.title}, ${item.sub}"
+        outlineProvider = object : ViewOutlineProvider() { override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, r) }
+        clipToOutline = true
+        if (item.dim) alpha = .6f
+    }
+
+    override fun onFocusChanged(on: Boolean, dir: Int, from: Rect?) {
+        super.onFocusChanged(on, dir, from)
+        val s = if (on) 1.09f else 1f
+        animate().scaleX(s).scaleY(s).setDuration(110).start()
+        translationZ = if (on) 6 * d else 0f
+        invalidate()
+    }
+
+    private fun lay(w: Int): StaticLayout {
+        text?.let { if (it.width == w) return it }
+        // najwyżej dwa wiersze, reszta skrócona wielokropkiem
+        val lines = if (item.sub.isEmpty()) 2 else 1
+        val s = StaticLayout.Builder.obtain(item.title, 0, item.title.length, name, w).setMaxLines(lines).setEllipsize(TextUtils.TruncateAt.END).setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
+        text = s
+        return s
+    }
+
+    override fun onDraw(c: Canvas) {
+        val art = item.art
+        val h = height.toFloat()
+        c.drawColor(if (isFocused) 0xF2283A5E.toInt() else 0xD917233B.toInt())
+        if (art != null && item.wide) {
+            box.set(0f, 0f, width.toFloat(), h); c.drawBitmap(art, null, box, pic)
+        } else {
+            val s = (if (small) 26 else 40) * d
+            val x = 11 * d
+            if (art != null) { box.set(x, (h - s) / 2, x + s, (h + s) / 2); c.drawBitmap(art, null, box, pic) }
+            glyph?.let { it.setTint(if (isFocused) ORANGE else Color.WHITE); it.setBounds(x.toInt(), ((h - s) / 2).toInt(), (x + s).toInt(), ((h + s) / 2).toInt()); it.draw(c) }
+            val tx = x + s + 9 * d
+            val w = (width - tx - 8 * d).toInt()
+            if (w > 0) {
+                val t = lay(w)
+                val all = t.height + if (item.sub.isEmpty()) 0f else 15 * d
+                c.save(); c.translate(tx, (h - all) / 2); t.draw(c)
+                if (item.sub.isNotEmpty()) c.drawText(TextUtils.ellipsize(item.sub, sub, w.toFloat(), TextUtils.TruncateAt.END).toString(), 0f, t.height + 11 * d, sub)
+                c.restore()
+            }
+        }
+        if (isFocused) { val i = ring.strokeWidth / 2; c.drawRoundRect(i, i, width - i, h - i, r - i, r - i, ring) }
+    }
+
+    override fun getAccessibilityClassName(): CharSequence = "android.widget.Button"
+}
+
+/** Wybrany rząd trzyma się środka ekranu, a nie krawędzi. */
+class Rows(c: Context) : ScrollView(c) {
+    init { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; clipToPadding = false; overScrollMode = OVER_SCROLL_NEVER }
+    override fun computeScrollDeltaToGetChildRectOnScreen(r: Rect): Int {
+        val max = (getChildAt(0)?.height ?: 0) + paddingTop + paddingBottom - height
+        return (r.centerY() + paddingTop - height * 11 / 20).coerceIn(0, maxOf(0, max)) - scrollY
+    }
+}
+
+class Strip(c: Context) : HorizontalScrollView(c) {
+    init { isHorizontalScrollBarEnabled = false; isFocusable = false; clipChildren = false; clipToPadding = false; overScrollMode = OVER_SCROLL_NEVER }
+    override fun computeScrollDeltaToGetChildRectOnScreen(r: Rect): Int {
+        val max = (getChildAt(0)?.width ?: 0) + paddingLeft + paddingRight - width
+        return (r.centerX() + paddingLeft - width / 2).coerceIn(0, maxOf(0, max)) - scrollX
+    }
+}
+
+fun ViewGroup.add(v: View, w: Int, h: Int, set: (ViewGroup.MarginLayoutParams.() -> Unit)? = null) {
+    addView(v, w, h)
+    if (set != null) { (v.layoutParams as ViewGroup.MarginLayoutParams).set(); v.requestLayout() }
+}

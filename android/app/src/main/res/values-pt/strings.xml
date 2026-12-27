@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Entradas de vídeo</string>
+    <string name="row_watch">Ver e ouvir</string>
+    <string name="row_tools">Ferramentas</string>
+    <string name="row_games">Jogos</string>
+    <string name="row_settings">Configurações</string>
+    <string name="tuner">Canais de TV</string>
+    <string name="all_inputs">Todas as fontes</string>
+    <string name="tv_settings">Configurações da TV</string>
+    <string name="network">Rede</string>
+    <string name="app_list">Gerenciar apps</string>
+    <string name="launcher_settings">Configurações do launcher</string>
+    <string name="stock_home">Tela inicial original</string>
+    <string name="more_paker">Mais da Paker</string>
+    <string name="offline">Sem internet</string>
+    <string name="cannot_open">Esta TV não permite abrir isto daqui.</string>
+    <string name="open">Abrir</string>
+    <string name="move_left">Mover para a esquerda</string>
+    <string name="move_first">Mover para o início</string>
+    <string name="move_right">Mover para a direita</string>
+    <string name="move_to">Mover para: %1$s</string>
+    <string name="hide">Ocultar</string>
+    <string name="app_info">Informações do app</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="wallpaper">Papel de parede</string>
+    <string name="wall_photos">Fotos de paisagens (internet)</string>
+    <string name="wall_drawn">Desenhos Paker (offline)</string>
+    <string name="wall_black">Fundo escuro liso</string>
+    <string name="wall_every">Trocar o papel de parede a cada</string>
+    <string name="wall_next">Próximo papel de parede</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 h</string>
+    <string name="day_1">24 h</string>
+    <string name="tile_size">Tamanho dos blocos</string>
+    <string name="small">Pequeno</string>
+    <string name="medium">Médio</string>
+    <string name="large">Grande</string>
+    <string name="hidden">Apps ocultos</string>
+    <string name="hidden_pick">Escolha o app para mostrar de novo</string>
+    <string name="reset">Restaurar layout padrão</string>
+    <string name="reset_ask">A ordem e os apps movidos e ocultos voltarão ao padrão. Nenhum app será desinstalado.</string>
+    <string name="home_button">Botão Início</string>
+    <string name="home_ok">Pronto. O botão Início do controle abre o Launcher by Paker.</string>
+    <string name="home_text">Para que o botão Início abra esta tela, defina-a como padrão. Se a TV não permitir, escolha “Acessibilidade” e ative lá o Launcher by Paker. O serviço reage apenas ao botão Início e à abertura da tela inicial original. Não lê a tela, não guarda nem envia nada.\n\nA tela inicial original continua instalada.</string>
+    <string name="home_default">Definir como padrão</string>
+    <string name="home_access">Acessibilidade</string>
+    <string name="home_key_desc">Faz o botão Início abrir o Launcher by Paker. Reage apenas a esse botão e à tela inicial original. Não lê a tela, não guarda nem envia nada.</string>
+    <string name="later">Mais tarde</string>
+    <string name="about">Sobre</string>
+    <string name="about_text">Uma tela inicial leve e rápida para Android TV (versão de teste). Sem anúncios, sem conta, sem rastreamento.\n\nFotos: Wikimedia Commons, com autor e licença na tela.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

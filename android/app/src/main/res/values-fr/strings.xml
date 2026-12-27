@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Entrées vidéo</string>
+    <string name="row_watch">Regarder et écouter</string>
+    <string name="row_tools">Outils</string>
+    <string name="row_games">Jeux</string>
+    <string name="row_settings">Réglages</string>
+    <string name="tuner">Chaînes TV</string>
+    <string name="all_inputs">Toutes les sources</string>
+    <string name="tv_settings">Réglages TV</string>
+    <string name="network">Réseau</string>
+    <string name="app_list">Gérer les applis</string>
+    <string name="launcher_settings">Réglages du launcher</string>
+    <string name="stock_home">Accueil d’origine</string>
+    <string name="more_paker">Plus de Paker</string>
+    <string name="offline">Pas d’Internet</string>
+    <string name="cannot_open">Ce téléviseur ne permet pas de l’ouvrir d’ici.</string>
+    <string name="open">Ouvrir</string>
+    <string name="move_left">Vers la gauche</string>
+    <string name="move_first">Placer au début</string>
+    <string name="move_right">Vers la droite</string>
+    <string name="move_to">Déplacer vers : %1$s</string>
+    <string name="hide">Masquer</string>
+    <string name="app_info">Infos sur l’appli</string>
+    <string name="uninstall">Désinstaller</string>
+    <string name="wallpaper">Fond d’écran</string>
+    <string name="wall_photos">Photos de paysages (Internet)</string>
+    <string name="wall_drawn">Dessins Paker (hors ligne)</string>
+    <string name="wall_black">Fond sombre uni</string>
+    <string name="wall_every">Changer le fond toutes les</string>
+    <string name="wall_next">Fond suivant</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 h</string>
+    <string name="day_1">24 h</string>
+    <string name="tile_size">Taille des tuiles</string>
+    <string name="small">Petite</string>
+    <string name="medium">Moyenne</string>
+    <string name="large">Grande</string>
+    <string name="hidden">Applis masquées</string>
+    <string name="hidden_pick">Choisir l’appli à réafficher</string>
+    <string name="reset">Rétablir la disposition</string>
+    <string name="reset_ask">L’ordre ainsi que les applis déplacées et masquées seront réinitialisés. Aucune appli ne sera désinstallée.</string>
+    <string name="home_button">Bouton Accueil</string>
+    <string name="home_ok">C’est fait. Le bouton Accueil de la télécommande ouvre Launcher by Paker.</string>
+    <string name="home_text">Pour que le bouton Accueil ouvre cet écran, définissez-le par défaut. Si le téléviseur ne le permet pas, choisissez « Accessibilité » et activez-y Launcher by Paker. Le service réagit seulement au bouton Accueil et à l’ouverture de l’accueil d’origine. Il ne lit pas l’écran, n’enregistre et n’envoie rien.\n\nL’accueil d’origine reste installé.</string>
+    <string name="home_default">Définir par défaut</string>
+    <string name="home_access">Accessibilité</string>
+    <string name="home_key_desc">Le bouton Accueil ouvre Launcher by Paker. Réagit seulement à ce bouton et à l’accueil d’origine. Ne lit pas l’écran, n’enregistre et n’envoie rien.</string>
+    <string name="later">Plus tard</string>
+    <string name="about">À propos</string>
+    <string name="about_text">Un écran d’accueil léger et rapide pour Android TV (version de test). Sans pub, sans compte, sans suivi.\n\nPhotos : Wikimedia Commons, auteur et licence affichés.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

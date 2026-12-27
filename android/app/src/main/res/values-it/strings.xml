@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Ingressi video</string>
+    <string name="row_watch">Guarda e ascolta</string>
+    <string name="row_tools">Strumenti</string>
+    <string name="row_games">Giochi</string>
+    <string name="row_settings">Impostazioni</string>
+    <string name="tuner">Canali TV</string>
+    <string name="all_inputs">Tutte le sorgenti</string>
+    <string name="tv_settings">Impostazioni TV</string>
+    <string name="network">Rete</string>
+    <string name="app_list">Gestisci app</string>
+    <string name="launcher_settings">Impostazioni launcher</string>
+    <string name="stock_home">Home originale</string>
+    <string name="more_paker">Altro da Paker</string>
+    <string name="offline">Nessuna connessione</string>
+    <string name="cannot_open">Questo televisore non permette di aprirlo da qui.</string>
+    <string name="open">Apri</string>
+    <string name="move_left">Sposta a sinistra</string>
+    <string name="move_first">Sposta all’inizio</string>
+    <string name="move_right">Sposta a destra</string>
+    <string name="move_to">Sposta in: %1$s</string>
+    <string name="hide">Nascondi</string>
+    <string name="app_info">Info app</string>
+    <string name="uninstall">Disinstalla</string>
+    <string name="wallpaper">Sfondo</string>
+    <string name="wall_photos">Foto di paesaggi (internet)</string>
+    <string name="wall_drawn">Disegni Paker (offline)</string>
+    <string name="wall_black">Sfondo scuro uniforme</string>
+    <string name="wall_every">Cambia sfondo ogni</string>
+    <string name="wall_next">Sfondo successivo</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 h</string>
+    <string name="day_1">24 h</string>
+    <string name="tile_size">Dimensione riquadri</string>
+    <string name="small">Piccola</string>
+    <string name="medium">Media</string>
+    <string name="large">Grande</string>
+    <string name="hidden">App nascoste</string>
+    <string name="hidden_pick">Scegli l’app da mostrare di nuovo</string>
+    <string name="reset">Ripristina disposizione</string>
+    <string name="reset_ask">Ordine, app spostate e nascoste torneranno come all’inizio. Nessuna app verrà disinstallata.</string>
+    <string name="home_button">Tasto Home</string>
+    <string name="home_ok">Fatto. Il tasto Home del telecomando apre Launcher by Paker.</string>
+    <string name="home_text">Per far aprire questa schermata dal tasto Home, impostala come predefinita. Se il televisore non lo permette, scegli «Accessibilità» e attiva lì Launcher by Paker. Il servizio reagisce solo al tasto Home e all’apertura della Home originale. Non legge lo schermo, non salva e non invia nulla.\n\nLa Home originale resta installata.</string>
+    <string name="home_default">Imposta predefinita</string>
+    <string name="home_access">Accessibilità</string>
+    <string name="home_key_desc">Il tasto Home apre Launcher by Paker. Reagisce solo a quel tasto e alla Home originale. Non legge lo schermo, non salva e non invia nulla.</string>
+    <string name="later">Più tardi</string>
+    <string name="about">Informazioni</string>
+    <string name="about_text">Una Home leggera e veloce per Android TV (versione di prova). Senza pubblicità, account o tracciamento.\n\nFoto: Wikimedia Commons, autore e licenza sullo schermo.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Video-ingangen</string>
+    <string name="row_watch">Kijken en luisteren</string>
+    <string name="row_tools">Hulpmiddelen</string>
+    <string name="row_games">Spellen</string>
+    <string name="row_settings">Instellingen</string>
+    <string name="tuner">Tv-zenders</string>
+    <string name="all_inputs">Alle bronnen</string>
+    <string name="tv_settings">Tv-instellingen</string>
+    <string name="network">Netwerk</string>
+    <string name="app_list">Apps beheren</string>
+    <string name="launcher_settings">Launcherinstellingen</string>
+    <string name="stock_home">Oorspronkelijk startscherm</string>
+    <string name="more_paker">Meer van Paker</string>
+    <string name="offline">Geen internet</string>
+    <string name="cannot_open">Deze tv staat openen vanaf hier niet toe.</string>
+    <string name="open">Openen</string>
+    <string name="move_left">Naar links</string>
+    <string name="move_first">Naar het begin</string>
+    <string name="move_right">Naar rechts</string>
+    <string name="move_to">Verplaatsen naar: %1$s</string>
+    <string name="hide">Verbergen</string>
+    <string name="app_info">App-info</string>
+    <string name="uninstall">Verwijderen</string>
+    <string name="wallpaper">Achtergrond</string>
+    <string name="wall_photos">Landschapsfoto’s (internet)</string>
+    <string name="wall_drawn">Paker-tekeningen (offline)</string>
+    <string name="wall_black">Effen donkere achtergrond</string>
+    <string name="wall_every">Achtergrond wisselen elke</string>
+    <string name="wall_next">Volgende achtergrond</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 u</string>
+    <string name="day_1">24 u</string>
+    <string name="tile_size">Tegelgrootte</string>
+    <string name="small">Klein</string>
+    <string name="medium">Normaal</string>
+    <string name="large">Groot</string>
+    <string name="hidden">Verborgen apps</string>
+    <string name="hidden_pick">Kies de app om weer te tonen</string>
+    <string name="reset">Standaardindeling herstellen</string>
+    <string name="reset_ask">Volgorde en verplaatste en verborgen apps worden hersteld. Er wordt geen app verwijderd.</string>
+    <string name="home_button">Home-knop</string>
+    <string name="home_ok">Klaar. De Home-knop op de afstandsbediening opent Launcher by Paker.</string>
+    <string name="home_text">Stel dit scherm in als standaard om het met de Home-knop te openen. Staat de tv dat niet toe, kies dan ‘Toegankelijkheid’ en schakel daar Launcher by Paker in. De dienst reageert alleen op de Home-knop en op het openen van het oorspronkelijke startscherm. Hij leest het scherm niet en bewaart of verstuurt niets.\n\nHet oorspronkelijke startscherm blijft geïnstalleerd.</string>
+    <string name="home_default">Als standaard</string>
+    <string name="home_access">Toegankelijkheid</string>
+    <string name="home_key_desc">Laat de Home-knop Launcher by Paker openen. Reageert alleen op die knop en het oorspronkelijke startscherm. Leest het scherm niet, bewaart en verstuurt niets.</string>
+    <string name="later">Later</string>
+    <string name="about">Over</string>
+    <string name="about_text">Een licht en snel startscherm voor Android TV (testversie). Zonder reclame, account of tracking.\n\nFoto’s: Wikimedia Commons, maker en licentie staan op het scherm.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

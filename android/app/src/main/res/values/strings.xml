@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="app_name" translatable="false">Launcher by Paker</string>
+    <string name="row_inputs">Video inputs</string>
+    <string name="row_watch">Watch and listen</string>
+    <string name="row_tools">Tools</string>
+    <string name="row_games">Games</string>
+    <string name="row_settings">Settings</string>
+    <string name="tuner">TV channels</string>
+    <string name="all_inputs">All sources</string>
+    <string name="tv_settings">TV settings</string>
+    <string name="network">Network</string>
+    <string name="app_list">Manage apps</string>
+    <string name="launcher_settings">Launcher settings</string>
+    <string name="stock_home">Original home screen</string>
+    <string name="more_paker">More from Paker</string>
+    <string name="offline">No internet</string>
+    <string name="cannot_open">This TV does not allow it to be opened from here.</string>
+    <string name="open">Open</string>
+    <string name="move_left">Move left</string>
+    <string name="move_first">Move to the beginning</string>
+    <string name="move_right">Move right</string>
+    <string name="move_to">Move to: %1$s</string>
+    <string name="hide">Hide</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="wall_photos">Landscape photos (internet)</string>
+    <string name="wall_drawn">Paker drawings (offline)</string>
+    <string name="wall_black">Plain dark background</string>
+    <string name="wall_every">Change wallpaper every</string>
+    <string name="wall_next">Next wallpaper now</string>
+    <string name="min_5">5 min</string>
+    <string name="min_15">15 min</string>
+    <string name="hour_1">1 h</string>
+    <string name="day_1">24 h</string>
+    <string name="tile_size">Tile size</string>
+    <string name="small">Small</string>
+    <string name="medium">Medium</string>
+    <string name="large">Large</string>
+    <string name="hidden">Hidden apps</string>
+    <string name="hidden_pick">Choose the app to show again</string>
+    <string name="reset">Restore default layout</string>
+    <string name="reset_ask">Order, moved and hidden apps will return to the default. No app will be uninstalled.</string>
+    <string name="home_button">Home button</string>
+    <string name="home_ok">Done. The Home button on the remote opens Launcher by Paker.</string>
+    <string name="home_text">To make the Home button open this screen, set it as the default. If the TV does not allow it, choose “Accessibility” and turn on Launcher by Paker there. The service reacts only to the Home button and to the TV’s own home screen opening. It does not read the screen, store or send anything.\n\nThe original home screen stays installed and you can go back at any time.</string>
+    <string name="home_default">Set as default</string>
+    <string name="home_access">Accessibility</string>
+    <string name="home_key_desc">Makes the Home button open Launcher by Paker. Reacts only to the Home button and to the TV’s own home screen opening. Does not read the screen, store or send anything.</string>
+    <string name="later">Later</string>
+    <string name="about">About</string>
+    <string name="about_text">A light and fast home screen for Android TV (test version). No ads, no account, no tracking.\n\nPhotos: Wikimedia Commons, author and licence shown on screen.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

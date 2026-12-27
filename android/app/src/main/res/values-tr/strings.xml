@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Görüntü girişleri</string>
+    <string name="row_watch">İzle ve dinle</string>
+    <string name="row_tools">Araçlar</string>
+    <string name="row_games">Oyunlar</string>
+    <string name="row_settings">Ayarlar</string>
+    <string name="tuner">TV kanalları</string>
+    <string name="all_inputs">Tüm kaynaklar</string>
+    <string name="tv_settings">TV ayarları</string>
+    <string name="network">Ağ</string>
+    <string name="app_list">Uygulamalar</string>
+    <string name="launcher_settings">Launcher ayarları</string>
+    <string name="stock_home">Özgün ana ekran</string>
+    <string name="more_paker">Paker’dan daha fazlası</string>
+    <string name="offline">İnternet yok</string>
+    <string name="cannot_open">Bu TV bunun buradan açılmasına izin vermiyor.</string>
+    <string name="open">Aç</string>
+    <string name="move_left">Sola taşı</string>
+    <string name="move_first">Başa taşı</string>
+    <string name="move_right">Sağa taşı</string>
+    <string name="move_to">Şuraya taşı: %1$s</string>
+    <string name="hide">Gizle</string>
+    <string name="app_info">Uygulama bilgisi</string>
+    <string name="uninstall">Kaldır</string>
+    <string name="wallpaper">Duvar kâğıdı</string>
+    <string name="wall_photos">Manzara fotoğrafları (internet)</string>
+    <string name="wall_drawn">Paker çizimleri (çevrimdışı)</string>
+    <string name="wall_black">Düz koyu arka plan</string>
+    <string name="wall_every">Duvar kâğıdı değişimi</string>
+    <string name="wall_next">Sonraki duvar kâğıdı</string>
+    <string name="min_5">5 dk</string>
+    <string name="min_15">15 dk</string>
+    <string name="hour_1">1 sa</string>
+    <string name="day_1">24 sa</string>
+    <string name="tile_size">Kutucuk boyutu</string>
+    <string name="small">Küçük</string>
+    <string name="medium">Orta</string>
+    <string name="large">Büyük</string>
+    <string name="hidden">Gizli uygulamalar</string>
+    <string name="hidden_pick">Yeniden gösterilecek uygulamayı seçin</string>
+    <string name="reset">Varsayılan düzene dön</string>
+    <string name="reset_ask">Sıralama, taşınan ve gizlenen uygulamalar varsayılana döner. Hiçbir uygulama kaldırılmaz.</string>
+    <string name="home_button">Ana ekran düğmesi</string>
+    <string name="home_ok">Tamam. Kumandadaki ana ekran düğmesi Launcher by Paker’ı açar.</string>
+    <string name="home_text">Ana ekran düğmesinin bu ekranı açması için onu varsayılan yapın. TV izin vermezse “Erişilebilirlik”i seçip Launcher by Paker’ı açın. Hizmet yalnızca ana ekran düğmesine ve özgün ana ekranın açılmasına tepki verir. Ekranı okumaz, hiçbir şey kaydetmez veya göndermez.\n\nÖzgün ana ekran yüklü kalır.</string>
+    <string name="home_default">Varsayılan yap</string>
+    <string name="home_access">Erişilebilirlik</string>
+    <string name="home_key_desc">Ana ekran düğmesi Launcher by Paker’ı açar. Yalnızca bu düğmeye ve özgün ana ekrana tepki verir. Ekranı okumaz, hiçbir şey kaydetmez veya göndermez.</string>
+    <string name="later">Daha sonra</string>
+    <string name="about">Hakkında</string>
+    <string name="about_text">Android TV için hafif ve hızlı ana ekran (test sürümü). Reklam, hesap ve izleme yok.\n\nFotoğraflar: Wikimedia Commons, yazar ve lisans ekranda gösterilir.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

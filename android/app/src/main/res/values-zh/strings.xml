@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">视频输入</string>
+    <string name="row_watch">观看与收听</string>
+    <string name="row_tools">工具</string>
+    <string name="row_games">游戏</string>
+    <string name="row_settings">设置</string>
+    <string name="tuner">电视频道</string>
+    <string name="all_inputs">所有信号源</string>
+    <string name="tv_settings">电视设置</string>
+    <string name="network">网络</string>
+    <string name="app_list">管理应用</string>
+    <string name="launcher_settings">启动器设置</string>
+    <string name="stock_home">原主屏幕</string>
+    <string name="more_paker">更多 Paker 应用</string>
+    <string name="offline">无网络</string>
+    <string name="cannot_open">此电视不允许从这里打开。</string>
+    <string name="open">打开</string>
+    <string name="move_left">左移</string>
+    <string name="move_first">移到最前</string>
+    <string name="move_right">右移</string>
+    <string name="move_to">移至：%1$s</string>
+    <string name="hide">隐藏</string>
+    <string name="app_info">应用信息</string>
+    <string name="uninstall">卸载</string>
+    <string name="wallpaper">壁纸</string>
+    <string name="wall_photos">风景照片（联网）</string>
+    <string name="wall_drawn">Paker 图案（离线）</string>
+    <string name="wall_black">纯深色背景</string>
+    <string name="wall_every">壁纸更换间隔</string>
+    <string name="wall_next">立即换下一张</string>
+    <string name="min_5">5 分钟</string>
+    <string name="min_15">15 分钟</string>
+    <string name="hour_1">1 小时</string>
+    <string name="day_1">24 小时</string>
+    <string name="tile_size">磁贴大小</string>
+    <string name="small">小</string>
+    <string name="medium">中</string>
+    <string name="large">大</string>
+    <string name="hidden">已隐藏的应用</string>
+    <string name="hidden_pick">选择要重新显示的应用</string>
+    <string name="reset">恢复默认布局</string>
+    <string name="reset_ask">顺序、已移动和已隐藏的应用将恢复默认。不会卸载任何应用。</string>
+    <string name="home_button">主页键</string>
+    <string name="home_ok">完成。遥控器的主页键会打开 Launcher by Paker。</string>
+    <string name="home_text">要让主页键打开此屏幕，请将其设为默认。如果电视不允许，请选择“无障碍”并在其中启用 Launcher by Paker。该服务只响应主页键和原主屏幕的打开，不读取屏幕内容，也不保存或发送任何信息。\n\n原主屏幕会保留，可随时返回。</string>
+    <string name="home_default">设为默认</string>
+    <string name="home_access">无障碍</string>
+    <string name="home_key_desc">让主页键打开 Launcher by Paker。只响应主页键和原主屏幕，不读取屏幕，不保存或发送任何信息。</string>
+    <string name="later">稍后</string>
+    <string name="about">关于</string>
+    <string name="about_text">适用于 Android TV 的轻快主屏幕（测试版）。无广告、无需账号、无跟踪。\n\n照片：Wikimedia Commons，屏幕上显示作者和许可。\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik tworzy tools/teksty.py -->
+<resources>
+    <string name="row_inputs">Videoeingänge</string>
+    <string name="row_watch">Ansehen und Hören</string>
+    <string name="row_tools">Werkzeuge</string>
+    <string name="row_games">Spiele</string>
+    <string name="row_settings">Einstellungen</string>
+    <string name="tuner">TV-Sender</string>
+    <string name="all_inputs">Alle Quellen</string>
+    <string name="tv_settings">TV-Einstellungen</string>
+    <string name="network">Netzwerk</string>
+    <string name="app_list">Apps verwalten</string>
+    <string name="launcher_settings">Launcher-Einstellungen</string>
+    <string name="stock_home">Bisheriger Startbildschirm</string>
+    <string name="more_paker">Mehr von Paker</string>
+    <string name="offline">Kein Internet</string>
+    <string name="cannot_open">Dieser Fernseher erlaubt das Öffnen von hier aus nicht.</string>
+    <string name="open">Öffnen</string>
+    <string name="move_left">Nach links</string>
+    <string name="move_first">An den Anfang</string>
+    <string name="move_right">Nach rechts</string>
+    <string name="move_to">Verschieben nach: %1$s</string>
+    <string name="hide">Ausblenden</string>
+    <string name="app_info">App-Info</string>
+    <string name="uninstall">Deinstallieren</string>
+    <string name="wallpaper">Hintergrund</string>
+    <string name="wall_photos">Landschaftsfotos (Internet)</string>
+    <string name="wall_drawn">Paker-Zeichnungen (offline)</string>
+    <string name="wall_black">Schlichter dunkler Hintergrund</string>
+    <string name="wall_every">Hintergrund wechseln alle</string>
+    <string name="wall_next">Nächster Hintergrund</string>
+    <string name="min_5">5 Min.</string>
+    <string name="min_15">15 Min.</string>
+    <string name="hour_1">1 Std.</string>
+    <string name="day_1">24 Std.</string>
+    <string name="tile_size">Kachelgröße</string>
+    <string name="small">Klein</string>
+    <string name="medium">Mittel</string>
+    <string name="large">Groß</string>
+    <string name="hidden">Ausgeblendete Apps</string>
+    <string name="hidden_pick">App wieder anzeigen</string>
+    <string name="reset">Standardlayout wiederherstellen</string>
+    <string name="reset_ask">Reihenfolge, verschobene und ausgeblendete Apps werden zurückgesetzt. Es wird keine App deinstalliert.</string>
+    <string name="home_button">Home-Taste</string>
+    <string name="home_ok">Fertig. Die Home-Taste der Fernbedienung öffnet Launcher by Paker.</string>
+    <string name="home_text">Damit die Home-Taste diesen Bildschirm öffnet, legen Sie ihn als Standard fest. Erlaubt der Fernseher das nicht, wählen Sie „Bedienungshilfen“ und schalten Sie dort Launcher by Paker ein. Der Dienst reagiert nur auf die Home-Taste und das Öffnen des werkseitigen Startbildschirms. Er liest den Bildschirm nicht und speichert oder sendet nichts.\n\nDer bisherige Startbildschirm bleibt installiert.</string>
+    <string name="home_default">Als Standard</string>
+    <string name="home_access">Bedienungshilfen</string>
+    <string name="home_key_desc">Lässt die Home-Taste Launcher by Paker öffnen. Reagiert nur auf die Home-Taste und den werkseitigen Startbildschirm. Liest den Bildschirm nicht, speichert und sendet nichts.</string>
+    <string name="later">Später</string>
+    <string name="about">Über</string>
+    <string name="about_text">Ein leichter, schneller Startbildschirm für Android TV (Testversion). Ohne Werbung, Konto und Tracking.\n\nFotos: Wikimedia Commons, Autor und Lizenz werden angezeigt.\n\npakersoft.com\npakersoft@gmail.com</string>
+</resources>
