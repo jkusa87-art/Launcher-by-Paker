@@ -17,8 +17,9 @@ import android.os.Build
 /** Jeden kafelek. */
 class Item(
     val key: String, val title: String, val sub: String = "", val icon: Int = 0, val pkg: String? = null,
-    val dim: Boolean = false, val open: () -> Unit = {},
+    val dim: Boolean = false, val owner: String? = pkg, val open: () -> Unit = {},
 ) {
+    var locked = false
     var art: Bitmap? = null
     var wide = false // baner 16:9 zamiast ikony
     var load: (() -> Unit)? = null
@@ -59,7 +60,8 @@ object Items {
             }
             for (r in found) r.activityInfo?.let { seen += it.packageName }
         }
-        val hidden = prefs.hidden
+        val hidden = prefs.hidden; val locked = prefs.locked
+        for (l in rows.values) for (i in l) i.locked = i.key in locked
         return rows.mapValues { (row, l) ->
             val sorted = l.sortedWith(compareBy<Item> { Model.rank(row, it.pkg!!) }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title })
             val by = sorted.associateBy { it.key }
@@ -67,20 +69,22 @@ object Items {
         }
     }
 
-    fun hiddenNames(c: Context, prefs: Prefs): List<Pair<String, String>> = prefs.hidden.mapNotNull { k ->
-        val n = ComponentName.unflattenFromString(k) ?: return@mapNotNull null
-        runCatching { k to c.packageManager.getActivityInfo(n, 0).loadLabel(c.packageManager).toString() }.getOrNull()
-    }.sortedBy { it.second.lowercase() }
-
-    private fun draw(d: Drawable, w: Int, h: Int): Bitmap {
+    fun draw(d: Drawable, w: Int, h: Int): Bitmap {
         val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         d.setBounds(0, 0, w, h); d.draw(Canvas(b))
         return b
     }
 
+    /** Kolejność, ukrycie i blokada ustawione przez użytkownika. */
+    fun own(prefs: Prefs, l: List<Item>): List<Item> {
+        val by = l.associateBy { it.key }; val hidden = prefs.hidden; val locked = prefs.locked
+        for (i in l) i.locked = i.key in locked
+        return Model.arrange(prefs.order(Row.INPUTS), l.map { it.key }).filter { it !in hidden }.map { by.getValue(it) }
+    }
+
     /** Wejścia obrazu, które udostępnia producent telewizora. Na przystawkach lista jest pusta. */
     @SuppressLint("NewApi")
-    fun inputs(c: Context, start: (Intent) -> Unit): List<Item> {
+    fun inputs(c: Context, prefs: Prefs, start: (Intent) -> Unit): List<Item> {
         val m = c.getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager ?: return emptyList()
         val all = runCatching { m.tvInputList }.getOrNull() ?: return emptyList()
         val out = ArrayList<Item>()
@@ -91,7 +95,8 @@ object Items {
             // urządzenie zgłoszone przez HDMI-CEC, np. nazwa dekodera
             val device = all.firstOrNull { it.parentId == i.id }?.let { d -> runCatching { d.loadLabel(c)?.toString() }.getOrNull() }.orEmpty()
             val off = runCatching { m.getInputState(i.id) == TvInputManager.INPUT_STATE_DISCONNECTED }.getOrDefault(false)
-            out += Item(i.id, name, if (device == name) "" else device, if (i.type == TvInputInfo.TYPE_HDMI) R.drawable.i_hdmi else R.drawable.i_input, dim = off) {
+            val own = prefs.name(i.id)
+            out += Item(i.id, own ?: name, if (own != null) name else if (device == name) "" else device, if (i.type == TvInputInfo.TYPE_HDMI) R.drawable.i_hdmi else R.drawable.i_input, dim = off) {
                 start(Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(i.id)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
@@ -100,6 +105,6 @@ object Items {
         val list = Intent("com.android.tv.action.VIEW_INPUTS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (out.isNotEmpty() && c.packageManager.resolveActivity(list, PackageManager.MATCH_DEFAULT_ONLY) != null)
             out += Item("inputs", c.getString(R.string.all_inputs), icon = R.drawable.i_input) { start(list) }
-        return out
+        return own(prefs, out)
     }
 }

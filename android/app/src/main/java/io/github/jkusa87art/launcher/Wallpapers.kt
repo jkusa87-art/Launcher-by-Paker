@@ -44,20 +44,20 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
     /** Inna aplikacja jest na wierzchu: oddajemy pamięć. */
     fun drop() { if (!running) { shown = false; view.show(null, false) } }
 
-    fun next() { prefs.sp.edit().putInt("at", prefs.sp.getInt("at", 0) + 1).apply(); show(true) }
+    fun next() { prefs.dev.edit().putInt("at", prefs.dev.getInt("at", 0) + 1).apply(); show(true) }
 
     fun changed() { show(true); work.execute { runCatching { refresh() } } }
 
     private fun plan() {
         ui.removeCallbacks(tick)
         if (!running || prefs.wall == 2) return
-        val left = prefs.sp.getLong("since", 0) + prefs.minutes * 60_000L - System.currentTimeMillis()
+        val left = prefs.dev.getLong("since", 0) + prefs.minutes * 60_000L - System.currentTimeMillis()
         ui.postDelayed(tick, left.coerceIn(2_000L, prefs.minutes * 60_000L))
     }
 
     private fun show(animate: Boolean) {
-        val at = prefs.sp.getInt("at", 0); val mode = prefs.wall
-        if (animate) prefs.sp.edit().putLong("since", System.currentTimeMillis()).apply()
+        val at = prefs.dev.getInt("at", 0); val mode = prefs.wall
+        if (animate) prefs.dev.edit().putLong("since", System.currentTimeMillis()).apply()
         shown = true
         work.execute {
             val list = if (mode == 0) read() else emptyList()
@@ -67,6 +67,7 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
                 val p = list[at.mod(list.size)]
                 b = decode(File(dir, p.file)); if (b != null) text = p.credit
             }
+            if (mode == 3) b = runCatching { Photos.pick(c, at, if (low) 1280 else 1920) }.getOrNull()
             if (b == null && mode != 2) b = drawn(at) // brak internetu: własny rysunek
             ui.post { if (shown) { view.show(b, animate); credit(text) }; plan() }
         }
@@ -94,10 +95,10 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         if (prefs.wall != 0) return
         var have = read()
         val now = System.currentTimeMillis()
-        val daily = now - prefs.sp.getLong("fresh", 0) > 86_400_000L
+        val daily = now - prefs.dev.getLong("fresh", 0) > 86_400_000L
         if (have.size >= KEEP && !daily) return
-        if (now - prefs.sp.getLong("tried", 0) in 0..600_000L && have.isNotEmpty()) return
-        prefs.sp.edit().putLong("tried", now).apply()
+        if (now - prefs.dev.getLong("tried", 0) in 0..600_000L && have.isNotEmpty()) return
+        prefs.dev.edit().putLong("tried", now).apply()
         val names = Commons.CATEGORIES.flatMap { Commons.titles(get("${Commons.API}&list=categorymembers&cmtype=file&cmlimit=500&cmtitle=" + Uri.encode("Category:$it"))) }.distinct().shuffled().take(24)
         Log.i("Launcher", "tapety: ${names.size} propozycji")
         if (names.isEmpty()) return
@@ -118,7 +119,7 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         if (have.size > KEEP) { have = have.takeLast(KEEP); write(have) }
         val keep = have.map { it.file }.toSet()
         dir.listFiles()?.forEach { if (it.name.endsWith(".jpg") && it.name !in keep) it.delete() }
-        if (need <= 0) prefs.sp.edit().putLong("fresh", now).apply()
+        if (need <= 0) prefs.dev.edit().putLong("fresh", now).apply()
     }
 
     private fun open(u: String) = (URL(u).openConnection() as HttpURLConnection).apply {

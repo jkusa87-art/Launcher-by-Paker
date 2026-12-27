@@ -27,10 +27,13 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
     private val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 13 * d; isFakeBoldText = true }
     private val sub = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC3CEDF.toInt(); textSize = 11 * d }
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3 * d; color = ORANGE }
+    private val shade = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pic = Paint(Paint.FILTER_BITMAP_FLAG)
     private val glyph = if (item.icon != 0) c.getDrawable(item.icon)?.mutate() else null
     private val box = RectF()
     private var text: StaticLayout? = null
+
+    private val lock = if (item.locked) c.getDrawable(R.drawable.i_lock) else null
 
     init {
         isFocusable = true; isClickable = true; isLongClickable = true
@@ -63,7 +66,9 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
         val h = height.toFloat()
         c.drawColor(if (isFocused) 0xF2283A5E.toInt() else 0xD917233B.toInt())
         if (art != null && item.wide) {
-            box.set(0f, 0f, width.toFloat(), h); c.drawBitmap(art, null, box, pic)
+            // plakat pionowy przycinamy do kafelka zamiast rozciągać
+            val k = maxOf(width / art.width.toFloat(), h / art.height); val w = art.width * k; val hh = art.height * k
+            box.set((width - w) / 2, (h - hh) / 2, (width + w) / 2, (h + hh) / 2); c.drawBitmap(art, null, box, pic)
         } else {
             val s = (if (small) 26 else 40) * d
             val x = 11 * d
@@ -79,6 +84,7 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
                 c.restore()
             }
         }
+        lock?.let { val s = (16 * d).toInt(); val m = (5 * d).toInt(); shade.color = 0xB0101722.toInt(); c.drawCircle(width - m - s / 2f, m + s / 2f, s * .75f, shade); it.setTint(ORANGE); it.setBounds(width - m - s, m, width - m, m + s); it.draw(c) }
         if (isFocused) { val i = ring.strokeWidth / 2; c.drawRoundRect(i, i, width - i, h - i, r - i, r - i, ring) }
     }
 

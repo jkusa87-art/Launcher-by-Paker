@@ -1,9 +1,11 @@
 package io.github.jkusa87art.launcher
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.KeyEvent
@@ -15,10 +17,19 @@ import android.view.accessibility.AccessibilityEvent
  */
 class HomeKey : AccessibilityService() {
     private var stock: Set<ComponentName> = emptySet()
+    private var slept = 0L
+    /** Wybudzenie telewizora: tylko gdy użytkownik wybrał, co ma się wtedy uruchomić. */
+    private val screen = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            if (i.action == Intent.ACTION_SCREEN_OFF) slept = SystemClock.elapsedRealtime()
+            else if (slept > 0 && SystemClock.elapsedRealtime() - slept > 5_000 && Prefs(c).auto != null) open(true)
+        }
+    }
 
     override fun onServiceConnected() {
         stock = stockHomes(this).toSet()
         on = true
+        registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
         if (SystemClock.elapsedRealtime() < 180_000) open() // telewizor właśnie się włączył
     }
 
@@ -37,12 +48,12 @@ class HomeKey : AccessibilityService() {
         else if (pkg != packageName && pkg != "com.android.systemui" && pkg != "android" && stock.none { it.packageName == pkg }) visiting = false
     }
 
-    private fun open() {
-        runCatching { startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)) }
+    private fun open(woke: Boolean = false) {
+        runCatching { startActivity(Intent(this, HomeActivity::class.java).putExtra(HomeActivity.WOKE, woke).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)) }
     }
 
     override fun onInterrupt() {}
-    override fun onDestroy() { on = false; super.onDestroy() }
+    override fun onDestroy() { on = false; runCatching { unregisterReceiver(screen) }; super.onDestroy() }
 
     companion object {
         @Volatile private var on = false

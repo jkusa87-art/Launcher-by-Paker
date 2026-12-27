@@ -24,36 +24,89 @@ object Dialogs {
         val at = keys.indexOf(item.key)
         val l = ArrayList<Pair<String, () -> Unit>>()
         l += a.getString(R.string.open) to { item.open() }
+        val auto = p.auto == item.key
+        if (item.key != "inputs") l += a.getString(if (auto) R.string.auto_off else R.string.auto_on) to { p.auto = if (auto) null else item.key; p.autoName = item.title }
+        if (item.locked || p.pin != null) l += a.getString(if (item.locked) R.string.unlock else R.string.lock) to { p.lock(item.key, !item.locked); a.reload() }
+        if (row == Row.INPUTS && item.icon != 0 && item.key !in arrayOf("inputs", "tuner")) l += a.getString(R.string.name) to { rename(a, item) }
         if (at > 0) { l += a.getString(R.string.move_left) to { shift(-1) }; l += a.getString(R.string.move_first) to { shift(-keys.size) } }
         if (at < keys.size - 1) l += a.getString(R.string.move_right) to { shift(1) }
-        for (r in arrayOf(Row.WATCH, Row.TOOLS, Row.GAMES)) if (r != row)
+        if (item.pkg != null) for (r in arrayOf(Row.WATCH, Row.TOOLS, Row.GAMES)) if (r != row)
             l += a.getString(R.string.move_to, a.getString(HomeActivity.TITLES.getValue(r))) to { p.rowOf(item.key, r); a.follow(item.key, r); a.reload() }
-        l += a.getString(R.string.hide) to { p.hidden = p.hidden + item.key; a.reload() }
+        l += a.getString(R.string.hide) to { p.hide(item.key, item.title); a.reload() }
+        if (item.pkg == null) return menu(a, item.title, l)
         val pkg = Uri.parse("package:${item.pkg}")
         l += a.getString(R.string.app_info) to { a.launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)) }
         l += a.getString(R.string.uninstall) to { @Suppress("DEPRECATION") a.launch(Intent(Intent.ACTION_DELETE, pkg)) }
         menu(a, item.title, l)
     }
 
+    /** Gotowe nazwy zamiast pisania pilotem. */
+    private fun rename(a: HomeActivity, item: Item) {
+        val names = listOf(a.getString(R.string.n_box), "PlayStation", "Xbox", "Nintendo Switch", a.getString(R.string.n_console), a.getString(R.string.n_pc), a.getString(R.string.n_disc), "Apple TV", "Chromecast", "Fire TV", a.getString(R.string.n_audio))
+        menu(a, a.getString(R.string.name), listOf(a.getString(R.string.name_tv) to { a.prefs.name(item.key, null); a.reload() }) + names.map { n -> n to { a.prefs.name(item.key, n); a.reload() } })
+    }
+
+    private fun pin(a: HomeActivity) {
+        val b = AlertDialog.Builder(a).setTitle(R.string.pin_lock).setMessage(R.string.pin_note).setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.pin_set) { _, _ -> Pin.setNew(a) { a.reload() } }
+        if (a.prefs.pin != null) b.setNeutralButton(R.string.pin_off) { _, _ -> a.prefs.pin = null; a.prefs.sp.edit().remove("locked").apply(); a.reload() }
+        b.show()
+    }
+
+    fun ownPhotos(a: HomeActivity) {
+        if (!Photos.allowed(a)) return a.ask(Photos.permission, 21)
+        if (Photos.list(a).isEmpty()) { android.widget.Toast.makeText(a, R.string.no_photos, android.widget.Toast.LENGTH_LONG).show(); return }
+        a.prefs.wall = 3; a.walls.changed()
+    }
+
+    fun watchNext(a: HomeActivity) {
+        if (!WatchNext.allowed(a)) return a.ask(WatchNext.PERMISSION, 22)
+        a.prefs.next = true
+        if (WatchNext.items(a, a.prefs) {}.isEmpty()) android.widget.Toast.makeText(a, R.string.continue_none, android.widget.Toast.LENGTH_LONG).show()
+        a.reload()
+    }
+
+    private fun language(a: HomeActivity) {
+        val codes = listOf(null, "pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh")
+        val names = codes.map { c -> if (c == null) a.getString(R.string.language_system) else java.util.Locale(c).let { l -> l.getDisplayLanguage(l).replaceFirstChar { it.titlecase(l) } } }
+        choose(a, R.string.language, names, codes.indexOf(a.prefs.lang)) { a.prefs.lang = codes[it]; a.restart() }
+    }
+
     fun settings(a: HomeActivity) {
         val p = a.prefs
-        val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black))
+        val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black), a.getString(R.string.wall_own))
         val sizes = listOf(120, 144, 176)
         val sizeNames = listOf(a.getString(R.string.small), a.getString(R.string.medium), a.getString(R.string.large))
         val times = listOf(5, 15, 60, 1440)
         val timeNames = listOf(a.getString(R.string.min_5), a.getString(R.string.min_15), a.getString(R.string.hour_1), a.getString(R.string.day_1))
         val l = ArrayList<Pair<String, () -> Unit>>()
-        l += "${a.getString(R.string.wallpaper)}: ${modes[p.wall]}" to { choose(a, R.string.wallpaper, modes, p.wall) { p.wall = it; a.walls.changed() } }
+        l += "${a.getString(R.string.wallpaper)}: ${modes[p.wall]}" to { choose(a, R.string.wallpaper, modes, p.wall) { if (it == 3) ownPhotos(a) else { p.wall = it; a.walls.changed() } } }
         if (p.wall != 2) {
             l += "${a.getString(R.string.wall_every)}: ${timeNames.getOrElse(times.indexOf(p.minutes)) { "" }}" to { choose(a, R.string.wall_every, timeNames, times.indexOf(p.minutes)) { p.minutes = times[it]; a.walls.changed() } }
             l += a.getString(R.string.wall_next) to { a.walls.next() }
         }
         l += "${a.getString(R.string.tile_size)}: ${sizeNames.getOrElse(sizes.indexOf(p.tile)) { "" }}" to { choose(a, R.string.tile_size, sizeNames, sizes.indexOf(p.tile)) { p.tile = sizes[it]; a.reload() } }
-        val hidden = Items.hiddenNames(a, p)
+        l += "${a.getString(R.string.auto_is)}: ${if (p.auto == null) a.getString(R.string.auto_none) else p.autoName}" to {
+            val b = AlertDialog.Builder(a).setTitle(R.string.auto_is).setMessage(R.string.auto_how).setPositiveButton(android.R.string.ok, null)
+            if (p.auto != null) b.setNeutralButton(R.string.auto_off) { _, _ -> p.auto = null }
+            b.show()
+        }
+        l += "${a.getString(R.string.pin_lock)}: ${a.getString(if (p.pin != null) R.string.on else R.string.off)}" to { pin(a) }
+        if (android.os.Build.VERSION.SDK_INT >= 26) l += "${a.getString(R.string.row_continue)}: ${a.getString(if (p.next) R.string.on else R.string.off)}" to { if (p.next) { p.next = false; a.reload() } else watchNext(a) }
+        val rest = listOf(0, 3, 10); val restNames = listOf(a.getString(R.string.never), a.getString(R.string.min_3), a.getString(R.string.min_10))
+        l += "${a.getString(R.string.idle)}: ${restNames.getOrElse(rest.indexOf(p.idle)) { "" }}" to { choose(a, R.string.idle, restNames, rest.indexOf(p.idle)) { p.idle = rest[it]; a.awake() } }
+        val hidden = p.hiddenNames()
         if (hidden.isNotEmpty()) l += "${a.getString(R.string.hidden)}: ${hidden.size}" to {
-            menu(a, a.getString(R.string.hidden_pick), hidden.map { (k, n) -> n to { p.hidden = p.hidden - k; a.reload() } })
+            menu(a, a.getString(R.string.hidden_pick), hidden.map { (k, n) -> n to { p.show(k); a.reload() } })
         }
         l += a.getString(R.string.home_button) to { homeButton(a) }
+        l += a.getString(R.string.backup_save) to { Backup.save(a, p) }
+        l += a.getString(R.string.backup_load) to { Backup.load(a, p) { a.restart() } }
+        l += a.getString(R.string.language) to { language(a) }
+        l += a.getString(R.string.feedback) to {
+            val u = "https://pakersoft.com/feedback/index.html#app=launcher&version=${BuildConfig.VERSION_NAME}&platform=Android&lang=${if (java.util.Locale.getDefault().language == "pl") "pl" else "en"}"
+            try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) } catch (e: Exception) { android.widget.Toast.makeText(a, "pakersoft@gmail.com", android.widget.Toast.LENGTH_LONG).show() }
+        }
         l += a.getString(R.string.reset) to {
             AlertDialog.Builder(a).setMessage(R.string.reset_ask).setPositiveButton(R.string.reset) { _, _ -> p.resetLayout(); a.reload() }.setNegativeButton(android.R.string.cancel, null).show()
         }

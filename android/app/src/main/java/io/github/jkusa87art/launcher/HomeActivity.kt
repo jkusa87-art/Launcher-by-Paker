@@ -1,22 +1,29 @@
 package io.github.jkusa87art.launcher
 
 import android.app.Activity
+import android.app.UiModeManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
 import android.media.tv.TvInputManager
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -46,6 +53,12 @@ class HomeActivity : Activity() {
     private var focusRow = Row.WATCH
     var apps: Map<Row, List<Item>> = emptyMap(); private set
     private var turn = 0
+    private lateinit var top: View
+    private var auto = false // czeka na uruchomienie po włączeniu telewizora
+    private var tries = 0
+    private var idle = false
+    private var swallow = false
+    private val rest = Runnable { rest(true) }
 
     private val time = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = showTime() }
     private val packages = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { ui.removeCallbacks(again); ui.postDelayed(again, 600) } }
@@ -60,6 +73,7 @@ class HomeActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         prefs = Prefs(this)
+        if (!isTv() && !prefs.dev.getBoolean("tv", false) || BuildConfig.DEBUG && intent.getBooleanExtra("phone", false) && !prefs.dev.getBoolean("tv", false)) return phone()
         val root = FrameLayout(this).apply { clipChildren = false }
         val wall = WallView(this)
         root.addView(wall, MATCH_PARENT, MATCH_PARENT)
@@ -70,18 +84,116 @@ class HomeActivity : Activity() {
         clock = text(34f, Color.WHITE); date = text(14f, 0xFFDCE4F0.toInt()); net = text(13f, ORANGE)
         val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock); addView(date); addView(net) }
         val credit = text(10f, 0xB3FFFFFF.toInt()).apply { maxLines = 1; gravity = Gravity.START }
-        val top = FrameLayout(this).apply {
+        top = FrameLayout(this).apply {
             addView(credit, FrameLayout.LayoutParams(px(420), WRAP_CONTENT, Gravity.START or Gravity.TOP))
             addView(right, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END or Gravity.TOP))
         }
         root.addView(top, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(px(48), px(24), px(48), 0) })
-        rows.viewTreeObserver.addOnScrollChangedListener { top.translationY = -rows.scrollY.toFloat(); top.alpha = (1 - rows.scrollY / (60 * d)).coerceIn(0f, 1f) }
+        rows.viewTreeObserver.addOnScrollChangedListener { if (!idle) place() }
         setContentView(root)
         walls = Wallpapers(this, prefs, wall) { credit.text = it }
         val f = IntentFilter().apply { addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addAction(Intent.ACTION_PACKAGE_CHANGED); addDataScheme("package") }
         registerReceiver(packages, f)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.registerCallback(tv, ui) }
+        ready = true
+        auto = prefs.auto != null && (justBooted() || intent.getBooleanExtra(WOKE, false))
         reload()
+        intent.takeIf { it.action == IMPORT }?.data?.let { load(it) }
+    }
+
+    private var ready = false
+    private fun place() { top.translationX = 0f; top.translationY = -rows.scrollY.toFloat(); top.alpha = (1 - rows.scrollY / (60 * d)).coerceIn(0f, 1f) }
+
+    /** Pierwsze uruchomienie po starcie telewizora (raz na każdy start). */
+    private fun justBooted(): Boolean {
+        val n = if (Build.VERSION.SDK_INT >= 24) Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT, 0).toLong() else (System.currentTimeMillis() - SystemClock.elapsedRealtime()) / 60_000
+        if (prefs.dev.getLong("boot", -1) == n) return false
+        prefs.dev.edit().putLong("boot", n).apply()
+        return SystemClock.elapsedRealtime() < 300_000
+    }
+
+    private fun online(): Boolean {
+        @Suppress("DEPRECATION") return (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).activeNetworkInfo?.isConnected == true
+    }
+
+    /** Aplikacja albo wejście wybrane przez użytkownika. Aplikacji dajemy do 10 s na połączenie z siecią; dowolny przycisk przerywa. */
+    private val runAuto = object : Runnable {
+        override fun run() {
+            if (!auto) return
+            val item = apps.values.flatten().firstOrNull { it.key == prefs.auto } ?: return
+            if (item.pkg != null && !online() && tries++ < 10) { ui.postDelayed(this, 1000); return }
+            auto = false; tap(item)
+        }
+    }
+
+    fun tap(i: Item) { if (i.locked) Pin.guard(this) { i.open() } else i.open() }
+
+    private fun isTv(): Boolean {
+        val p = packageManager
+        return (getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            p.hasSystemFeature(PackageManager.FEATURE_LEANBACK) || !p.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
+    }
+
+    /** Telefon albo tablet: mówimy wprost, że to program na telewizor, i przestajemy zgłaszać się jako ekran główny. */
+    private fun phone() {
+        val home = ComponentName(this, "io.github.jkusa87art.launcher.Home")
+        packageManager.setComponentEnabledSetting(home, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+        fun button(t: Int, f: () -> Unit) = android.widget.Button(this).apply { setText(t); isAllCaps = false; setOnClickListener { f() } }
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(px(28), px(28), px(28), px(28)); setBackgroundColor(0xFF0E1626.toInt())
+            addView(android.widget.ImageView(context).apply { setImageResource(R.drawable.ic_launcher) }, px(120), px(120))
+            addView(TextView(context).apply { setText(R.string.app_name); textSize = 22f; setTextColor(Color.WHITE); gravity = Gravity.CENTER })
+            addView(TextView(context).apply { setText(R.string.phone_text); textSize = 16f; setTextColor(0xFFDCE4F0.toInt()); gravity = Gravity.CENTER; setPadding(0, px(14), 0, px(20)) })
+            addView(button(R.string.uninstall) { @Suppress("DEPRECATION") launch(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))) })
+            addView(button(R.string.phone_tv) {
+                prefs.dev.edit().putBoolean("tv", true).apply()
+                packageManager.setComponentEnabledSetting(home, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP); recreate()
+            })
+        }
+        setContentView(box)
+    }
+
+    override fun onResume() { super.onResume(); if (ready) awake() }
+    override fun onPause() { ui.removeCallbacks(rest); super.onPause() }
+    fun awake() {
+        if (idle) rest(false)
+        ui.removeCallbacks(rest)
+        val ms = if (BuildConfig.DEBUG && intent.getBooleanExtra("idle", false)) 4000L else prefs.idle * 60_000L
+        if (ms > 0) ui.postDelayed(rest, ms)
+    }
+
+    /** Bezczynność: zostaje tapeta i zegar, który co minutę zmienia miejsce, żeby obraz nie wypalał się na ekranie. */
+    private fun rest(on: Boolean) {
+        if (on && !hasWindowFocus()) { ui.postDelayed(rest, 60_000); return }
+        idle = on
+        rows.animate().alpha(if (on) 0f else 1f).setDuration(if (on) 900 else 150).start()
+        if (on) drift() else place()
+    }
+    private fun drift() {
+        top.alpha = 1f
+        top.translationY = (Math.random() * (rows.height - top.height - 60 * d)).toFloat().coerceAtLeast(0f)
+        top.translationX = -(Math.random() * rows.width * .5).toFloat()
+    }
+
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        if (!ready) return super.dispatchKeyEvent(e)
+        if (e.action == KeyEvent.ACTION_DOWN) {
+            auto = false
+            if (idle) { swallow = true; awake(); return true } // pierwszy przycisk tylko pokazuje kafelki
+            awake()
+        }
+        if (swallow) { if (e.action == KeyEvent.ACTION_UP) swallow = false; return true }
+        return super.dispatchKeyEvent(e)
+    }
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean { if (ready) { auto = false; awake() }; return super.dispatchTouchEvent(e) }
+
+    private fun load(u: Uri) = Pin.guard(this) { Backup.ask(this, prefs, u) { restart() } }
+    fun restart() { intent = Intent(this, HomeActivity::class.java); recreate() }
+
+    fun ask(permission: String, code: Int) = requestPermissions(arrayOf(permission), code)
+    override fun onRequestPermissionsResult(code: Int, names: Array<out String>, r: IntArray) {
+        if (r.firstOrNull() != PackageManager.PERMISSION_GRANTED) { Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_LONG).show(); return }
+        if (code == 21) Dialogs.ownPhotos(this) else if (code == 22) Dialogs.watchNext(this)
     }
 
     fun px(v: Int) = (v * d).toInt()
@@ -89,41 +201,54 @@ class HomeActivity : Activity() {
 
     @Deprecated("Deprecated in Java") override fun onActivityResult(code: Int, result: Int, data: Intent?) {
         if (code == 1 && !isHome(this)) Dialogs.homeButton(this, true) // telewizor nie pozwolił: proponujemy drugi sposób
+        val u = data?.data ?: return
+        if (code == Backup.SAVE) Backup.write(this, prefs, u) else if (code == Backup.LOAD) Backup.ask(this, prefs, u) { restart() }
     }
 
-    /** Tylko do zrzutów ekranu w wersji debug. */
+    /** Język wybrany w ustawieniach albo język systemu. */
     override fun attachBaseContext(c: Context) {
-        val l = if (BuildConfig.DEBUG) Prefs(c).sp.getString("lang", null) else null
-        super.attachBaseContext(if (l == null) c else { Locale.setDefault(Locale(l)); c.createConfigurationContext(android.content.res.Configuration(c.resources.configuration).apply { setLocale(Locale(l)) }) })
+        val l = Prefs(c).lang?.let { Locale(it) }
+        @Suppress("DEPRECATION") Locale.setDefault(l ?: android.content.res.Resources.getSystem().configuration.locale)
+        super.attachBaseContext(if (l == null) c else c.createConfigurationContext(Configuration(c.resources.configuration).apply { setLocale(l) }))
     }
 
     override fun onStart() {
         super.onStart()
+        if (!ready) return
         HomeKey.visiting = false
         registerReceiver(time, IntentFilter().apply { addAction(Intent.ACTION_TIME_TICK); addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED) })
         showTime(); walls.start()
         if (!prefs.asked && !isHome(this) && !HomeKey.enabled(this)) { prefs.asked = true; ui.postDelayed({ if (!isFinishing) Dialogs.homeButton(this) }, 900) }
     }
 
-    override fun onStop() { unregisterReceiver(time); walls.stop(); super.onStop() }
-    override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
+    override fun onStop() { if (ready) { unregisterReceiver(time); walls.stop() }; super.onStop() }
+    override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (ready && level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
     override fun onDestroy() {
-        unregisterReceiver(packages); ui.removeCallbacksAndMessages(null)
+        if (ready) unregisterReceiver(packages)
+        ui.removeCallbacksAndMessages(null)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.unregisterCallback(tv) }
         work.shutdown(); super.onDestroy()
     }
 
     /** Home naciśnięty na ekranie głównym: powrót na początek. */
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (hasWindowFocus()) { last.clear(); focusStart() } }
-    @Deprecated("Deprecated in Java") override fun onBackPressed() { focusStart() } // z ekranu głównego nie ma dokąd wracać
+    override fun onNewIntent(i: Intent) {
+        super.onNewIntent(i)
+        if (!ready) return
+        if (i.action == IMPORT) i.data?.let { load(it) }
+        if (i.getBooleanExtra(WOKE, false)) { auto = prefs.auto != null; tries = 0; ui.removeCallbacks(runAuto); ui.postDelayed(runAuto, 800) }
+        if (hasWindowFocus()) { awake(); last.clear(); focusStart() }
+    }
+    @Deprecated("Deprecated in Java") override fun onBackPressed() { if (ready) focusStart() else super.onBackPressed() } // z ekranu głównego nie ma dokąd wracać
 
     @Suppress("DEPRECATION")
     private fun showTime() {
         val now = Date()
         clock.text = DateFormat.getTimeFormat(this).format(now)
         date.text = SimpleDateFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM"), Locale.getDefault()).format(now)
-        val on = (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).activeNetworkInfo?.isConnected == true
-        net.text = if (on) "" else getString(R.string.offline)
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val vpn = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
+        net.text = if (!online()) getString(R.string.offline) else if (vpn) "VPN" else ""
+        if (idle) drift()
     }
 
     /** Lista aplikacji powstaje w tle, ekran od razu reaguje na pilota. */
@@ -132,10 +257,11 @@ class HomeActivity : Activity() {
         if (work.isShutdown) return
         work.execute {
             val all = HashMap(Items.apps(this, prefs, ::launch))
-            all[Row.INPUTS] = if (BuildConfig.DEBUG && intent.getBooleanExtra("demo", false)) (1..4).map { Item("HDMI$it", "HDMI $it", if (it == 2) "PlayStation 5" else "", R.drawable.i_hdmi, dim = it > 2) } +
-                Item("inputs", getString(R.string.all_inputs), icon = R.drawable.i_input) else Items.inputs(this, ::launch)
+            all[Row.INPUTS] = if (BuildConfig.DEBUG && intent.getBooleanExtra("demo", false)) Items.own(prefs, (1..4).map { Item("HDMI$it", prefs.name("HDMI$it") ?: "HDMI $it", if (it == 2) "PlayStation 5" else "", R.drawable.i_hdmi, dim = it > 2) } +
+                Item("inputs", getString(R.string.all_inputs), icon = R.drawable.i_input)) else Items.inputs(this, prefs, ::launch)
+            all[Row.NEXT] = WatchNext.items(this, prefs, ::launch).also { l -> val locked = prefs.locked.map { it.substringBefore('/') }; for (i in l) i.locked = i.owner in locked }
             all[Row.SETTINGS] = settings()
-            ui.post { if (n == turn && !isDestroyed) build(all) }
+            ui.post { if (n == turn && !isDestroyed) { build(all); if (auto) { ui.removeCallbacks(runAuto); ui.postDelayed(runAuto, 1200) } } }
             for (r in Row.entries) for (i in all[r].orEmpty()) { // obrazki dochodzą po kolei, od góry
                 if (n != turn) return@execute
                 i.load?.let { runCatching(it) }
@@ -157,8 +283,8 @@ class HomeActivity : Activity() {
             val line = LinearLayout(this).apply { clipChildren = false; clipToPadding = false }
             for (i in items) {
                 val t = Tile(this, i, small)
-                t.setOnClickListener { i.open() }
-                t.setOnLongClickListener { if (i.pkg != null) { Dialogs.tile(this, r, i); true } else false }
+                t.setOnClickListener { tap(i) }
+                t.setOnLongClickListener { if (menu(r, i)) { Pin.guard(this) { Dialogs.tile(this, r, i) }; true } else false }
                 t.setOnKeyListener { _, code, e -> key(r, t, code, e) }
                 t.setOnFocusChangeListener { _, on ->
                     if (on) { focusKey = i.key; focusRow = r; last[r] = i.key }
@@ -175,6 +301,8 @@ class HomeActivity : Activity() {
         val same = strips.firstOrNull { it.first == focusRow }?.second?.let { find(it, key) } ?: strips.firstNotNullOfOrNull { find(it.second, key) }
         if (same != null) same.requestFocus() else focusStart()
     }
+
+    private fun menu(r: Row, i: Item) = i.pkg != null || r == Row.INPUTS
 
     private fun find(l: LinearLayout, key: String?): View? = (0 until l.childCount).map { l.getChildAt(it) as Tile }.firstOrNull { it.item.key == key }
 
@@ -194,7 +322,7 @@ class HomeActivity : Activity() {
             KeyEvent.KEYCODE_DPAD_LEFT -> line.getChildAt(at + if (rtl) 1 else -1)
             KeyEvent.KEYCODE_DPAD_RIGHT -> line.getChildAt(at + if (rtl) -1 else 1)
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> strips.getOrNull(i + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1)?.let { n -> find(n.second, last[n.first]) ?: n.second.getChildAt(0) }
-            KeyEvent.KEYCODE_MENU -> { if (e.action == KeyEvent.ACTION_UP) { if (t.item.pkg != null) Dialogs.tile(this, r, t.item) else Dialogs.settings(this) }; return true }
+            KeyEvent.KEYCODE_MENU -> { if (e.action == KeyEvent.ACTION_UP) Pin.guard(this) { if (menu(r, t.item)) Dialogs.tile(this, r, t.item) else Dialogs.settings(this) }; return true }
             else -> return false
         }
         if (e.action == KeyEvent.ACTION_DOWN) to?.requestFocus()
@@ -210,16 +338,16 @@ class HomeActivity : Activity() {
         fun add(id: String, name: Int, icon: Int, f: () -> Unit) { out += Item(id, getString(name), icon = icon, open = f) }
         fun sys(id: String, name: Int, icon: Int, action: String) {
             val i = Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (packageManager.resolveActivity(i, 0) != null) add(id, name, icon) { launch(i) }
+            if (packageManager.resolveActivity(i, 0) != null) add(id, name, icon) { if (id == "s.wifi") launch(i) else Pin.guard(this) { launch(i) } }
         }
         sys("s.tv", R.string.tv_settings, R.drawable.i_gear, Settings.ACTION_SETTINGS)
         sys("s.wifi", R.string.network, R.drawable.i_wifi, Settings.ACTION_WIFI_SETTINGS)
         sys("s.apps", R.string.app_list, R.drawable.i_apps, Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
-        add("s.me", R.string.launcher_settings, R.drawable.i_tune) { Dialogs.settings(this) }
-        HomeKey.stockHomes(this).firstOrNull()?.let { h -> add("s.old", R.string.stock_home, R.drawable.i_back) {
+        add("s.me", R.string.launcher_settings, R.drawable.i_tune) { Pin.guard(this) { Dialogs.settings(this) } }
+        HomeKey.stockHomes(this).firstOrNull()?.let { h -> add("s.old", R.string.stock_home, R.drawable.i_back) { Pin.guard(this) {
             HomeKey.visiting = true
             launch(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setComponent(h).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } }
+        } } }
         add("s.more", R.string.more_paker, R.drawable.i_more) {
             val m = "io.github.jkusa87art.pakermenedzer"
             val i = packageManager.getLeanbackLaunchIntentForPackage(m) ?: packageManager.getLaunchIntentForPackage(m) ?: Intent(Intent.ACTION_VIEW, Uri.parse("https://pakersoft.com/"))
@@ -229,7 +357,9 @@ class HomeActivity : Activity() {
     }
 
     companion object {
-        val TITLES = mapOf(Row.INPUTS to R.string.row_inputs, Row.WATCH to R.string.row_watch, Row.TOOLS to R.string.row_tools, Row.GAMES to R.string.row_games, Row.SETTINGS to R.string.row_settings)
+        const val WOKE = "woke"
+        const val IMPORT = "io.github.jkusa87art.launcher.IMPORT"
+        val TITLES = mapOf(Row.INPUTS to R.string.row_inputs, Row.NEXT to R.string.row_continue, Row.WATCH to R.string.row_watch, Row.TOOLS to R.string.row_tools, Row.GAMES to R.string.row_games, Row.SETTINGS to R.string.row_settings)
 
         @Suppress("DEPRECATION")
         fun isHome(c: Context): Boolean = c.packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == c.packageName

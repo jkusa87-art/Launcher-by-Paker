@@ -1,7 +1,7 @@
 package io.github.jkusa87art.launcher
 
 /** Rzędy ekranu głównego, w kolejności od góry. */
-enum class Row { INPUTS, WATCH, TOOLS, GAMES, SETTINGS }
+enum class Row { INPUTS, NEXT, WATCH, TOOLS, GAMES, SETTINGS }
 
 /** Czysta logika układu, bez Androida: testy w ModelTest. */
 object Model {

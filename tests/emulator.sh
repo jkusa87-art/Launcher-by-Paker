@@ -23,6 +23,48 @@ key KEYCODE_DPAD_UP; shot 3-wejscia; key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT; 
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 5-dol
 key KEYCODE_MENU; sleep 1; shot 6-ustawienia; key KEYCODE_BACK
 key KEYCODE_DPAD_UP KEYCODE_MENU; sleep 1; shot 7-menu-kafelka; key KEYCODE_BACK
+echo "--- nowe funkcje 0.2 (stukanie po napisach)"
+cat > stuk.py <<'PY'
+import re,subprocess,sys,time
+want=sys.argv[1]; long=len(sys.argv)>2
+for _ in range(6):
+    subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
+    x=subprocess.run('adb exec-out cat /sdcard/u.xml',shell=True,capture_output=True).stdout.decode('utf8','replace')
+    for n in re.findall(r'<node[^>]*>',x):
+        t=re.search(r' text="([^"]*)"',n)[1]; d=re.search(r'content-desc="([^"]*)"',n)[1]
+        if want in (t,d) or (want.endswith('*') and (t.startswith(want[:-1]) or d.startswith(want[:-1]))):
+            a,b,c,e=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()); X,Y=(a+c)//2,(b+e)//2
+            subprocess.run(f'adb shell input swipe {X} {Y} {X} {Y} 900' if long else f'adb shell input tap {X} {Y}',shell=True); time.sleep(1); sys.exit(0)
+    time.sleep(1)
+print('NIE MA:',want); sys.exit(1)
+PY
+t(){ python3 stuk.py "$@"; }
+has(){ python3 - "$1" <<'PY'
+import subprocess,sys
+subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
+sys.exit(0 if sys.argv[1] in subprocess.run('adb exec-out cat /sdcard/u.xml',shell=True,capture_output=True).stdout.decode('utf8','replace') else 1)
+PY
+}
+go(){ adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true "$@" > /dev/null; sleep 4; }
+go; t "HDMI 1" dlugo; shot 10-menu-wejscia; t "Nazwa"; shot 11-nazwy; t "Dekoder"; sleep 1; has "Dekoder, HDMI 1" || has "Dekoder" && ok "nazwa wejścia" || no "nazwa wejścia"
+t "YouTube" dlugo; t "Uruchamiaj po włączeniu telewizora"; adb shell am force-stop com.google.android.youtube.tv
+t "Ustawienia launchera"; shot 12-ustawienia; t "Blokada PIN*"; shot 13-pin-opis; t "Ustaw PIN"; key 9 10 11 12; sleep 1; key 9 10 11 12; sleep 2
+t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok "zły PIN odrzucony" || no "zły PIN"; key 9 10 11 12; sleep 1; t "Zablokuj PIN-em"; sleep 2; shot 15-klodka
+t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
+adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
+adb shell am force-stop com.google.android.youtube.tv
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
+for i in 1 2 3; do key KEYCODE_PAGE_DOWN; done; for i in $(seq 14); do key KEYCODE_DPAD_DOWN; done; t "Load a copy of the settings"; shot 16-wczytaj; t "Load"; sleep 5
+has "Dekoder" && ok "kopia wczytana po czyszczeniu danych" || no "kopia"; adb shell am start -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2; shot 17-po-kopii
+echo "--- kontynuuj oglądanie"
+adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:'intent:#Intent\;action=android.settings.SETTINGS\;end' 2>&1 | tail -3
+adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
+adb shell "run-as $P sed -i 's#</map>#<boolean name=\"next\" value=\"true\" /></map>#' shared_prefs/launcher.xml"; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
+echo "--- bezczynność i telefon"
+go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
+adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"
+adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria (debug)"
 echo "--- plik wydania (zmniejszony przez R8)"
 adb uninstall $P > /dev/null
 bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystore t.jks -storepass proba123 -alias t -dname CN=t -keyalg RSA -validity 9 2>/dev/null
@@ -31,6 +73,7 @@ adb install -r t.apk
 adb shell am start -W -n $P/.HomeActivity | tee start.txt; sleep 5; key KEYCODE_BACK; sleep 2
 adb shell am force-stop $P; sleep 1; echo "--- drugi, zimny start"; adb shell am start -W -n $P/.HomeActivity | grep -E 'TotalTime|State'; sleep 12
 top | grep -q $P/.HomeActivity && ok "ekran główny działa" || no "ekran główny: $(top)"
+sleep 5; a=$(adb shell cat /proc/$(adb shell pidof $P)/stat | awk '{print $14+$15}'); sleep 20; b=$(adb shell cat /proc/$(adb shell pidof $P)/stat | awk '{print $14+$15}'); echo "procesor w spoczynku: $((b-a)) setnych sekundy w 20 s"
 adb shell dumpsys meminfo $P | grep -E 'TOTAL|Graphics|Java Heap|Native Heap' | head -6; shot 8-wydanie
 echo "--- przycisk Home przez usługę ułatwień dostępu"
 key KEYCODE_HOME; sleep 2; echo "bez usługi: $(top)"
@@ -44,7 +87,7 @@ if [ -n "$STOCK" ]; then
 fi
 adb shell settings put secure enabled_accessibility_services '""'; sleep 1
 echo "--- przycisk Home jako ekran domyślny"
-adb shell cmd package set-home-activity $P/.HomeActivity; adb shell am start -a android.settings.SETTINGS > /dev/null; sleep 3; key KEYCODE_HOME; sleep 3
+adb shell cmd package set-home-activity $P/.Home; adb shell am start -a android.settings.SETTINGS > /dev/null; sleep 3; key KEYCODE_HOME; sleep 3
 top | grep -q $P && ok "Home otwiera launcher (domyślny)" || echo "INFO ten telewizor nie pozwala zmienić domyślnego: $(top)"
 adb logcat -d | grep -E 'FATAL EXCEPTION|ANR in '"$P" -A12 | grep -B2 -A12 $P && no "awaria w logu" || ok "bez awarii"
 adb logcat -d -s Launcher | tail -5

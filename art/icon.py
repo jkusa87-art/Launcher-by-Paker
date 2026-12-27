@@ -30,10 +30,10 @@ R = 'android/app/src/main/res'
 Image.open('art/icon.png').resize((192, 192), Image.LANCZOS).save(R + '/drawable/ic_launcher.png')
 I = base64.b64encode(open('art/icon.png', 'rb').read()).decode()
 B = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 180"><rect width="320" height="180" fill="#101722"/>
-<image xlink:href="data:image/png;base64,{I}" x="18" y="34" width="104" height="104"/><g font-family="Inter"><text x="134" y="90" font-size="32" font-weight="700" fill="#fff">Launcher</text><text x="135" y="114" font-size="16" fill="#f08a24">by Paker</text></g></svg>'''
+<image xlink:href="data:image/png;base64,{I}" x="18" y="34" width="104" height="104"/><g font-family="Inter"><text x="134" y="90" font-size="26" font-weight="700" fill="#fff">TV Launcher</text><text x="135" y="114" font-size="16" fill="#f08a24">by Paker</text></g></svg>'''
 png(B, R + '/drawable-xhdpi/banner.png', 320)
-for l, t, f in (('pl', 'lekki ekran główny na telewizor (wersja testowa)', 'bez reklam · bez konta'), ('en', 'a light home screen for your TV (test version)', 'no ads · no account')):
+for l, n, t, f in (('pl', 'Launcher na telewizor', 'lekki ekran główny, tylko na telewizor (wersja testowa)', 'bez reklam · bez konta'), ('en', 'TV Launcher', 'a light home screen, for TVs only (test version)', 'no ads · no account')):
     S = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320"><defs><linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#1d1a20"/><stop offset=".5" stop-color="#101a30"/><stop offset="1" stop-color="#18223d"/></linearGradient></defs>
 <rect width="1200" height="320" fill="url(#n)"/><rect y="314" width="1200" height="6" fill="#ff6f0f"/><image xlink:href="data:image/png;base64,{I}" x="72" y="50" width="200" height="200"/>
-<g font-family="Inter"><text x="332" y="131" font-size="60" font-weight="700" fill="#fff">Launcher <tspan font-weight="500" fill="#ff8f35">by Paker</tspan></text><text x="332" y="184" font-size="30" fill="#c9d6e6">{t}</text><text x="332" y="232" font-size="20" fill="#8a99ad">{f} · <tspan font-weight="700" fill="#ffbe85">pakersoft.com</tspan></text></g></svg>'''
+<g font-family="Inter"><text x="332" y="131" font-size="54" font-weight="700" fill="#fff">{n} <tspan font-weight="500" fill="#ff8f35">by Paker</tspan></text><text x="332" y="184" font-size="30" fill="#c9d6e6">{t}</text><text x="332" y="232" font-size="20" fill="#8a99ad">{f} · <tspan font-weight="700" fill="#ffbe85">pakersoft.com</tspan></text></g></svg>'''
     png(S, f'.github/readme/baner-{l}.png', 1200)
