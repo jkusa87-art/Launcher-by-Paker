@@ -69,7 +69,7 @@ class HomeActivity : Activity() {
         // górna belka przewija się razem z rzędami, więc nic na siebie nie nachodzi
         clock = text(34f, Color.WHITE); date = text(14f, 0xFFDCE4F0.toInt()); net = text(13f, ORANGE)
         val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock); addView(date); addView(net) }
-        val credit = text(10f, 0xB3FFFFFF.toInt()).apply { maxLines = 1 }
+        val credit = text(10f, 0xB3FFFFFF.toInt()).apply { maxLines = 1; gravity = Gravity.START }
         val top = FrameLayout(this).apply {
             addView(credit, FrameLayout.LayoutParams(px(420), WRAP_CONTENT, Gravity.START or Gravity.TOP))
             addView(right, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END or Gravity.TOP))

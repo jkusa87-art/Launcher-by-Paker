@@ -16,6 +16,9 @@
 
 Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów. Bez reklam, bez konta i bez śledzenia. Plik ma około 150 KB.
 
+<p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Ekran główny: wejścia HDMI, oglądanie, narzędzia, ustawienia"></p>
+<p align="center"><sub>Tapeta: Krzysztof Golik, CC BY-SA 4.0, Wikimedia Commons. Wejścia HDMI na zrzucie są przykładowe.</sub></p>
+
 ## 📥 Pobierz
 
 | System | Plik |
