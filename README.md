@@ -1,0 +1,87 @@
+<!-- PAKER:START -->
+<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-pl.png" width="100%" alt="Launcher by Paker – lekki ekran główny na telewizor (wersja testowa)"></a></p>
+
+<p align="center"><b>🇵🇱 Polski</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a></p>
+
+<p align="center">
+  <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/Launcher-by-Paker?label=pobierz&style=for-the-badge&color=f08a24" alt="Najnowsza wersja"></a>
+  <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/Launcher-by-Paker/total?label=pobrania&style=for-the-badge" alt="Liczba pobrań"></a>
+  <img src="https://img.shields.io/badge/działa%20na-Android%20TV%20%7C%20Google%20TV-blue?style=for-the-badge" alt="Android TV | Google TV">
+  <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/strona-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
+</p>
+
+# Launcher by Paker
+
+**Lekki ekran główny na telewizor (wersja testowa).**
+
+Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów. Bez reklam, bez konta i bez śledzenia. Plik ma około 150 KB.
+
+## 📥 Pobierz
+
+| System | Plik |
+|---|---|
+| **Android TV / Google TV** (Android 6 lub nowszy) | [`Launcher-Android.apk`](https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest/download/Launcher-Android.apk) |
+
+Suma kontrolna jest w pliku `SHA256SUMS.txt` przy wydaniu.
+
+## 💬 Uwagi i pomysły
+
+Napisz, na jakim telewizorze go używasz i co nie działa: **[wiadomość](https://pakersoft.com/feedback/index.html#app=launcher&lang=pl)** albo pakersoft@gmail.com.
+
+[Prywatność](PRIVACY.md) · [Bezpieczeństwo](SECURITY.md) · [Licencja](LICENSE.txt) · [Składniki](NOTICE.md)
+
+## 🧰 Inne programy Paker
+
+<p align="center">
+  <a href="https://pakersoft.com/?app=paker"><img src="https://pakersoft.com/banner/paker.png" width="48" height="48" alt="Paker" title="Paker"></a>
+  <a href="https://pakersoft.com/?app=pdf-reader"><img src="https://pakersoft.com/banner/pdf-reader.png" width="48" height="48" alt="Czytnik PDF by Paker" title="Czytnik PDF by Paker"></a>
+  <a href="https://pakersoft.com/?app=pdf-editor"><img src="https://pakersoft.com/banner/pdf-editor.png" width="48" height="48" alt="Edytor PDF by Paker" title="Edytor PDF by Paker"></a>
+  <a href="https://pakersoft.com/?app=office"><img src="https://pakersoft.com/banner/office.png" width="48" height="48" alt="Office by Paker" title="Office by Paker"></a>
+  <a href="https://pakersoft.com/?app=print-to-pdf"><img src="https://pakersoft.com/banner/print-to-pdf.png" width="48" height="48" alt="Drukuj do PDF by Paker" title="Drukuj do PDF by Paker"></a>
+  <a href="https://pakersoft.com/?app=photo"><img src="https://pakersoft.com/banner/photo.png" width="48" height="48" alt="Przeglądarka i Edytor Zdjęć by Paker" title="Przeglądarka i Edytor Zdjęć by Paker"></a>
+  <a href="https://pakersoft.com/?app=video"><img src="https://pakersoft.com/banner/video.png" width="48" height="48" alt="Całe Twoje Wideo by Paker" title="Całe Twoje Wideo by Paker"></a>
+  <a href="https://pakersoft.com/?app=music"><img src="https://pakersoft.com/banner/music.png" width="48" height="48" alt="Cała Twoja Muzyka by Paker" title="Cała Twoja Muzyka by Paker"></a>
+  <a href="https://pakersoft.com/?app=radio"><img src="https://pakersoft.com/banner/radio.png" width="48" height="48" alt="Radio by Paker" title="Radio by Paker"></a>
+  <a href="https://pakersoft.com/?app=iptv"><img src="https://pakersoft.com/banner/iptv.png" width="48" height="48" alt="IPTV by Paker" title="IPTV by Paker"></a>
+  <a href="https://pakersoft.com/?app=wifi-scanner"><img src="https://pakersoft.com/banner/wifi-scanner.png" width="48" height="48" alt="Skaner Wi-Fi by Paker" title="Skaner Wi-Fi by Paker"></a>
+  <a href="https://pakersoft.com/?app=remote"><img src="https://pakersoft.com/banner/remote.png" width="48" height="48" alt="Pomoc i Dostęp Zdalny by Paker" title="Pomoc i Dostęp Zdalny by Paker"></a>
+  <a href="https://pakersoft.com/?app=hardcheck"><img src="https://pakersoft.com/banner/hardcheck.png" width="48" height="48" alt="HardCheck by Paker" title="HardCheck by Paker"></a>
+  <a href="https://pakersoft.com/?app=qr"><img src="https://pakersoft.com/banner/qr.png" width="48" height="48" alt="QR Skaner i Generator by Paker" title="QR Skaner i Generator by Paker"></a>
+</p>
+<p align="center"><a href="https://pakersoft.com/"><b>Zobacz wszystkie na pakersoft.com</b></a></p>
+
+<!-- PAKER:KONIEC -->
+
+---
+
+## Przycisk Home
+
+Przy pierwszym uruchomieniu launcher pyta, jak ma działać przycisk Home:
+
+1. **Ustaw jako domyślny**: najprostszy sposób, ale wiele telewizorów na to nie pozwala.
+2. **Ułatwienia dostępu**: włącz tam *Launcher by Paker*. Usługa reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.
+
+Od Androida 13 system może zablokować to ustawienie dla aplikacji spoza sklepu. Wtedy wejdź w *Ustawienia → Aplikacje → Launcher by Paker* i zezwól na ustawienia z ograniczeniami, a jeśli telewizor nie ma tej opcji, użyj komputera z ADB (polecenie zastępuje listę włączonych usług ułatwień dostępu):
+
+```
+adb shell settings put secure enabled_accessibility_services io.github.jkusa87art.launcher/io.github.jkusa87art.launcher.HomeKey
+adb shell settings put secure accessibility_enabled 1
+```
+
+Fabryczny ekran główny zostaje w telewizorze. Wrócisz do niego kafelkiem **Poprzedni ekran główny**, a na stałe wyłączając usługę albo odinstalowując launcher.
+
+## Obsługa pilotem
+
+- **OK** otwiera aplikację, **przytrzymane OK** albo **Menu** pokazuje: przesuń, przenieś do innego rzędu, ukryj, odinstaluj.
+- Każdy rząd pamięta ostatnio wybrany kafelek. **Home** i **Wstecz** wracają na początek.
+- *Ustawienia launchera*: tapety (zdjęcia, rysunki bez internetu, ciemne tło), jak często się zmieniają, wielkość kafelków, ukryte aplikacje.
+
+## Znane ograniczenia
+
+- Listę wejść HDMI udostępnia producent telewizora, więc na niektórych modelach może być niepełna. Na przystawkach rząd wejść się nie pojawia.
+- Aktualizacja Google TV może zablokować przejmowanie przycisku Home.
+- Wersja testowa była sprawdzana na emulatorze Android TV 12. Na prawdziwych telewizorach testy dopiero się zaczynają.
+
+## Budowanie
+
+Czysty Kotlin bez bibliotek: `cd android && gradle assembleDebug`. Teksty w 14 językach tworzy `tools/teksty.py`. Próbę na emulatorze robi `tests/emulator.sh`.

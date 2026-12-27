@@ -23,7 +23,7 @@ object Commons {
             val w = i.optInt("width"); val h = i.optInt("height")
             if (w < 1920 || h < 1 || w.toDouble() / h !in 1.4..2.4) continue // tylko zdjęcia, które wypełnią ekran 16:9
             val url = i.optString("thumburl")
-            if (!url.startsWith("https://upload.wikimedia.org/")) continue
+            if (!Regex("https://[a-z]+\\.wikimedia\\.org/.*").matches(url)) continue
             val m = i.optJSONObject("extmetadata") ?: continue
             fun meta(n: String) = plain(m.optJSONObject(n)?.optString("value") ?: "")
             val license = meta("LicenseShortName")
