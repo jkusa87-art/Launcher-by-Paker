@@ -2,6 +2,7 @@
 # Próba na prawdziwym obrazie Android TV: start, pilot, menu, tapety, przycisk Home, pamięć i czas startu.
 P=io.github.jkusa87art.launcher; S=shots; mkdir -p $S; bad=0
 ok(){ echo "OK   $1"; }; no(){ echo "BŁĄD $1"; bad=1; }
+jez(){ adb shell "run-as $P sh -c 'mkdir -p shared_prefs; echo \"<map><string name=\\\"lang\\\">$1</string>$2</map>\" > shared_prefs/launcher.xml'"; adb shell "run-as $P cat shared_prefs/launcher.xml"; }
 shot(){ adb exec-out screencap -p > $S/$1.png; }
 top(){ adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity|ResumedActivity:'; }
 key(){ for k in "$@"; do adb shell input keyevent $k; sleep .4; done; }
@@ -15,7 +16,7 @@ curl -s -A "$UA" "$Q&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiextmetadat
 echo "--- widok z przykładowymi wejściami (tylko wersja debug)"
 adb shell am start -W -n $P/.HomeActivity --ez demo true; sleep 4; shot 1-pierwsze-uruchomienie
 key KEYCODE_DPAD_CENTER; sleep 3; shot 1b-domyslny; echo "po Ustaw jako domyślny: $(top)"; key KEYCODE_BACK; sleep 1; shot 1c-odmowa; key KEYCODE_BACK; sleep 1; echo "dalej: $(top)"
-adb shell am force-stop $P; adb shell "run-as $P sed -i 's#</map>#<string name=\"lang\">pl</string></map>#' shared_prefs/launcher.xml"; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2
+adb shell am force-stop $P; jez pl; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2
 for i in $(seq 40); do n=$(adb shell run-as $P ls files/wall 2>/dev/null | grep -c '^p.*jpg'); [ "$n" -ge 2 ] && break; sleep 3; done
 [ "${n:-0}" -ge 1 ] && ok "tapety z internetu: $n" || no "tapety się nie pobrały"
 adb logcat -d -s Launcher | tail -8; adb shell run-as $P ls -la files/wall; sleep 2; shot 2-start; key KEYCODE_DPAD_UP KEYCODE_MENU KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_CENTER; key KEYCODE_DPAD_DOWN; sleep 3; shot 2b-nastepna-tapeta
@@ -57,12 +58,14 @@ go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawie�
 adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
 for i in 1 2 3; do key KEYCODE_PAGE_DOWN; done; for i in $(seq 14); do key KEYCODE_DPAD_DOWN; done; t "Load a copy of the settings"; shot 16-wczytaj; t "Load"; sleep 5
 has "Dekoder" && ok "kopia wczytana po czyszczeniu danych" || no "kopia"; adb shell am start -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2; shot 17-po-kopii
+echo "--- kopia otwarta z menedżera plików"; id=$(adb shell content query --uri content://media/external/downloads --projection _id:_display_name | grep Launcher-TV | sed 's/.*_id=\([0-9]*\).*/\1/' | tail -1)
+adb shell am start -a android.intent.action.VIEW -t application/json -d content://media/external/downloads/$id --grant-read-uri-permission -n $P/.ImportActivity 2>&1 | tail -1; sleep 3; shot 17b-z-pliku; key KEYCODE_BACK
 echo "--- kontynuuj oglądanie"
-adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:'intent:#Intent\;action=android.settings.SETTINGS\;end' 2>&1 | tail -3
+adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:test 2>&1 | tail -3
 adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
-adb shell "run-as $P sed -i 's#</map>#<boolean name=\"next\" value=\"true\" /></map>#' shared_prefs/launcher.xml"; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
+adb shell am force-stop $P; jez pl '<boolean name=\\\"next\\\" value=\\\"true\\\" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
 echo "--- bezczynność i telefon"
-go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
+go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria (debug)"
 echo "--- plik wydania (zmniejszony przez R8)"
