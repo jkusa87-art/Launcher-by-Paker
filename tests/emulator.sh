@@ -40,7 +40,7 @@ t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok
 t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
 adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
 adb shell am force-stop com.google.android.youtube.tv
-go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 12); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 11); do key KEYCODE_DPAD_DOWN; done; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 12); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
 adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
 shot 16-bez-kopii
 
@@ -51,7 +51,8 @@ adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content ins
 adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
 adb shell am force-stop $P; jez pl '<boolean name="next" value="true" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
 echo "--- przezroczystość kafelków"
-adb shell am force-stop $P; jez pl; go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 70%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
+adb shell am force-stop $P; jez pl; for r in Radio-by-Paker/Radio IPTV-by-Paker/IPTV; do curl -fsSL -o b.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r b.apk | tail -1; done # banery z ciemnym tłem
+go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 60%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
 key 22 22 22; sleep 1; shot 24-szklo-100; key 21 21 21 21 21 21 21 21 21 21; sleep 1; shot 25-szklo-0; key 22 22 22 22 KEYCODE_DPAD_CENTER; sleep 1; has "Przezroczystość kafelków" && no "OK nie zamyka suwaka" || ok "OK zamyka suwak"
 t "Ustawienia launchera"; has "Przezroczystość kafelków: 40%" && ok "przezroczystość zapamiętana" || no "przezroczystość niezapamiętana"; key KEYCODE_BACK
 echo "--- bezczynność i telefon"

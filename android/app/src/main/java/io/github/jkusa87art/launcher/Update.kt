@@ -94,6 +94,7 @@ class Update(private val a: HomeActivity) {
             .setPositiveButton(R.string.up_yes) { _, _ -> start(v) }
             .setNegativeButton(R.string.up_skip) { _, _ -> dev.edit().putString(SKIP, v).apply() }
             .setOnDismissListener { box = null; found = null }.show()
+        box?.getButton(AlertDialog.BUTTON_POSITIVE)?.requestFocus()
     }
 
     private fun allowed() = Build.VERSION.SDK_INT < 26 || a.packageManager.canRequestPackageInstalls()
