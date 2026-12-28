@@ -139,16 +139,15 @@ object Dialogs {
     }
 
     /** Dwa sposoby na przycisk Home: zwykły (ekran główny Androida) i przez usługę ułatwień dostępu, gdy telewizor nie pozwala na pierwszy. */
-    fun homeButton(a: HomeActivity, refused: Boolean = false) {
+    fun homeButton(a: HomeActivity, refused: Boolean = false): AlertDialog {
         val home = HomeActivity.isHome(a); val key = HomeKey.enabled(a)
         val b = AlertDialog.Builder(a).setTitle(R.string.home_button)
         if (home || key) b.setMessage(R.string.home_ok).setPositiveButton(android.R.string.ok, null)
         else if (refused) {
-            b.setMessage(R.string.home_refused).setPositiveButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }.setNegativeButton(R.string.later, null).show()
-            return
+            return b.setMessage(R.string.home_refused).setPositiveButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }.setNegativeButton(R.string.later, null).show()
         } else b.setMessage(R.string.home_text).setPositiveButton(R.string.home_default) { _, _ -> askDefault(a) }.setNegativeButton(R.string.later, null)
         if (!home && !key) b.setNeutralButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-        b.show()
+        return b.show()
     }
 
     @Suppress("DEPRECATION")

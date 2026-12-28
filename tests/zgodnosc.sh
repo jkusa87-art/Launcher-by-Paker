@@ -25,5 +25,6 @@ else
 fi
 [ "$1" = telefon ] || { adb shell settings put secure enabled_accessibility_services '""'; S=shots; . tests/aktualizacja.sh; }
 adb logcat -d -s Launcher | grep -v beginning | tail -8
-adb logcat -d | grep -A16 'FATAL EXCEPTION' | grep -B2 -A14 "$P" && no "awaria" || ok "bez awarii"
+# Android 7 potrafi w trakcie podmiany pliku uruchomić proces ze starej ścieżki; sam go zaraz ponawia
+adb logcat -d | grep -A16 'FATAL EXCEPTION' | grep -B2 -A14 "$P" > awaria.txt; cat awaria.txt; [ -s awaria.txt ] && ! grep -q "failed to add asset path /data/app" awaria.txt && no "awaria" || ok "bez awarii"
 exit $bad

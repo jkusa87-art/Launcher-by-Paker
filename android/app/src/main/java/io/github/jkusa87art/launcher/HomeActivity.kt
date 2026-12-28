@@ -159,7 +159,9 @@ class HomeActivity : Activity() {
     override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
     override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
     /** Nic innego się nie dzieje, więc można o coś zapytać. */
-    fun calm() = hasWindowFocus() && !idle && !auto
+    fun calm() = hasWindowFocus() && !idle && !auto && !asking && question?.isShowing != true
+    private var asking = false // zaraz pojawi się pytanie o przycisk Home
+    private var question: android.app.Dialog? = null
     /** Nowa przezroczystość ramek bez przeładowania listy. */
     fun glass() { Tile.glass = prefs.glass; for ((_, s) in strips) for (k in 0 until s.childCount) s.getChildAt(k).invalidate() }
     override fun onPause() { ui.removeCallbacks(rest); super.onPause() }
@@ -226,7 +228,7 @@ class HomeActivity : Activity() {
         HomeKey.visiting = false
         registerReceiver(time, IntentFilter().apply { addAction(Intent.ACTION_TIME_TICK); addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED) })
         showTime(); walls.start()
-        if (!prefs.asked && !isHome(this) && !HomeKey.enabled(this)) { prefs.asked = true; ui.postDelayed({ if (!isFinishing) Dialogs.homeButton(this) }, 900) }
+        if (!prefs.asked && !isHome(this) && !HomeKey.enabled(this)) { prefs.asked = true; asking = true; ui.postDelayed({ asking = false; if (!isFinishing) question = Dialogs.homeButton(this) }, 900) }
     }
 
     override fun onStop() { if (ready) { unregisterReceiver(time); walls.stop() }; super.onStop() }
