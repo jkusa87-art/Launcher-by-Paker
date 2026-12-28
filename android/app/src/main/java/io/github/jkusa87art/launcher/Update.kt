@@ -80,7 +80,7 @@ class Update(private val a: HomeActivity) {
             a.runOnUiThread {
                 busy = false
                 if (v != null) dev.edit().putLong(AT, System.currentTimeMillis()).apply()
-                if (Versions.newer(v, BuildConfig.VERSION_NAME) && (hand || dev.getString(SKIP, null) != v)) { found = v; show() }
+                if (Versions.newer(v, BuildConfig.VERSION_NAME) && (hand || dev.getString(SKIP, null) != v)) { found = v; if (hand) show() else a.window.decorView.postDelayed({ show() }, 2000) } // najpierw pytanie o przycisk Home
                 else if (hand) say(if (v == null) a.getString(R.string.up_fail) else a.getString(R.string.up_none, BuildConfig.VERSION_NAME))
             }
         }

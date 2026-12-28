@@ -3,7 +3,7 @@ V=$(python3 -c "import json;print(json.load(open('wersja.json'))['version'])")
 ver(){ adb shell dumpsys package $P | grep -m1 versionName | sed 's/.*=//' | tr -d '\r'; }
 logi(){ adb logcat -d -s Launcher | grep -E 'aktualizacja|instalator' | tail -4; }
 zgoda(){ adb shell appops set $P REQUEST_INSTALL_PACKAGES allow 2>/dev/null; adb shell settings put secure install_non_market_apps 1 2>/dev/null; adb shell settings put global install_non_market_apps 1 2>/dev/null; }
-stary(){ adb uninstall $P > /dev/null; adb install -r $1 | tail -1; [ -n "$2" ] && zgoda; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 4; python3 tests/stuk.py "Later|LATER"; }
+stary(){ adb uninstall $P > /dev/null; adb install -r $1 | tail -1; [ -n "$2" ] && zgoda; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 8; python3 tests/stuk.py "Later|LATER"; sleep 1; }
 echo "--- aktualizacja: prawdziwy GitHub"; stary a0.apk zgoda
 python3 tests/stuk.py --jest "0.0.1" && ok "pytanie o nową wersję" || no "brak pytania o nową wersję"; adb exec-out screencap -p > $S/${N:-api}-nowa-wersja.png
 python3 tests/stuk.py "Update|UPDATE"; for i in $(seq 20); do adb logcat -d -s Launcher | grep -q "suma zgodna" && break; sleep 2; done
@@ -18,5 +18,5 @@ fi
 sleep 6
 if [ "$(ver)" != "$V" ]; then adb exec-out screencap -p > $S/${N:-api}-instalator.png; python3 tests/stuk.py "Install|INSTALL|Update|UPDATE"; fi
 for i in $(seq 15); do [ "$(ver)" = "$V" ] && break; sleep 2; done; sleep 5
-[ "$(ver)" = "$V" ] && ok "zaktualizowany do $V" || { no "nadal $(ver)"; adb logcat -d | grep -iE "PackageInstaller|PackageManager|InstallPackage|DefContainer|installd|verif|InstallApp" | tail -40; }
+[ "$(ver)" = "$V" ] && ok "zaktualizowany do $V" || { no "nadal $(ver)"; adb logcat -d | grep -E "START u0|Launcher:" | cut -c1-250 | tail -25; }
 top | grep -q "$P/.HomeActivity" && ok "po aktualizacji wraca ekran główny" || no "po aktualizacji: $(top)"; adb shell settings put secure enabled_accessibility_services '""'; logi; echo "po aktualizacji: $(top)"; adb exec-out screencap -p > $S/${N:-api}-po-aktualizacji.png; kill $SV

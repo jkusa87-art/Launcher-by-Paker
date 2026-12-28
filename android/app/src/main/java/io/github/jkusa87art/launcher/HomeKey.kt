@@ -35,7 +35,7 @@ class HomeKey : AccessibilityService() {
         stock = stockHomes(this).flatMap { h -> listOfNotNull(h, runCatching { packageManager.getActivityInfo(h, 0).targetActivity }.getOrNull()?.let { ComponentName(h.packageName, it) }) }.toSet()
         on = true
         registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
-        if (SystemClock.elapsedRealtime() < 180_000 || Update.justDone(this)) open() // telewizor właśnie się włączył
+        if (HomeActivity.seen == 0L && (SystemClock.elapsedRealtime() < 180_000 || Update.justDone(this))) open() // telewizor właśnie się włączył; pokazanego już ekranu nie wyciągamy na wierzch drugi raz
     }
 
     override fun onKeyEvent(e: KeyEvent): Boolean {
