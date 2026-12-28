@@ -13,9 +13,10 @@ if [ "$1" = telefon ]; then
 else
   key KEYCODE_BACK KEYCODE_BACK; sleep 1; wait_top && ok "działa" || no "nie działa: $(top)"
   key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_MENU; sleep 2; adb exec-out screencap -p > shots/$N-2.png; key KEYCODE_BACK
-  for i in $(seq 20); do adb logcat -d -s Launcher | grep -q pasuje && break; sleep 2; done; adb logcat -d -s Launcher | tail -3; sleep 12; adb exec-out screencap -p > shots/$N-3.png
+  for i in $(seq 20); do adb logcat -d -s Launcher | grep -q pasuje && break; sleep 2; done; adb logcat -d -s Launcher | tail -3; sleep 12; adb logcat -d -s Launcher | grep -qE "SSL|HTTP [45]" && no "tapety" || ok "tapety"; adb exec-out screencap -p > shots/$N-3.png
   adb shell settings put secure enabled_accessibility_services $P/$P.HomeKey; adb shell settings put secure accessibility_enabled 1; sleep 4
   adb shell am start -a android.settings.SETTINGS > /dev/null; sleep 4; top | grep -q $P && no "ustawienia się nie otworzyły"; key KEYCODE_HOME; sleep 2; wait_top && ok "Home przez usługę" || no "Home przez usługę: $(top)"
 fi
+adb logcat -d -s Launcher | grep -v beginning | tail -8
 adb logcat -d | grep -A16 'FATAL EXCEPTION' | grep -B2 -A14 "$P" && no "awaria" || ok "bez awarii"
 exit $bad

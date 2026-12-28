@@ -154,7 +154,7 @@ class HomeActivity : Activity() {
         setContentView(box)
     }
 
-    override fun onResume() { super.onResume(); if (ready) awake() }
+    override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
     override fun onPause() { ui.removeCallbacks(rest); super.onPause() }
     fun awake() {
         if (idle) rest(false)
@@ -237,6 +237,7 @@ class HomeActivity : Activity() {
         if (!ready) return
         if (i.action == IMPORT) i.data?.let { load(it) }
         if (i.getBooleanExtra(WOKE, false)) { auto = prefs.auto != null; tries = 0; ui.removeCallbacks(runAuto); ui.postDelayed(runAuto, 800) }
+        seen = SystemClock.elapsedRealtime()
         if (hasWindowFocus()) { awake(); last.clear(); focusStart() }
     }
     @Deprecated("Deprecated in Java") override fun onBackPressed() { if (ready) focusStart() else super.onBackPressed() } // z ekranu głównego nie ma dokąd wracać
@@ -359,6 +360,8 @@ class HomeActivity : Activity() {
 
     companion object {
         const val WOKE = "woke"
+        /** kiedy ekran główny ostatnio się pokazał */
+        @Volatile var seen = 0L
         const val IMPORT = "io.github.jkusa87art.launcher.IMPORT"
         val TITLES = mapOf(Row.INPUTS to R.string.row_inputs, Row.NEXT to R.string.row_continue, Row.WATCH to R.string.row_watch, Row.TOOLS to R.string.row_tools, Row.GAMES to R.string.row_games, Row.SETTINGS to R.string.row_settings)
 

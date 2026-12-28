@@ -19,7 +19,13 @@ import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
 import java.util.concurrent.Executors
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManagerFactory
 import kotlin.math.sin
 
 /** Zmieniające się tapety. Zegar chodzi tylko wtedy, gdy ekran główny jest widoczny, a obraz znika z pamięci, gdy działa inna aplikacja. */
@@ -122,7 +128,21 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         if (need <= 0) prefs.dev.edit().putLong("fresh", now).apply()
     }
 
+    /** Android 6 i 7 nie znają dzisiejszych urzędów certyfikacji, więc dostają ich listę od nas. Sprawdzanie certyfikatu zostaje pełne. */
+    private val oldTls: SSLSocketFactory? by lazy {
+        if (Build.VERSION.SDK_INT >= 26) null else {
+            val store = KeyStore.getInstance(KeyStore.getDefaultType()).apply { load(null, null) }
+            val pem = c.resources.openRawResource(R.raw.korzenie).use { it.readBytes().toString(Charsets.US_ASCII) }
+            Regex("-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----").findAll(pem).forEachIndexed { n, m ->
+                store.setCertificateEntry("k$n", CertificateFactory.getInstance("X.509").generateCertificate(m.value.byteInputStream()))
+            }
+            val t = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
+            SSLContext.getInstance("TLS").apply { init(null, t.trustManagers, null) }.socketFactory
+        }
+    }
+
     private fun open(u: String) = (URL(u).openConnection() as HttpURLConnection).apply {
+        oldTls?.let { (this as? HttpsURLConnection)?.sslSocketFactory = it }
         connectTimeout = 15_000; readTimeout = 20_000
         setRequestProperty("User-Agent", "LauncherByPaker/${BuildConfig.VERSION_NAME} (https://pakersoft.com; pakersoft@gmail.com)")
     }

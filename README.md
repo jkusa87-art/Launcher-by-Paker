@@ -95,7 +95,7 @@ Fabryczny ekran główny zostaje w telewizorze. Wrócisz do niego kafelkiem **Po
 
 - Listę wejść HDMI udostępnia producent telewizora, więc na niektórych modelach może być niepełna. Na przystawkach rząd wejść się nie pojawia.
 - Aktualizacja Google TV może zablokować przejmowanie przycisku Home.
-- Wersja testowa była sprawdzana na emulatorze Android TV 12. Na prawdziwych telewizorach testy dopiero się zaczynają.
+- Wersja testowa była sprawdzana na emulatorach Android TV 6, 8, 9, 11, 12, 13 i 14. Na prawdziwych telewizorach testy dopiero się zaczynają.
 
 ## Budowanie
 

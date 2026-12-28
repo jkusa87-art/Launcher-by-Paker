@@ -89,4 +89,4 @@ The original home screen stays on the TV. Open it with the **Original home scree
 
 - The TV maker provides the list of HDMI inputs, so it may be incomplete on some models. On boxes and sticks the inputs row does not appear.
 - A Google TV update may block taking over the Home button.
-- This test version was checked on an Android TV 12 emulator. Tests on real TVs are only starting.
+- This test version was checked on Android TV 6, 8, 9, 11, 12, 13 and 14 emulators. Tests on real TVs are only starting.

@@ -19,7 +19,7 @@ object Model {
 
     /** category: ApplicationInfo.category (0 gra, 1 dźwięk, 2 wideo), -1 gdy nieznana. */
     fun rowOf(pkg: String, category: Int, isGame: Boolean): Row = when {
-        pkg == "com.google.android.tv" -> Row.WATCH // Kanały na żywo
+        pkg == "com.google.android.tv" || pkg == "com.android.tv" -> Row.WATCH // Kanały na żywo
         WATCH.any { pkg.startsWith(it) } -> Row.WATCH
         pkg.startsWith(PAKER) -> Row.TOOLS
         category == 0 || isGame -> Row.GAMES
