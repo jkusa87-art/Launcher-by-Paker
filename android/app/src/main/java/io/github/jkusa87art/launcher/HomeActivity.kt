@@ -96,7 +96,8 @@ class HomeActivity : Activity() {
         registerReceiver(packages, f)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.registerCallback(tv, ui) }
         ready = true
-        auto = prefs.auto != null && (justBooted() || intent.getBooleanExtra(WOKE, false))
+        val boot = justBooted() // zawsze zapisujemy ten start, żeby nie zadziałał drugi raz
+        auto = prefs.auto != null && b == null && (boot || intent.getBooleanExtra(WOKE, false))
         reload()
         intent.takeIf { it.action == IMPORT }?.data?.let { load(it) }
     }

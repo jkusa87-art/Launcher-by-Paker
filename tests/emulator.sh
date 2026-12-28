@@ -2,7 +2,7 @@
 # Próba na prawdziwym obrazie Android TV: start, pilot, menu, tapety, przycisk Home, pamięć i czas startu.
 P=io.github.jkusa87art.launcher; S=shots; mkdir -p $S; bad=0
 ok(){ echo "OK   $1"; }; no(){ echo "BŁĄD $1"; bad=1; }
-jez(){ adb shell "run-as $P sh -c 'mkdir -p shared_prefs; echo \"<map><string name=\\\"lang\\\">$1</string>$2</map>\" > shared_prefs/launcher.xml'"; adb shell "run-as $P cat shared_prefs/launcher.xml"; }
+jez(){ b=; [ -n "$2" ] && b='<boolean name=\"next\" value=\"true\" />'; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; echo \"<map><string name=\\\"lang\\\">$1</string>$(echo "$b" | sed 's/"/\\"/g')</map>\" > shared_prefs/launcher.xml'"; adb shell "run-as $P cat shared_prefs/launcher.xml"; }
 shot(){ adb exec-out screencap -p > $S/$1.png; }
 top(){ adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity|ResumedActivity:'; }
 key(){ for k in "$@"; do adb shell input keyevent $k; sleep .4; done; }
@@ -63,7 +63,7 @@ adb shell am start -a android.intent.action.VIEW -t application/json -d content:
 echo "--- kontynuuj oglądanie"
 adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:test 2>&1 | tail -3
 adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
-adb shell am force-stop $P; jez pl '<boolean name=\\\"next\\\" value=\\\"true\\\" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
+adb shell am force-stop $P; jez pl next; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"
