@@ -10,7 +10,7 @@ python3 tests/stuk.py "Update|UPDATE"; for i in $(seq 20); do adb logcat -d -s L
 adb logcat -d -s Launcher | grep -q "suma zgodna" && ok "pobranie z GitHuba" || no "pobranie z GitHuba"; logi
 echo "--- aktualizacja: od pytania do nowej wersji"; python3 tests/serwer.py t.apk $V 2> serwer.txt & SV=$!; sleep 1; stary a1.apk
 adb shell settings put secure enabled_accessibility_services $P/$P.HomeKey; adb shell settings put secure accessibility_enabled 1; sleep 3
-python3 tests/stuk.py "Update|UPDATE"
+python3 tests/stuk.py "Update|UPDATE" || adb exec-out screencap -p > $S/${N:-api}-brak-pytania.png
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 26 ]; then # zgoda na instalowanie, tak jak na telewizorze użytkownika
   sleep 1; adb exec-out screencap -p > $S/${N:-api}-zgoda.png; python3 tests/stuk.py "OK"; sleep 4; echo "ekran zgody: $(top)"; adb exec-out screencap -p > $S/${N:-api}-ekran-zgody.png
   adb shell appops set $P REQUEST_INSTALL_PACKAGES allow; sleep 1; top | grep -q $P/ || adb shell input keyevent KEYCODE_BACK; sleep 2; top | grep -qE "$P/.HomeActivity|nstaller" || adb shell am start -n $P/.HomeActivity > /dev/null

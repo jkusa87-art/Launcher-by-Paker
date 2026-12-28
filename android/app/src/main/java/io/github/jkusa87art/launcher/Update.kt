@@ -94,6 +94,7 @@ class Update(private val a: HomeActivity) {
             .setPositiveButton(R.string.up_yes) { _, _ -> start(v) }
             .setNegativeButton(R.string.up_skip) { _, _ -> dev.edit().putString(SKIP, v).apply() }
             .setOnDismissListener { box = null; found = null }.show()
+        box?.setCanceledOnTouchOutside(false)
         box?.getButton(AlertDialog.BUTTON_POSITIVE)?.requestFocus()
     }
 
@@ -215,7 +216,8 @@ class UpdateDone : BroadcastReceiver() {
             return
         }
         when (val s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
-            PackageInstaller.STATUS_PENDING_USER_ACTION -> @Suppress("DEPRECATION") i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)?.let { n -> runCatching { c.startActivity(n.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { fail(c) } }
+            // CLEAR_TASK: bez tego Android 6–11 pokazuje porzucone okno poprzedniej próby, które już nic nie instaluje
+            PackageInstaller.STATUS_PENDING_USER_ACTION -> @Suppress("DEPRECATION") i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)?.let { n -> runCatching { c.startActivity(n.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) }.onFailure { fail(c) } }
             PackageInstaller.STATUS_SUCCESS, PackageInstaller.STATUS_FAILURE_ABORTED -> {}
             else -> { Log.w("Launcher", "instalator: $s ${i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}"); fail(c) }
         }
