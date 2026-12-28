@@ -1,5 +1,5 @@
 <!-- PAKER:START -->
-<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-en.png" width="100%" alt="Launcher by Paker – a light home screen for your TV (test version)"></a></p>
+<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-en.png" width="100%" alt="TV Launcher by Paker – a light home screen for your TV (test version)"></a></p>
 
 <p align="center"><a href="README.md">🇵🇱 Polski</a> &nbsp;|&nbsp; <b>🇬🇧 English</b></p>
 
@@ -10,11 +10,13 @@
   <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
-# Launcher by Paker
+# TV Launcher by Paker
 
-**A light home screen for your TV (test version).**
+**A light home screen, for TVs and TV boxes only (test version).**
 
-A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos behind them. No ads, no account, no tracking. The file is about 150 KB.
+> **Do not install it on a phone or tablet.** It is made for a remote and a big screen.
+
+A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos behind them. No ads, no account, no tracking. The file is about 200 KB.
 
 <p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Home screen in Polish: HDMI inputs, watching, tools, settings"></p>
 <p align="center"><sub>Wallpaper: Krzysztof Golik, CC BY-SA 4.0, Wikimedia Commons. The HDMI inputs shown are examples.</sub></p>
@@ -62,9 +64,9 @@ Tell us which TV you use and what does not work: **[message](https://pakersoft.c
 On first start the launcher asks how the Home button should work:
 
 1. **Set as default**: the simplest way, but many TVs do not allow it.
-2. **Accessibility**: turn on *Launcher by Paker* there. The service reacts only to the Home button and to the TV's own home screen opening. It does not read the screen, store or send anything.
+2. **Accessibility**: turn on *TV Launcher by Paker* there. The service reacts only to the Home button and to the TV's own home screen opening. It does not read the screen, store or send anything.
 
-From Android 13 the system may block this setting for apps from outside the store. Go to *Settings → Apps → Launcher by Paker* and allow restricted settings, or, if the TV lacks that option, use a computer with ADB (this replaces the list of enabled accessibility services):
+From Android 13 the system may block this setting for apps from outside the store. Go to *Settings → Apps → TV Launcher by Paker* and allow restricted settings, or, if the TV lacks that option, use a computer with ADB (this replaces the list of enabled accessibility services):
 
 ```
 adb shell settings put secure enabled_accessibility_services io.github.jkusa87art.launcher/io.github.jkusa87art.launcher.HomeKey
@@ -72,6 +74,16 @@ adb shell settings put secure accessibility_enabled 1
 ```
 
 The original home screen stays on the TV. Open it with the **Original home screen** tile, or return for good by turning the service off or uninstalling the launcher.
+
+## What else it does
+
+- **Start when the TV turns on**: a chosen app or HDMI input. An app waits briefly for the network, and any button cancels it. After waking from sleep this needs the accessibility service.
+- **PIN lock** for chosen apps and inputs, the tile layout and the settings. It works only in this launcher and does not replace the TV's own parental control.
+- **HDMI input names** from a ready list (Set-top box, PlayStation, Computer…), reordering and hiding.
+- **Continue watching** (off by default): unfinished titles from apps that report them to Android.
+- **Wallpapers**: landscape photos, own photos from memory and USB, offline drawings or a dark background.
+- **Screen protection**: after 10 idle minutes the tiles disappear and the clock changes place every minute.
+- **Settings copy** in `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. On another TV open this file in a file manager.
 
 ## Known limits
 

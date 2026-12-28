@@ -2,7 +2,7 @@
 # Próba na prawdziwym obrazie Android TV: start, pilot, menu, tapety, przycisk Home, pamięć i czas startu.
 P=io.github.jkusa87art.launcher; S=shots; mkdir -p $S; bad=0
 ok(){ echo "OK   $1"; }; no(){ echo "BŁĄD $1"; bad=1; }
-jez(){ b=; [ -n "$2" ] && b='<boolean name=\"next\" value=\"true\" />'; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; echo \"<map><string name=\\\"lang\\\">$1</string>$(echo "$b" | sed 's/"/\\"/g')</map>\" > shared_prefs/launcher.xml'"; adb shell "run-as $P cat shared_prefs/launcher.xml"; }
+jez(){ echo "<map><string name=\"lang\">$1</string>$2</map>" > jez.xml; adb push jez.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/jez.xml; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/jez.xml shared_prefs/launcher.xml'"; }
 shot(){ adb exec-out screencap -p > $S/$1.png; }
 top(){ adb shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity|ResumedActivity:'; }
 key(){ for k in "$@"; do adb shell input keyevent $k; sleep .4; done; }
@@ -54,16 +54,16 @@ t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok
 t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
 adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
 adb shell am force-stop com.google.android.youtube.tv
-go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
 adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
-for i in 1 2 3; do key KEYCODE_PAGE_DOWN; done; for i in $(seq 14); do key KEYCODE_DPAD_DOWN; done; t "Load a copy of the settings"; shot 16-wczytaj; t "Load"; sleep 5
-has "Dekoder" && ok "kopia wczytana po czyszczeniu danych" || no "kopia"; adb shell am start -n $P/.HomeActivity --ez demo true > /dev/null; sleep 2; shot 17-po-kopii
+shot 16-bez-kopii
+
 echo "--- kopia otwarta z menedżera plików"; id=$(adb shell content query --uri content://media/external/downloads --projection _id:_display_name | grep Launcher-TV | sed 's/.*_id=\([0-9]*\).*/\1/' | tail -1)
-adb shell am start -a android.intent.action.VIEW -t application/json -d content://media/external/downloads/$id --grant-read-uri-permission -n $P/.ImportActivity 2>&1 | tail -1; sleep 3; shot 17b-z-pliku; key KEYCODE_BACK
+adb shell am start -a android.intent.action.VIEW -t application/json -d content://media/external/downloads/$id --grant-read-uri-permission -n $P/.ImportActivity 2>&1 | tail -1; sleep 3; shot 17b-z-pliku; t "Load"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pliku po wyczyszczeniu danych" || no "kopia z pliku"; shot 17-po-kopii
 echo "--- kontynuuj oglądanie"
 adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:test 2>&1 | tail -3
 adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
-adb shell am force-stop $P; jez pl next; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
+adb shell am force-stop $P; jez pl '<boolean name="next" value="true" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"

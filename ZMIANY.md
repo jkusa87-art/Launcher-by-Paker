@@ -1,13 +1,19 @@
-**Pierwsza wersja testowa** ekranu głównego na Android TV i Google TV.
+**Tylko na telewizor i przystawki. Nie instaluj na telefonie ani tablecie.** Wersja testowa.
 
-- Rzędy: wejścia obrazu (HDMI i inne), oglądanie i muzyka, narzędzia, gry, ustawienia
-- Zmieniające się zdjęcia krajobrazów z Wikimedia Commons z podpisem autora, rysunki bez internetu albo ciemne tło
-- Przytrzymane OK: przesuń, przenieś do innego rzędu, ukryj, odinstaluj
-- Przycisk Home: ekran domyślny albo usługa ułatwień dostępu
-- 14 języków, bez reklam, około 150 KB
+Nowe w 0.2.0:
 
-Sprawdzona na emulatorze Android TV 12, jeszcze nie na prawdziwych telewizorach. Fabryczny ekran główny zostaje w telewizorze i można do niego wrócić.
+- Uruchamianie wybranej aplikacji albo wejścia HDMI po włączeniu telewizora
+- Blokada PIN na aplikacje, wejścia, układ kafelków i ustawienia
+- Własne nazwy wejść HDMI, zmiana ich kolejności i ukrywanie
+- „Kontynuuj oglądanie” z aplikacji, które to udostępniają (domyślnie wyłączone)
+- Własne zdjęcia jako tapety, także z pendrive'a
+- Kopia ustawień do pliku i przenoszenie na inny telewizor
+- Ochrona ekranu: przy bezczynności kafelki znikają, a zegar zmienia miejsce
+- Wybór języka, znacznik VPN i nowa nazwa: Launcher na telewizor by Paker
+- Na telefonie program mówi, że jest tylko na telewizor, i nie podmienia ekranu głównego
+
+Sprawdzona na emulatorze Android TV 12, jeszcze nie na prawdziwych telewizorach.
 
 ---
 
-**First test version** of a home screen for Android TV and Google TV: video inputs, apps for watching, tools, games and settings in rows, changing landscape photos, 14 languages, no ads. Checked on an Android TV 12 emulator, not yet on real TVs.
+**For TVs and TV boxes only, not for phones or tablets.** Test version. New: start an app or HDMI input when the TV turns on, PIN lock, input names, continue watching, own photos as wallpapers, settings copy, screen protection, language choice.

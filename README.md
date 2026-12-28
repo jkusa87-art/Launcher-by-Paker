@@ -1,5 +1,5 @@
 <!-- PAKER:START -->
-<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-pl.png" width="100%" alt="Launcher by Paker – lekki ekran główny na telewizor (wersja testowa)"></a></p>
+<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-pl.png" width="100%" alt="Launcher na telewizor by Paker – lekki ekran główny (wersja testowa)"></a></p>
 
 <p align="center"><b>🇵🇱 Polski</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a></p>
 
@@ -10,11 +10,13 @@
   <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/strona-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
-# Launcher by Paker
+# Launcher na telewizor by Paker
 
-**Lekki ekran główny na telewizor (wersja testowa).**
+**Lekki ekran główny, tylko na telewizor i przystawki (wersja testowa).**
 
-Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów. Bez reklam, bez konta i bez śledzenia. Plik ma około 150 KB.
+> **Nie instaluj na telefonie ani tablecie.** Program jest zrobiony pod pilota i duży ekran.
+
+Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów. Bez reklam, bez konta i bez śledzenia. Plik ma około 200 KB.
 
 <p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Ekran główny: wejścia HDMI, oglądanie, narzędzia, ustawienia"></p>
 <p align="center"><sub>Tapeta: Krzysztof Golik, CC BY-SA 4.0, Wikimedia Commons. Wejścia HDMI na zrzucie są przykładowe.</sub></p>
@@ -62,9 +64,9 @@ Napisz, na jakim telewizorze go używasz i co nie działa: **[wiadomość](https
 Przy pierwszym uruchomieniu launcher pyta, jak ma działać przycisk Home:
 
 1. **Ustaw jako domyślny**: najprostszy sposób, ale wiele telewizorów na to nie pozwala.
-2. **Ułatwienia dostępu**: włącz tam *Launcher by Paker*. Usługa reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.
+2. **Ułatwienia dostępu**: włącz tam *Launcher na telewizor by Paker*. Usługa reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.
 
-Od Androida 13 system może zablokować to ustawienie dla aplikacji spoza sklepu. Wtedy wejdź w *Ustawienia → Aplikacje → Launcher by Paker* i zezwól na ustawienia z ograniczeniami, a jeśli telewizor nie ma tej opcji, użyj komputera z ADB (polecenie zastępuje listę włączonych usług ułatwień dostępu):
+Od Androida 13 system może zablokować to ustawienie dla aplikacji spoza sklepu. Wtedy wejdź w *Ustawienia → Aplikacje → Launcher na telewizor by Paker* i zezwól na ustawienia z ograniczeniami, a jeśli telewizor nie ma tej opcji, użyj komputera z ADB (polecenie zastępuje listę włączonych usług ułatwień dostępu):
 
 ```
 adb shell settings put secure enabled_accessibility_services io.github.jkusa87art.launcher/io.github.jkusa87art.launcher.HomeKey
@@ -77,7 +79,17 @@ Fabryczny ekran główny zostaje w telewizorze. Wrócisz do niego kafelkiem **Po
 
 - **OK** otwiera aplikację, **przytrzymane OK** albo **Menu** pokazuje: przesuń, przenieś do innego rzędu, ukryj, odinstaluj.
 - Każdy rząd pamięta ostatnio wybrany kafelek. **Home** i **Wstecz** wracają na początek.
-- *Ustawienia launchera*: tapety (zdjęcia, rysunki bez internetu, ciemne tło), jak często się zmieniają, wielkość kafelków, ukryte aplikacje.
+- *Ustawienia launchera*: tapety, wielkość kafelków, ukryte aplikacje, język i wszystko, co poniżej.
+
+## Co jeszcze potrafi
+
+- **Uruchamianie po włączeniu telewizora**: wybrana aplikacja albo wejście HDMI. Aplikacja czeka chwilę na internet, a dowolny przycisk przerywa. Po wybudzeniu z uśpienia działa z włączoną usługą ułatwień dostępu.
+- **Blokada PIN**: chroni wybrane aplikacje i wejścia, układ kafelków i ustawienia. Działa tylko w launcherze i nie zastępuje kontroli rodzicielskiej telewizora.
+- **Nazwy wejść HDMI** z gotowej listy (Dekoder, PlayStation, Komputer…), zmiana kolejności i ukrywanie.
+- **Kontynuuj oglądanie** (domyślnie wyłączone): niedokończone filmy z aplikacji, które same zgłaszają je Androidowi.
+- **Tapety**: zdjęcia krajobrazów, własne zdjęcia z pamięci i USB, rysunki bez internetu albo ciemne tło.
+- **Ochrona ekranu**: po 10 minutach bezczynności kafelki znikają, a zegar co minutę zmienia miejsce.
+- **Kopia ustawień** do pliku `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. Na innym telewizorze otwórz ten plik w menedżerze plików.
 
 ## Znane ograniczenia
 

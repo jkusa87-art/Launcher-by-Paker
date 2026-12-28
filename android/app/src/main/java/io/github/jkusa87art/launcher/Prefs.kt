@@ -24,8 +24,9 @@ class Prefs(c: Context) {
     fun hide(key: String, label: String) = sp.edit().putStringSet("hidden", hidden + key).putString("label.$key", label).apply()
     fun show(key: String) = sp.edit().putStringSet("hidden", hidden - key).remove("label.$key").apply()
     fun hiddenNames(): List<Pair<String, String>> = hidden.map { it to (sp.getString("label.$it", null) ?: it.substringBefore('/')) }.sortedBy { it.second.lowercase() }
-    val locked: Set<String> get() = set("locked")
-    fun lock(key: String, on: Boolean) = sp.edit().putStringSet("locked", if (on) locked + key else locked - key).apply()
+    /** Bez ustawionego PIN-u nic nie jest zablokowane. */
+    val locked: Set<String> get() = if (pin == null) emptySet() else set("locked")
+    fun lock(key: String, on: Boolean) = sp.edit().putStringSet("locked", if (on) set("locked") + key else set("locked") - key).apply()
 
     /** 0 zdjęcia z internetu, 1 rysunki Paker, 2 ciemne tło, 3 własne zdjęcia */
     var wall: Int get() = sp.getInt("wall", 0); set(v) = sp.edit().putInt("wall", v).apply()
