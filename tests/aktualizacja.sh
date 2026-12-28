@@ -2,10 +2,10 @@
 V=$(python3 -c "import json;print(json.load(open('wersja.json'))['version'])")
 ver(){ adb shell dumpsys package $P | grep -m1 versionName | sed 's/.*=//' | tr -d '\r'; }
 logi(){ adb logcat -d -s Launcher | grep -E 'aktualizacja|instalator' | tail -4; }
-stary(){ adb uninstall $P > /dev/null; adb install -r $1 | tail -1; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 4; python3 tests/stuk.py "Later|LATER"; }
-echo "--- aktualizacja: prawdziwy GitHub"; stary a0.apk
+zgoda(){ adb shell appops set $P REQUEST_INSTALL_PACKAGES allow 2>/dev/null; adb shell settings put secure install_non_market_apps 1 2>/dev/null; adb shell settings put global install_non_market_apps 1 2>/dev/null; }
+stary(){ adb uninstall $P > /dev/null; adb install -r $1 | tail -1; [ -n "$2" ] && zgoda; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 4; python3 tests/stuk.py "Later|LATER"; }
+echo "--- aktualizacja: prawdziwy GitHub"; stary a0.apk zgoda
 python3 tests/stuk.py --jest "0.0.1" && ok "pytanie o nową wersję" || no "brak pytania o nową wersję"; adb exec-out screencap -p > $S/${N:-api}-nowa-wersja.png
-adb shell appops set $P REQUEST_INSTALL_PACKAGES allow 2>/dev/null; adb shell settings put secure install_non_market_apps 1 2>/dev/null; adb shell settings put global install_non_market_apps 1 2>/dev/null
 python3 tests/stuk.py "Update|UPDATE"; for i in $(seq 20); do adb logcat -d -s Launcher | grep -q "suma zgodna" && break; sleep 2; done
 adb logcat -d -s Launcher | grep -q "suma zgodna" && ok "pobranie z GitHuba" || no "pobranie z GitHuba"; logi
 echo "--- aktualizacja: od pytania do nowej wersji"; python3 tests/serwer.py t.apk $V 2> serwer.txt & SV=$!; sleep 1; stary a1.apk

@@ -159,7 +159,7 @@ class Update(private val a: HomeActivity) {
         })
         pi.openSession(id).use { s ->
             s.openWrite("launcher", 0, f.length()).use { o -> f.inputStream().use { it.copyTo(o) }; s.fsync(o) }
-            dev.edit().putLong(BACK, System.currentTimeMillis()).commit()
+            dev.edit().putLong(BACK, System.currentTimeMillis()).putString(FROM, BuildConfig.VERSION_NAME).commit()
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
             s.commit(PendingIntent.getBroadcast(a, 0, Intent(a, UpdateDone::class.java), flags).intentSender)
         }
@@ -200,10 +200,10 @@ class Update(private val a: HomeActivity) {
         private const val APK = "Launcher-Android.apk"
         private const val HOUR = 3_600_000L
         const val AT = "upAt"; const val TRIED = "upTried"
-        private const val SKIP = "upSkip"; private const val GO = "upGo"; private const val GO_AT = "upGoAt"; private const val BACK = "upBack"
+        private const val SKIP = "upSkip"; private const val GO = "upGo"; private const val GO_AT = "upGoAt"; private const val BACK = "upBack"; private const val FROM = "upFrom"
 
-        /** Program właśnie sam się zaktualizował, więc trzeba wrócić na ekran główny. */
-        fun justDone(c: Context) = System.currentTimeMillis() - Prefs(c).dev.getLong(BACK, 0) in 0..180_000
+        /** Program właśnie sam się zaktualizował, więc trzeba wrócić na ekran główny. Stara wersja nie może tu dać „tak”, bo zasłoniłaby okno instalatora. */
+        fun justDone(c: Context) = Prefs(c).dev.run { System.currentTimeMillis() - getLong(BACK, 0) in 0..180_000 && getString(FROM, BuildConfig.VERSION_NAME) != BuildConfig.VERSION_NAME }
     }
 }
 
