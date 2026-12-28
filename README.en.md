@@ -95,6 +95,8 @@ The original home screen stays on the TV. Open it with the **Original home scree
 - **HDMI input names** from a ready list (Set-top box, PlayStation, Computer…), reordering and hiding.
 - **Continue watching** (off by default): unfinished titles from apps that report them to Android.
 - **Wallpapers**: landscape photos, own photos from memory and USB, offline drawings or a dark background.
+- **Tile transparency** from 0 to 100%: only the background fades, text and icons stay clear. Banners with a light or patterned background (such as Netflix) are left as they are.
+- **Updates**: when the TV turns on, the launcher asks about a new version (“Update” or “Skip”).
 - **Screen protection**: after 10 idle minutes the tiles disappear and the clock changes place every minute.
 - **Settings copy** in `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. On another TV open this file in a file manager.
 

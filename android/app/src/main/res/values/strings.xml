@@ -47,6 +47,16 @@
     <string name="phone_text">This app is for TVs and TV boxes only. It is not made for phones and tablets, so it is best to uninstall it here.</string>
     <string name="phone_tv">This is a TV or TV box</string>
     <string name="feedback">Send feedback</string>
+    <string name="glass">Tile transparency</string>
+    <string name="up_title">New version found</string>
+    <string name="up_text">Version %1$s is available, and you have %2$s.</string>
+    <string name="up_yes">Update</string>
+    <string name="up_skip">Skip</string>
+    <string name="up_check">Check for updates</string>
+    <string name="up_none">You have the latest version (%1$s).</string>
+    <string name="up_get">Downloading version %1$s…</string>
+    <string name="up_fail">The update did not work. Check the internet connection and try again later.</string>
+    <string name="up_allow">The TV has to let this app install its updates. On the next screen turn on TV Launcher by Paker, then go back. This is needed only once.</string>
     <string name="row_inputs">Video inputs</string>
     <string name="row_watch">Watch and listen</string>
     <string name="row_tools">Tools</string>

@@ -6,6 +6,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.WindowManager
+import android.widget.SeekBar
 
 /** Wszystkie okienka obsługuje się pilotem: góra, dół, OK, Wstecz. */
 object Dialogs {
@@ -66,6 +70,22 @@ object Dialogs {
         a.reload()
     }
 
+    /** Suwak u góry ekranu, bez przyciemnienia, żeby od razu było widać kafelki. */
+    private fun glass(a: HomeActivity) {
+        fun title() = "${a.getString(R.string.glass)}: ${a.prefs.glass}%"
+        val m = a.px(24)
+        val bar = SeekBar(a).apply { max = 10; keyProgressIncrement = 1; progress = a.prefs.glass / 10; contentDescription = a.getString(R.string.glass); setPadding(m, m / 2, m, m / 2) }
+        val w = AlertDialog.Builder(a).setTitle(title()).setView(bar).setPositiveButton(android.R.string.ok, null).create()
+        bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar, v: Int, user: Boolean) { a.prefs.glass = v * 10; a.glass(); w.setTitle(title()) }
+            override fun onStartTrackingTouch(s: SeekBar) {}
+            override fun onStopTrackingTouch(s: SeekBar) {}
+        })
+        bar.setOnKeyListener { _, code, e -> if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) { if (e.action == KeyEvent.ACTION_UP) w.dismiss(); true } else false }
+        w.window?.apply { setGravity(Gravity.TOP); clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND) }
+        w.show(); bar.requestFocus()
+    }
+
     private fun language(a: HomeActivity) {
         val codes = listOf(null, "pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh")
         val names = codes.map { c -> if (c == null) a.getString(R.string.language_system) else java.util.Locale(c).let { l -> l.getDisplayLanguage(l).replaceFirstChar { it.titlecase(l) } } }
@@ -86,6 +106,7 @@ object Dialogs {
             l += a.getString(R.string.wall_next) to { a.walls.next() }
         }
         l += "${a.getString(R.string.tile_size)}: ${sizeNames.getOrElse(sizes.indexOf(p.tile)) { "" }}" to { choose(a, R.string.tile_size, sizeNames, sizes.indexOf(p.tile)) { p.tile = sizes[it]; a.reload() } }
+        l += "${a.getString(R.string.glass)}: ${p.glass}%" to { glass(a) }
         l += "${a.getString(R.string.auto_is)}: ${if (p.auto == null) a.getString(R.string.auto_none) else p.autoName}" to {
             val b = AlertDialog.Builder(a).setTitle(R.string.auto_is).setMessage(R.string.auto_how).setPositiveButton(android.R.string.ok, null)
             if (p.auto != null) b.setNeutralButton(R.string.auto_off) { _, _ -> p.auto = null }
@@ -110,6 +131,7 @@ object Dialogs {
         l += a.getString(R.string.reset) to {
             AlertDialog.Builder(a).setMessage(R.string.reset_ask).setPositiveButton(R.string.reset) { _, _ -> p.resetLayout(); a.reload() }.setNegativeButton(android.R.string.cancel, null).show()
         }
+        l += a.getString(R.string.up_check) to { a.update.check(true) }
         l += a.getString(R.string.about) to {
             AlertDialog.Builder(a).setTitle("${a.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}").setMessage(a.getString(R.string.about_text)).setPositiveButton(android.R.string.ok, null).show()
         }

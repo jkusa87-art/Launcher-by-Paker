@@ -33,6 +33,8 @@ class Prefs(c: Context) {
     var minutes: Int get() = sp.getInt("minutes", 15); set(v) = sp.edit().putInt("minutes", v).apply()
     /** szerokość kafelka w dp */
     var tile: Int get() = sp.getInt("tile", 144); set(v) = sp.edit().putInt("tile", v).apply()
+    /** przezroczystość ramek kafelków w procentach */
+    var glass: Int get() = sp.getInt("glass", 40).coerceIn(0, 100); set(v) = sp.edit().putInt("glass", v).apply()
     /** po ilu minutach bezczynności zostają sama tapeta i zegar; 0 = nigdy */
     var idle: Int get() = sp.getInt("idle", 10); set(v) = sp.edit().putInt("idle", v).apply()
     /** kafelek uruchamiany po włączeniu telewizora */
@@ -64,7 +66,7 @@ class Prefs(c: Context) {
 
 /** Plik kopii ustawień: tylko znane pola i typy, bez PIN-u. Testy w CopyTest. */
 object Copy {
-    private val INTS = mapOf("wall" to 0..3, "minutes" to 1..1440, "tile" to 100..220, "idle" to 0..60)
+    private val INTS = mapOf("wall" to 0..3, "minutes" to 1..1440, "tile" to 100..220, "glass" to 0..100, "idle" to 0..60)
     private val BOOLS = setOf("next")
     private val SETS = setOf("hidden", "locked")
     private val TEXTS = setOf("auto", "autoName", "lang")

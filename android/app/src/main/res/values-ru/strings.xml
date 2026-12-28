@@ -47,6 +47,16 @@
     <string name="phone_text">Это приложение только для телевизоров и ТВ-приставок. Оно не предназначено для телефонов и планшетов, лучше удалите его здесь.</string>
     <string name="phone_tv">Это телевизор или приставка</string>
     <string name="feedback">Отправить отзыв</string>
+    <string name="glass">Прозрачность плиток</string>
+    <string name="up_title">Найдена новая версия</string>
+    <string name="up_text">Доступна версия %1$s, а у вас %2$s.</string>
+    <string name="up_yes">Обновить</string>
+    <string name="up_skip">Пропустить</string>
+    <string name="up_check">Проверить обновления</string>
+    <string name="up_none">У вас последняя версия (%1$s).</string>
+    <string name="up_get">Загрузка версии %1$s…</string>
+    <string name="up_fail">Обновление не удалось. Проверьте интернет и попробуйте позже.</string>
+    <string name="up_allow">Телевизор должен разрешить этому приложению устанавливать обновления. На следующем экране включите ТВ-лаунчер by Paker и вернитесь. Это нужно только один раз.</string>
     <string name="row_inputs">Видеовходы</string>
     <string name="row_watch">Просмотр и музыка</string>
     <string name="row_tools">Инструменты</string>

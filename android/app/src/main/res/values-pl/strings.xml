@@ -47,6 +47,16 @@
     <string name="phone_text">Ta aplikacja jest tylko na telewizory i przystawki do telewizora. Nie jest przeznaczona na telefony i tablety, więc najlepiej ją tutaj odinstalować.</string>
     <string name="phone_tv">To jest telewizor lub przystawka</string>
     <string name="feedback">Prześlij uwagi</string>
+    <string name="glass">Przezroczystość kafelków</string>
+    <string name="up_title">Znaleziono nową wersję</string>
+    <string name="up_text">Dostępna jest wersja %1$s, a masz %2$s.</string>
+    <string name="up_yes">Aktualizuj</string>
+    <string name="up_skip">Pomiń</string>
+    <string name="up_check">Sprawdź aktualizacje</string>
+    <string name="up_none">Masz najnowszą wersję (%1$s).</string>
+    <string name="up_get">Pobieram wersję %1$s…</string>
+    <string name="up_fail">Aktualizacja się nie udała. Sprawdź internet i spróbuj później.</string>
+    <string name="up_allow">Telewizor musi pozwolić tej aplikacji instalować jej aktualizacje. Na następnym ekranie włącz Launcher na telewizor by Paker, a potem wróć. Wystarczy zrobić to raz.</string>
     <string name="row_inputs">Wejścia obrazu</string>
     <string name="row_watch">Oglądanie i muzyka</string>
     <string name="row_tools">Narzędzia</string>

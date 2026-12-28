@@ -47,6 +47,16 @@
     <string name="phone_text">Tato aplikace je jen pro televize a TV boxy. Není určena pro telefony a tablety, proto ji tady raději odinstalujte.</string>
     <string name="phone_tv">Toto je televize nebo TV box</string>
     <string name="feedback">Odeslat připomínky</string>
+    <string name="glass">Průhlednost dlaždic</string>
+    <string name="up_title">Nalezena nová verze</string>
+    <string name="up_text">Je dostupná verze %1$s, máte %2$s.</string>
+    <string name="up_yes">Aktualizovat</string>
+    <string name="up_skip">Přeskočit</string>
+    <string name="up_check">Zkontrolovat aktualizace</string>
+    <string name="up_none">Máte nejnovější verzi (%1$s).</string>
+    <string name="up_get">Stahuji verzi %1$s…</string>
+    <string name="up_fail">Aktualizace se nezdařila. Zkontrolujte internet a zkuste to později.</string>
+    <string name="up_allow">Televize musí této aplikaci povolit instalaci aktualizací. Na další obrazovce zapněte TV launcher by Paker a vraťte se. Stačí to udělat jednou.</string>
     <string name="row_inputs">Obrazové vstupy</string>
     <string name="row_watch">Sledování a hudba</string>
     <string name="row_tools">Nástroje</string>

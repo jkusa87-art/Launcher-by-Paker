@@ -47,6 +47,16 @@
     <string name="phone_text">Diese App ist nur für Fernseher und TV-Boxen. Für Handys und Tablets ist sie nicht gedacht, deinstallieren Sie sie hier am besten.</string>
     <string name="phone_tv">Das ist ein Fernseher oder eine TV-Box</string>
     <string name="feedback">Feedback senden</string>
+    <string name="glass">Transparenz der Kacheln</string>
+    <string name="up_title">Neue Version gefunden</string>
+    <string name="up_text">Version %1$s ist verfügbar, Sie haben %2$s.</string>
+    <string name="up_yes">Aktualisieren</string>
+    <string name="up_skip">Überspringen</string>
+    <string name="up_check">Nach Updates suchen</string>
+    <string name="up_none">Sie haben die neueste Version (%1$s).</string>
+    <string name="up_get">Version %1$s wird geladen…</string>
+    <string name="up_fail">Das Update hat nicht geklappt. Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</string>
+    <string name="up_allow">Der Fernseher muss dieser App erlauben, ihre Updates zu installieren. Schalten Sie auf dem nächsten Bildschirm TV-Launcher by Paker ein und gehen Sie zurück. Das ist nur einmal nötig.</string>
     <string name="row_inputs">Videoeingänge</string>
     <string name="row_watch">Ansehen und Hören</string>
     <string name="row_tools">Werkzeuge</string>

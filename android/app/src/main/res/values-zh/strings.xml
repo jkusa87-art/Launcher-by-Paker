@@ -47,6 +47,16 @@
     <string name="phone_text">此应用仅适用于电视和电视盒，不适用于手机和平板，建议在此卸载。</string>
     <string name="phone_tv">这是电视或电视盒</string>
     <string name="feedback">发送反馈</string>
+    <string name="glass">磁贴透明度</string>
+    <string name="up_title">发现新版本</string>
+    <string name="up_text">最新版本为 %1$s，您当前的版本为 %2$s。</string>
+    <string name="up_yes">更新</string>
+    <string name="up_skip">跳过</string>
+    <string name="up_check">检查更新</string>
+    <string name="up_none">您已是最新版本（%1$s）。</string>
+    <string name="up_get">正在下载版本 %1$s…</string>
+    <string name="up_fail">更新失败。请检查网络，稍后再试。</string>
+    <string name="up_allow">电视需要允许此应用安装更新。请在下一个屏幕中开启 电视桌面 by Paker，然后返回。只需操作一次。</string>
     <string name="row_inputs">视频输入</string>
     <string name="row_watch">观看与收听</string>
     <string name="row_tools">工具</string>

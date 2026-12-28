@@ -39,6 +39,7 @@ import java.util.concurrent.Executors
 class HomeActivity : Activity() {
     lateinit var prefs: Prefs
     lateinit var walls: Wallpapers
+    lateinit var update: Update
     private lateinit var rows: Rows
     private lateinit var list: LinearLayout
     private lateinit var clock: TextView
@@ -95,6 +96,7 @@ class HomeActivity : Activity() {
         val f = IntentFilter().apply { addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addAction(Intent.ACTION_PACKAGE_CHANGED); addDataScheme("package") }
         registerReceiver(packages, f)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.registerCallback(tv, ui) }
+        update = Update(this)
         ready = true
         val boot = justBooted() // zawsze zapisujemy ten start, żeby nie zadziałał drugi raz
         auto = prefs.auto != null && b == null && (boot || intent.getBooleanExtra(WOKE, false))
@@ -109,11 +111,11 @@ class HomeActivity : Activity() {
     private fun justBooted(): Boolean {
         val n = if (Build.VERSION.SDK_INT >= 24) Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT, 0).toLong() else (System.currentTimeMillis() - SystemClock.elapsedRealtime()) / 60_000
         if (prefs.dev.getLong("boot", -1) == n) return false
-        prefs.dev.edit().putLong("boot", n).apply()
+        prefs.dev.edit().putLong("boot", n).remove(Update.AT).remove(Update.TRIED).apply() // po włączeniu telewizora od razu szukamy nowej wersji
         return SystemClock.elapsedRealtime() < 300_000
     }
 
-    private fun online(): Boolean {
+    fun online(): Boolean {
         @Suppress("DEPRECATION") return (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).activeNetworkInfo?.isConnected == true
     }
 
@@ -155,6 +157,11 @@ class HomeActivity : Activity() {
     }
 
     override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
+    override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
+    /** Nic innego się nie dzieje, więc można o coś zapytać. */
+    fun calm() = hasWindowFocus() && !idle && !auto
+    /** Nowa przezroczystość ramek bez przeładowania listy. */
+    fun glass() { Tile.glass = prefs.glass; for ((_, s) in strips) for (k in 0 until s.childCount) s.getChildAt(k).invalidate() }
     override fun onPause() { ui.removeCallbacks(rest); super.onPause() }
     fun awake() {
         if (idle) rest(false)
@@ -225,7 +232,7 @@ class HomeActivity : Activity() {
     override fun onStop() { if (ready) { unregisterReceiver(time); walls.stop() }; super.onStop() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (ready && level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
     override fun onDestroy() {
-        if (ready) unregisterReceiver(packages)
+        if (ready) { unregisterReceiver(packages); update.close() }
         ui.removeCallbacksAndMessages(null)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.unregisterCallback(tv) }
         work.shutdown(); super.onDestroy()
@@ -251,6 +258,7 @@ class HomeActivity : Activity() {
         val vpn = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
         net.text = if (!online()) getString(R.string.offline) else if (vpn) "VPN" else ""
         if (idle) drift()
+        update.tick()
     }
 
     /** Lista aplikacji powstaje w tle, ekran od razu reaguje na pilota. */
@@ -273,7 +281,7 @@ class HomeActivity : Activity() {
     }
 
     private fun build(all: Map<Row, List<Item>>) {
-        apps = all
+        apps = all; Tile.glass = prefs.glass
         list.removeAllViews(); strips.clear()
         val w = px(prefs.tile)
         for (r in Row.entries) {

@@ -24,8 +24,8 @@ const val ORANGE = 0xFFF08A24.toInt()
 class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
     private val d = resources.displayMetrics.density
     private val r = 9 * d
-    private val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 13 * d; isFakeBoldText = true }
-    private val sub = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC3CEDF.toInt(); textSize = 11 * d }
+    private val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 13 * d; isFakeBoldText = true; setShadowLayer(3 * d, 0f, d, SHADE) }
+    private val sub = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC3CEDF.toInt(); textSize = 11 * d; setShadowLayer(3 * d, 0f, d, SHADE) }
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3 * d; color = ORANGE }
     private val shade = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pic = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -64,7 +64,8 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
     override fun onDraw(c: Canvas) {
         val art = item.art
         val h = height.toFloat()
-        c.drawColor(if (isFocused) 0xF2283A5E.toInt() else 0xD917233B.toInt())
+        val a = 255 * (100 - glass) / 100 // wybrany kafelek zawsze jest wyraźniejszy
+        c.drawColor(if (isFocused) (maxOf(a, 200) shl 24) or 0x283A5E else (a shl 24) or 0x17233B)
         if (art != null && item.wide) {
             // plakat pionowy przycinamy do kafelka zamiast rozciągać
             val k = maxOf(width / art.width.toFloat(), h / art.height); val w = art.width * k; val hh = art.height * k
@@ -73,7 +74,11 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
             val s = (if (small) 26 else 40) * d
             val x = 11 * d
             if (art != null) { box.set(x, (h - s) / 2, x + s, (h + s) / 2); c.drawBitmap(art, null, box, pic) }
-            glyph?.let { it.setTint(if (isFocused) ORANGE else Color.WHITE); it.setBounds(x.toInt(), ((h - s) / 2).toInt(), (x + s).toInt(), ((h + s) / 2).toInt()); it.draw(c) }
+            glyph?.let {
+                it.setBounds(x.toInt(), ((h - s) / 2).toInt(), (x + s).toInt(), ((h + s) / 2).toInt())
+                it.setTint(SHADE); c.save(); c.translate(0f, d); it.draw(c); c.restore()
+                it.setTint(if (isFocused) ORANGE else Color.WHITE); it.draw(c)
+            }
             val tx = x + s + 9 * d
             val w = (width - tx - 8 * d).toInt()
             if (w > 0) {
@@ -89,6 +94,12 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
     }
 
     override fun getAccessibilityClassName(): CharSequence = "android.widget.Button"
+
+    companion object {
+        private const val SHADE = 0x99000000.toInt()
+        /** przezroczystość ramek w procentach, wspólna dla wszystkich kafelków */
+        var glass = 0
+    }
 }
 
 /** Przewija dopiero, gdy wybrany rząd jest nisko: na starcie zegar zostaje cały. */

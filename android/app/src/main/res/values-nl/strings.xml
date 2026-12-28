@@ -47,6 +47,16 @@
     <string name="phone_text">Deze app is alleen voor tv’s en tv-boxen. Hij is niet gemaakt voor telefoons en tablets; verwijder hem hier liever.</string>
     <string name="phone_tv">Dit is een tv of tv-box</string>
     <string name="feedback">Feedback sturen</string>
+    <string name="glass">Transparantie van tegels</string>
+    <string name="up_title">Nieuwe versie gevonden</string>
+    <string name="up_text">Versie %1$s is beschikbaar, u hebt %2$s.</string>
+    <string name="up_yes">Bijwerken</string>
+    <string name="up_skip">Overslaan</string>
+    <string name="up_check">Controleren op updates</string>
+    <string name="up_none">U hebt de nieuwste versie (%1$s).</string>
+    <string name="up_get">Versie %1$s wordt gedownload…</string>
+    <string name="up_fail">Bijwerken is niet gelukt. Controleer de internetverbinding en probeer het later opnieuw.</string>
+    <string name="up_allow">De tv moet deze app toestaan updates te installeren. Zet op het volgende scherm Tv-launcher by Paker aan en ga terug. Dit is maar één keer nodig.</string>
     <string name="row_inputs">Video-ingangen</string>
     <string name="row_watch">Kijken en luisteren</string>
     <string name="row_tools">Hulpmiddelen</string>

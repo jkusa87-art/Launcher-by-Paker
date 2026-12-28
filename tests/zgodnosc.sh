@@ -23,6 +23,7 @@ else
   if [ -n "$STOCK" ]; then ust; adb shell am start -n "$STOCK" > /dev/null; sleep 5; wait_top && ok "fabryczny ekran zastąpiony" || no "zostaje fabryczny: $(top)"; fi
   ust; key KEYCODE_HOME; sleep 2; wait_top && ok "Home z adb" || echo "INFO $N Home z adb: $(top)"
 fi
+[ "$1" = telefon ] || { adb shell settings put secure enabled_accessibility_services '""'; S=shots; . tests/aktualizacja.sh; }
 adb logcat -d -s Launcher | grep -v beginning | tail -8
 adb logcat -d | grep -A16 'FATAL EXCEPTION' | grep -B2 -A14 "$P" && no "awaria" || ok "bez awarii"
 exit $bad

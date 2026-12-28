@@ -47,6 +47,16 @@
     <string name="phone_text">Bu uygulama yalnızca TV’ler ve TV kutuları içindir. Telefon ve tabletler için değildir, buradan kaldırmanız önerilir.</string>
     <string name="phone_tv">Bu bir TV veya TV kutusu</string>
     <string name="feedback">Geri bildirim gönder</string>
+    <string name="glass">Kutucuk saydamlığı</string>
+    <string name="up_title">Yeni sürüm bulundu</string>
+    <string name="up_text">%1$s sürümü hazır, sizdeki sürüm %2$s.</string>
+    <string name="up_yes">Güncelle</string>
+    <string name="up_skip">Atla</string>
+    <string name="up_check">Güncellemeleri denetle</string>
+    <string name="up_none">En son sürüme sahipsiniz (%1$s).</string>
+    <string name="up_get">%1$s sürümü indiriliyor…</string>
+    <string name="up_fail">Güncelleme başarısız oldu. İnterneti denetleyip daha sonra yeniden deneyin.</string>
+    <string name="up_allow">TV’nin bu uygulamanın güncellemelerini yüklemesine izin vermesi gerekir. Sonraki ekranda TV Launcher by Paker seçeneğini açıp geri dönün. Bu yalnızca bir kez gerekir.</string>
     <string name="row_inputs">Görüntü girişleri</string>
     <string name="row_watch">İzle ve dinle</string>
     <string name="row_tools">Araçlar</string>

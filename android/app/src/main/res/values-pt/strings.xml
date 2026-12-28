@@ -47,6 +47,16 @@
     <string name="phone_text">Este app é só para TVs e aparelhos de TV. Não foi feito para celulares e tablets, então é melhor desinstalá-lo aqui.</string>
     <string name="phone_tv">É uma TV ou aparelho de TV</string>
     <string name="feedback">Enviar comentários</string>
+    <string name="glass">Transparência dos blocos</string>
+    <string name="up_title">Nova versão encontrada</string>
+    <string name="up_text">A versão %1$s está disponível e você tem a %2$s.</string>
+    <string name="up_yes">Atualizar</string>
+    <string name="up_skip">Ignorar</string>
+    <string name="up_check">Procurar atualizações</string>
+    <string name="up_none">Você tem a versão mais recente (%1$s).</string>
+    <string name="up_get">Baixando a versão %1$s…</string>
+    <string name="up_fail">A atualização falhou. Verifique a internet e tente mais tarde.</string>
+    <string name="up_allow">A TV precisa permitir que este app instale suas atualizações. Na próxima tela, ative Launcher para TV by Paker e volte. Só é preciso uma vez.</string>
     <string name="row_inputs">Entradas de vídeo</string>
     <string name="row_watch">Ver e ouvir</string>
     <string name="row_tools">Ferramentas</string>

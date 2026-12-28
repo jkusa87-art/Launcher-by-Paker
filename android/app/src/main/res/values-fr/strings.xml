@@ -47,6 +47,16 @@
     <string name="phone_text">Cette appli est réservée aux téléviseurs et boîtiers TV. Elle n’est pas faite pour les téléphones et tablettes : mieux vaut la désinstaller ici.</string>
     <string name="phone_tv">C’est un téléviseur ou un boîtier TV</string>
     <string name="feedback">Envoyer un avis</string>
+    <string name="glass">Transparence des tuiles</string>
+    <string name="up_title">Nouvelle version trouvée</string>
+    <string name="up_text">La version %1$s est disponible, vous avez la %2$s.</string>
+    <string name="up_yes">Mettre à jour</string>
+    <string name="up_skip">Ignorer</string>
+    <string name="up_check">Rechercher des mises à jour</string>
+    <string name="up_none">Vous avez la dernière version (%1$s).</string>
+    <string name="up_get">Téléchargement de la version %1$s…</string>
+    <string name="up_fail">La mise à jour a échoué. Vérifiez la connexion Internet et réessayez plus tard.</string>
+    <string name="up_allow">Le téléviseur doit autoriser cette appli à installer ses mises à jour. Sur l’écran suivant, activez Launcher TV by Paker, puis revenez. Une seule fois suffit.</string>
     <string name="row_inputs">Entrées vidéo</string>
     <string name="row_watch">Regarder et écouter</string>
     <string name="row_tools">Outils</string>

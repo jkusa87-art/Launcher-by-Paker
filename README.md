@@ -101,6 +101,8 @@ Fabryczny ekran główny zostaje w telewizorze. Wrócisz do niego kafelkiem **Po
 - **Nazwy wejść HDMI** z gotowej listy (Dekoder, PlayStation, Komputer…), zmiana kolejności i ukrywanie.
 - **Kontynuuj oglądanie** (domyślnie wyłączone): niedokończone filmy z aplikacji, które same zgłaszają je Androidowi.
 - **Tapety**: zdjęcia krajobrazów, własne zdjęcia z pamięci i USB, rysunki bez internetu albo ciemne tło.
+- **Przezroczystość kafelków** od 0 do 100%: zmienia się samo tło, napisy i ikony zostają wyraźne. Banery z jasnym albo wzorzystym tłem (np. Netflix) zostają bez zmian.
+- **Aktualizacje**: po włączeniu telewizora launcher sam pyta o nową wersję („Aktualizuj” albo „Pomiń”).
 - **Ochrona ekranu**: po 10 minutach bezczynności kafelki znikają, a zegar co minutę zmienia miejsce.
 - **Kopia ustawień** do pliku `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. Na innym telewizorze otwórz ten plik w menedżerze plików.
 

@@ -25,21 +25,7 @@ key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sle
 key KEYCODE_MENU; sleep 1; shot 6-ustawienia; key KEYCODE_BACK
 key KEYCODE_DPAD_UP KEYCODE_MENU; sleep 1; shot 7-menu-kafelka; key KEYCODE_BACK
 echo "--- nowe funkcje 0.2 (stukanie po napisach)"
-cat > stuk.py <<'PY'
-import re,subprocess,sys,time
-want=sys.argv[1]; long=len(sys.argv)>2
-for _ in range(6):
-    subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
-    x=subprocess.run('adb exec-out cat /sdcard/u.xml',shell=True,capture_output=True).stdout.decode('utf8','replace')
-    for n in re.findall(r'<node[^>]*>',x):
-        t=re.search(r' text="([^"]*)"',n)[1]; d=re.search(r'content-desc="([^"]*)"',n)[1]
-        if want in (t,d) or (want.endswith('*') and (t.startswith(want[:-1]) or d.startswith(want[:-1]))):
-            a,b,c,e=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()); X,Y=(a+c)//2,(b+e)//2
-            subprocess.run(f'adb shell input swipe {X} {Y} {X} {Y} 900' if long else f'adb shell input tap {X} {Y}',shell=True); time.sleep(1); sys.exit(0)
-    time.sleep(1)
-print('NIE MA:',want); sys.exit(1)
-PY
-t(){ python3 stuk.py "$@"; }
+t(){ python3 tests/stuk.py "$@"; }
 has(){ python3 - "$1" <<'PY'
 import subprocess,sys
 subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
@@ -54,7 +40,7 @@ t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok
 t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
 adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
 adb shell am force-stop com.google.android.youtube.tv
-go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 11); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 12); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
 adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
 shot 16-bez-kopii
 
@@ -64,14 +50,18 @@ echo "--- kontynuuj oglądanie"
 adb shell pm grant $P android.permission.READ_TV_LISTINGS; adb shell content insert --uri content://android.media.tv/watch_next_program --bind type:i:0 --bind watch_next_type:i:0 --bind title:s:Film --bind episode_title:s:Odcinek --bind last_engagement_time_utc_millis:l:1766000000000 --bind intent_uri:s:test 2>&1 | tail -3
 adb shell content query --uri content://android.media.tv/watch_next_program 2>&1 | head -3 | cut -c1-300
 adb shell am force-stop $P; jez pl '<boolean name="next" value="true" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
+echo "--- przezroczystość kafelków"
+adb shell am force-stop $P; jez pl; go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 70%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
+key 22 22 22; sleep 1; shot 24-szklo-100; key 21 21 21 21 21 21 21 21 21 21; sleep 1; shot 25-szklo-0; key 22 22 22 22 KEYCODE_DPAD_CENTER; sleep 1; has "Przezroczystość kafelków" && no "OK nie zamyka suwaka" || ok "OK zamyka suwak"
+t "Ustawienia launchera"; has "Przezroczystość kafelków: 40%" && ok "przezroczystość zapamiętana" || no "przezroczystość niezapamiętana"; key KEYCODE_BACK
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria (debug)"
 echo "--- plik wydania (zmniejszony przez R8)"
 adb uninstall $P > /dev/null
-bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystore t.jks -storepass proba123 -alias t -dname CN=t -keyalg RSA -validity 9 2>/dev/null
-$bt/apksigner sign --ks t.jks --ks-pass pass:proba123 --out t.apk android/app/build/outputs/apk/release/app-release-unsigned.apk; ls -la t.apk
+. tests/aktualizacja.sh
+adb uninstall $P > /dev/null; ls -la t.apk
 adb install -r t.apk
 adb shell am start -W -n $P/.HomeActivity | tee start.txt; sleep 5; key KEYCODE_BACK; sleep 2
 adb shell am force-stop $P; sleep 1; echo "--- drugi, zimny start"; adb shell am start -W -n $P/.HomeActivity | grep -E 'TotalTime|State'; sleep 12
