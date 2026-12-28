@@ -11,6 +11,8 @@ jobs:
       matrix:
         include:
           - { api: 23, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }
+          - { api: 24, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }
+          - { api: 25, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }
           - { api: 26, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }
           - { api: 28, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }
           - { api: 30, target: android-tv, arch: x86, profile: tv_1080p, co: telewizor }

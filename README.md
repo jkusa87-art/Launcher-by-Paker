@@ -7,6 +7,7 @@
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/Launcher-by-Paker?label=pobierz&style=for-the-badge&color=f08a24" alt="Najnowsza wersja"></a>
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/Launcher-by-Paker/total?label=pobrania&style=for-the-badge" alt="Liczba pobrań"></a>
   <img src="https://img.shields.io/badge/działa%20na-Android%20TV%20%7C%20Google%20TV-blue?style=for-the-badge" alt="Android TV | Google TV">
+  <a href="https://pakersoft.com/pomoc/?app=launcher&lang=pl"><img src="https://img.shields.io/badge/instrukcja-jak%20to%20działa-7c3aed?style=for-the-badge" alt="Instrukcja: jak to działa"></a>
   <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/strona-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
@@ -28,6 +29,18 @@ Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDM
 | **Android TV / Google TV** (Android 6 lub nowszy) | [`Launcher-Android.apk`](https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest/download/Launcher-Android.apk) |
 
 Suma kontrolna jest w pliku `SHA256SUMS.txt` przy wydaniu.
+
+## 🎬 Jak to działa
+
+Krótkie animowane instrukcje krok po kroku, do obejrzenia albo przeczytania: **[zobacz wszystkie](https://pakersoft.com/pomoc/?app=launcher&lang=pl)**.
+
+- [Przycisk Home na pilocie](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=0)
+- [Ułóż kafelki po swojemu](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=1)
+- [Nazwij wejścia HDMI](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=2)
+- [Start po włączeniu telewizora](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=3)
+- [Zablokuj aplikacje PIN-em](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=4)
+- [Tapeta i ochrona ekranu](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=5)
+- [Zachowaj swoje ustawienia](https://pakersoft.com/pomoc/?app=launcher&lang=pl&g=6)
 
 ## 💬 Uwagi i pomysły
 

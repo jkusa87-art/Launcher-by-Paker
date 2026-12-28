@@ -7,6 +7,7 @@
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/Launcher-by-Paker?label=download&style=for-the-badge&color=f08a24" alt="Latest version"></a>
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/Launcher-by-Paker/total?label=downloads&style=for-the-badge" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Android%20TV%20%7C%20Google%20TV-blue?style=for-the-badge" alt="Android TV | Google TV">
+  <a href="https://pakersoft.com/pomoc/?app=launcher&lang=en"><img src="https://img.shields.io/badge/guide-how%20it%20works-7c3aed?style=for-the-badge" alt="Guide: how it works"></a>
   <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
@@ -28,6 +29,18 @@ A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the to
 | **Android TV / Google TV** (Android 6 or newer) | [`Launcher-Android.apk`](https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest/download/Launcher-Android.apk) |
 
 The checksum is in `SHA256SUMS.txt` next to the release.
+
+## 🎬 How it works
+
+Short animated step-by-step guides to watch or read: **[see them all](https://pakersoft.com/pomoc/?app=launcher&lang=en)**.
+
+- [Home button on the remote](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=0)
+- [Arrange the tiles your way](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=1)
+- [Name the HDMI inputs](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=2)
+- [Start when the TV turns on](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=3)
+- [Lock apps with a PIN](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=4)
+- [Wallpaper and screen protection](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=5)
+- [Keep your settings](https://pakersoft.com/pomoc/?app=launcher&lang=en&g=6)
 
 ## 💬 Feedback and ideas
 

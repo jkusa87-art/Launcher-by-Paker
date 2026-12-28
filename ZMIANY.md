@@ -18,7 +18,7 @@ Nowe w 0.2:
 - Wybór języka, znacznik VPN i nowa nazwa: Launcher na telewizor by Paker
 - Na telefonie program mówi, że jest tylko na telewizor, i nie podmienia ekranu głównego
 
-Sprawdzona na emulatorach Android TV 6, 8, 9, 11, 12, 13 i 14, jeszcze nie na prawdziwych telewizorach.
+Sprawdzona na emulatorach Android TV 6, 7.0, 7.1, 8, 9, 11, 12, 13 i 14, jeszcze nie na prawdziwych telewizorach.
 
 ---
 
