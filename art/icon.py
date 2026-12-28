@@ -37,3 +37,13 @@ for l, n, t, f in (('pl', 'Launcher na telewizor', 'lekki ekran główny, tylko 
 <rect width="1200" height="320" fill="url(#n)"/><rect y="314" width="1200" height="6" fill="#ff6f0f"/><image xlink:href="data:image/png;base64,{I}" x="72" y="50" width="200" height="200"/>
 <g font-family="Inter"><text x="332" y="131" font-size="54" font-weight="700" fill="#fff">{n} <tspan font-weight="500" fill="#ff8f35">by Paker</tspan></text><text x="332" y="184" font-size="30" fill="#c9d6e6">{t}</text><text x="332" y="232" font-size="20" fill="#8a99ad">{f} · <tspan font-weight="700" fill="#ffbe85">pakersoft.com</tspan></text></g></svg>'''
     png(S, f'.github/readme/baner-{l}.png', 1200)
+# animacja na stronę i do Menedżera: światełko przechodzi po kafelkach, dom lekko pulsuje
+import re
+tiles = re.findall(r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="46"', T)
+order, frames = [0, 1, 3, 4, 8, 12, 15, 14, 13, 9, 5], []
+for n, k in enumerate(order):
+    t2 = ''.join(tile(int(x), int(y), int(w), i == k) for i, (x, y, w) in enumerate(tiles))
+    o = .35 + .45 * abs(1 - 2 * n / len(order))
+    png(ICON.replace(T, t2).replace('stroke-opacity="0.55"', f'stroke-opacity="{o:.2f}"'), '/tmp/k.png', 256)
+    frames.append(Image.open('/tmp/k.png').convert('RGBA').copy())
+frames[0].save('art/icon-anim.webp', save_all=True, append_images=frames[1:], duration=170, loop=0, quality=80, method=6)
