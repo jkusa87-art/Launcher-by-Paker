@@ -30,6 +30,8 @@ Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDM
 
 Suma kontrolna jest w pliku `SHA256SUMS.txt` przy wydaniu.
 
+Android (Google Play Protect) może ostrzec, bo ten plik pobierasz spoza sklepu Google Play. Jeśli komunikat mówi wprost o wirusie, nie instaluj programu i napisz do nas. **[Masz ostrzeżenie albo problem? Zajrzyj tutaj](https://pakersoft.com/ostrzezenie/)**.
+
 ## 🎬 Jak to działa
 
 Krótkie animowane instrukcje krok po kroku, do obejrzenia albo przeczytania: **[zobacz wszystkie](https://pakersoft.com/pomoc/?app=launcher&lang=pl)**.

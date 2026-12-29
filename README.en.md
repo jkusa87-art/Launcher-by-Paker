@@ -30,6 +30,8 @@ A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the to
 
 The checksum is in `SHA256SUMS.txt` next to the release.
 
+Android (Google Play Protect) may show a warning, because this file does not come from the Google Play store. If the message clearly says it is a virus, do not install the program and write to us. **[Got a warning or a problem? Look here](https://pakersoft.com/ostrzezenie/?lang=en)**.
+
 ## 🎬 How it works
 
 Short animated step-by-step guides to watch or read: **[see them all](https://pakersoft.com/pomoc/?app=launcher&lang=en)**.
