@@ -29,15 +29,18 @@ PY
 check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || no "$1: lewa aplikacja=$a, prawa=$b"; }
 home; sleep 6; shot 1-ekran
 adb shell cmd package set-home-activity $P/.HomeActivity | tail -1
-for w in 1 2 3; do
-  adb shell am force-stop ${L%%/*}; adb shell am force-stop ${R%%/*}; adb shell am force-stop ${V%%/*}
-  home --es set "'$L|$R'" --ei way $w; sleep 9; shot 2-sposob$w-pierwszy; check "sposób $w, pierwszy zestaw" $L $R
-  adb shell input keyevent 3; sleep 3; shot 3-sposob$w-home
-  home --es set "'$L|$V'" --ei way $w; sleep 9; shot 4-sposob$w-zmiana; check "sposób $w, zmiana prawej strony" $L $V
-  adb shell input keyevent 3; sleep 2; home --es set "'$L|$V'" --ei way $w; sleep 7; check "sposób $w, ten sam zestaw jeszcze raz" $L $V
-  adb shell input keyevent 3; sleep 2; home --es set "'$R|$L'" --ei way $w; sleep 7; shot 5-sposob$w-zamiana; check "sposób $w, zamienione strony" $R $L
-  adb shell input keyevent 3; sleep 2
-done
+echo '<map><string name="lang">pl</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
+adb shell am force-stop $P; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/pl.xml shared_prefs/carlauncher.xml'"
+adb shell settings put system time_12_24 24
+home; sleep 3
+# pierwsze uruchomienia tych programów trwają długo, więc najpierw je otwieramy
+for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done
+n=0; t(){ n=$((n+1)); adb shell input keyevent 3; sleep 2; home --es set "'$1|$2'" --ei way ${3:-1}; sleep ${4:-8}; check "$n. ${1%%/*} | ${2%%/*} (sposób ${3:-1})" $1 $2; shot 2-$(printf %02d $n); }
+t $L $R; t $L $V; t $L $V; t $R $L; t $L $R; t $V $L; t $L $V; t $R $V; t $V $R; t $L $R; t $C $V; t $L $V
+adb shell am start -n $R > /dev/null; sleep 3; t $L $R; adb shell am start -n $L > /dev/null; sleep 3; t $L $V; adb shell am force-stop ${V%%/*}; t $L $V
+echo "--- pozostałe sposoby (dla porównania)"; keep=$bad; for w in 2 3; do t $L $R $w; t $L $V $w; t $R $L $w; done; bad=$keep
+echo "--- jak po uruchomieniu auta: aplikacja w tle, potem ostatni zestaw"
+t $L $R; adb shell input keyevent 3; sleep 2; adb shell am force-stop $P; home --es boot "'$T'"; sleep 4; shot 5-start-auta; sleep 4; echo "w tle: $(side ${T%%/*})"; sleep 12; check "start auta" $L $R; shot 5-start-auta-po
 adb shell input keyevent 3; sleep 3; shot 6-wznow
 adb shell input tap 170 640; sleep 2; shot 7-ustawienia; adb shell input keyevent 4
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii"

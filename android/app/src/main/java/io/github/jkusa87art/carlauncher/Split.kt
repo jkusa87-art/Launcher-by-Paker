@@ -20,12 +20,15 @@ object Split {
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
     fun beside(key: String): Intent = app(key).addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
 
+    fun blank(c: Context, p: Pair2, turn: Int): Intent = Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).putExtra("turn", turn)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+
     fun open(c: Context, p: Pair2, way: Int) {
         Log.i("CarLauncher", "zestaw $p, sposób $way")
         ui.removeCallbacksAndMessages(null)
         when (way) {
-            1 -> c.startActivities(arrayOf(app(p.left), beside(p.right)))
-            2 -> c.startActivity(Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            1 -> c.startActivity(blank(c, p, 1))
+            2 -> c.startActivities(arrayOf(app(p.left), beside(p.right)))
             else -> { c.startActivity(app(p.left)); ui.postDelayed({ runCatching { c.startActivity(beside(p.right)) }.onFailure { Log.w("CarLauncher", "druga strona: $it") } }, 1200) }
         }
     }
@@ -44,10 +47,18 @@ class SplitActivity : Activity() {
         step = 1
         val p = set ?: return finish()
         runCatching { startActivity(Split.beside(p.right)) }.onFailure { Log.w("CarLauncher", "druga strona: $it") }
-        if (isInMultiWindowMode) left() else ui.postDelayed({ left() }, 2500)
+        ui.postDelayed({ if (isInMultiWindowMode) left() else again() }, 1800)
     }
     @Deprecated("Deprecated in Java")
     override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 300) }
+
+    /** System potrafi zamiast nowego podziału przywrócić poprzedni układ tych samych aplikacji. Ta próba go rozbiła, następna trafia już na czysto. */
+    private fun again() {
+        val turn = intent.getIntExtra("turn", 1); val p = set
+        Log.i("CarLauncher", "bez podziału, próba $turn")
+        if (p == null || turn >= 3) return left()
+        step = 2; startActivity(Split.blank(this, p, turn + 1))
+    }
     private fun left() {
         if (step != 1) return
         step = 2; ui.removeCallbacksAndMessages(null)

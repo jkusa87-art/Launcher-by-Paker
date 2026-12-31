@@ -17,7 +17,7 @@ class Prefs(c: Context) {
     var auto: Boolean get() = sp.getBoolean("auto", false); set(v) = sp.edit().putBoolean("auto", v).apply()
     /** aplikacja uruchamiana przed zestawem, np. Yanosik */
     var before: String? get() = sp.getString("before", null); set(v) = sp.edit().putString("before", v).apply()
-    /** 1 oba okna naraz, 2 przez puste okno, 3 jedno po drugim */
+    /** 1 przez puste okno, 2 oba okna naraz, 3 jedno po drugim */
     var way: Int get() = sp.getInt("way", 1).coerceIn(1, 3); set(v) = sp.edit().putInt("way", v).apply()
     var lang: String? get() = sp.getString("lang", null); set(v) = sp.edit().putString("lang", v).commit().let { }
 }

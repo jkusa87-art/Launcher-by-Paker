@@ -85,7 +85,9 @@ class HomeActivity : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (BuildConfig.DEBUG) test(i) }
     /** Tylko wersja debug, do prób na emulatorze. */
-    private fun test(i: Intent) { Pair2.of(i.getStringExtra("set"))?.let { p -> ui.postDelayed({ open(p, i.getIntExtra("way", 1)) }, 500) } }
+    private fun test(i: Intent) { Pair2.of(i.getStringExtra("set"))?.let { p -> ui.postDelayed({ open(p, i.getIntExtra("way", 1)) }, 500) }
+        i.getStringExtra("boot")?.let { k -> ui.postDelayed({ prefs.auto = true; prefs.before = k; prefs.dev.edit().remove("boot").apply(); boot(true) }, 2000) }
+    }
 
     override fun onResume() { super.onResume(); front = true; showTime(); update.back(); update.tick() }
     override fun onPause() { front = false; super.onPause() }
@@ -194,7 +196,7 @@ class HomeActivity : Activity() {
 
     private fun showTime() {
         val now = Date(); val l = resources.configuration.locales[0]
-        clock.text = DateFormat.getTimeFormat(this).format(now)
+        clock.text = java.text.SimpleDateFormat(if (DateFormat.is24HourFormat(this)) "HH:mm" else "h:mm", l).format(now)
         date.text = java.text.SimpleDateFormat(DateFormat.getBestDateTimePattern(l, "EEEEdMMMM"), l).format(now)
     }
 
@@ -209,12 +211,12 @@ class HomeActivity : Activity() {
     }
 
     /** Raz po każdym uruchomieniu urządzenia: najpierw aplikacja w tle, potem ostatni zestaw. */
-    private fun boot() {
+    private fun boot(force: Boolean = false) {
         val n = Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT, 0)
         if (prefs.dev.getInt("boot", -1) == n) return
         prefs.dev.edit().putInt("boot", n).apply()
         val p = prefs.last ?: prefs.sets.firstOrNull() ?: return
-        if (!prefs.auto || SystemClock.elapsedRealtime() > 300_000 || p.left !in byKey || p.right !in byKey) return
+        if (!prefs.auto || !force && SystemClock.elapsedRealtime() > 300_000 || p.left !in byKey || p.right !in byKey) return
         starting = true
         box = AlertDialog.Builder(this).setTitle(R.string.soon).setMessage(name(p)).setNegativeButton(android.R.string.cancel, null).setOnDismissListener { box = null; starting = false; ui.removeCallbacks(run) }.show()
         run = Runnable {
