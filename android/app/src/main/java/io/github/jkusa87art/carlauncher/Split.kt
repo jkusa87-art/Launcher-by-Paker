@@ -55,7 +55,7 @@ class SplitActivity : Activity() {
         val p = set ?: return
         turn++
         Log.i("CarLauncher", "próba $turn, w podziale: $isInMultiWindowMode")
-        go(applicationContext, Split.beside(p.right))
+        go(this, Split.beside(p.right)) // bez widocznego okna jako źródła Android pomija „obok”
         ui.postDelayed({ if (isInMultiWindowMode) left() else if (turn < 3) again() else left() }, if (isInMultiWindowMode) 450 else 1800)
     }
     /** System przywrócił stary układ zamiast otworzyć nowy: wracamy na wierzch i próbujemy jeszcze raz. */

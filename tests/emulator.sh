@@ -26,7 +26,7 @@ for b in re.split(r'\n\s+\* Task\{',t)[1:]:
 print(out)
 PY
 }
-check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || { no "$1: lewa aplikacja=$a, prawa=$b"; grep -E "^ +\* Task\{" d.txt | grep -v "type=home" | cut -c1-230 | head -9; }; }
+check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || { no "$1: lewa aplikacja=$a, prawa=$b"; grep -E "^ +\* Task\{" d.txt | grep -v "type=home" | sed -E "s#U=0.*visible=(true|false) .*mode=([a-z-]+).*sz=#\1 \2 #" | cut -c1-110 | head -9; }; }
 home; sleep 6; shot 1-ekran
 adb shell cmd package set-home-activity $P/.HomeActivity | tail -1
 echo '<map><string name="lang">pl</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
