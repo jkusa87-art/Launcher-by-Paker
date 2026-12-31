@@ -59,7 +59,7 @@ object Sky {
 class Weather(private val c: Context, private val prefs: Prefs, private val show: (String, Int) -> Unit) {
     private val ui = Handler(Looper.getMainLooper())
     @Volatile private var busy = false
-    private val fahrenheit = @Suppress("DEPRECATION") (Resources.getSystem().configuration.locale.country in setOf("US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH"))
+    private val fahrenheit = @Suppress("DEPRECATION") ((prefs.lang ?: "en") == "en" && Resources.getSystem().configuration.locale.country in setOf("US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH"))
 
     fun changed() { prefs.dev.edit().remove("sky").remove("skyNext").apply(); tick() }
 

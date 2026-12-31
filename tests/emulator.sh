@@ -65,7 +65,7 @@ adb logcat -d -s Launcher | grep -q "pogoda: [-0-9]" && ok "pogoda" || no "pogod
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1.5; shot 36-powitanie; sleep 5; shot 37-po-powitaniu
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1; key 20; sleep 1; has "Pogoda" ; shot 38-powitanie-przerwane
 key 20 20 20 20 20; sleep 1; shot 39-dol; adb shell dumpsys gfxinfo $P reset > /dev/null; for i in 1 2 3; do key 19 19 19 20 20 20; done; adb shell dumpsys gfxinfo $P | grep -E 'Total frames|Janky frames:|50th|90th'
-echo "--- wybudzenie po minucie"; key 223; sleep 64; key 224; sleep 1.5; shot 40-wybudzenie; sleep 5; shot 41-po-wybudzeniu
+echo "--- wybudzenie po minucie"; key 3; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 1; adb logcat -c; key 223; sleep 45; key 224; sleep 2; shot 40-wybudzenie; adb logcat -d -s Launcher | grep -q powitanie && ok "powitanie po wybudzeniu" || no "powitanie po wybudzeniu: $(top)"; sleep 5; shot 41-po-wybudzeniu
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"

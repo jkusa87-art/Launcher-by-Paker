@@ -68,13 +68,14 @@ class HomeActivity : Activity() {
     private var swallow = false
     private val rest = Runnable { rest(true) }
     private val bye = Runnable { bye() }
-    /** Telewizor zwykle tylko usypia, więc wybudzenie po co najmniej minucie też jest włączeniem. */
+    /** Telewizor zwykle tylko usypia, więc wybudzenie po co najmniej pół minuty też jest włączeniem. */
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             val now = SystemClock.elapsedRealtime()
             if (i.action == Intent.ACTION_SCREEN_OFF) { slept = now; return }
-            if (slept > 0 && now - slept > 60_000) { woke = now; if (hasWindowFocus()) greet() }
+            if (slept > 0 && now - slept > SLEEP) woke = now
             slept = 0
+            if (hasWindowFocus()) wake()
         }
     }
 
@@ -101,7 +102,9 @@ class HomeActivity : Activity() {
         // górna belka przewija się razem z rzędami, więc nic na siebie nie nachodzi
         clock = text(34f, Color.WHITE); date = text(14f, 0xFFDCE4F0.toInt()); net = text(13f, ORANGE)
         val sky = text(14f, Color.WHITE); val sky2 = text(20f, Color.WHITE); skies = listOf(sky, sky2)
-        val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock); addView(date); addView(sky); addView(net) }
+        net.setPadding(0, 0, px(10), 0)
+        val day = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; addView(net); addView(date) } // jeden wiersz, żeby zostało miejsce na pogodę
+        val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock, WRAP_CONTENT, WRAP_CONTENT); addView(day, WRAP_CONTENT, WRAP_CONTENT); addView(sky, WRAP_CONTENT, WRAP_CONTENT) }
         val credit = text(10f, 0xB3FFFFFF.toInt()).apply { maxLines = 1; gravity = Gravity.START }
         top = FrameLayout(this).apply {
             addView(credit, FrameLayout.LayoutParams(px(420), WRAP_CONTENT, Gravity.START or Gravity.TOP))
@@ -114,8 +117,8 @@ class HomeActivity : Activity() {
         }
         hello = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; alpha = 0f; visibility = View.GONE; setBackgroundColor(0x66060C18)
-            addView(text(44f, Color.WHITE).apply { typeface = android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL) })
-            addView(text(18f, 0xFFDCE4F0.toInt()).apply { setPadding(0, px(6), 0, px(14)) }); addView(sky2, WRAP_CONTENT, WRAP_CONTENT)
+            addView(text(44f, Color.WHITE).apply { gravity = Gravity.CENTER; typeface = android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL) })
+            addView(text(18f, 0xFFDCE4F0.toInt()).apply { gravity = Gravity.CENTER; setPadding(0, px(6), 0, px(14)) }); addView(sky2, WRAP_CONTENT, WRAP_CONTENT)
         }
         root.addView(hello, MATCH_PARENT, MATCH_PARENT)
         this.wall = wall; wall.frame = ::glass
@@ -142,12 +145,19 @@ class HomeActivity : Activity() {
         v.compoundDrawablePadding = px(6); v.gravity = Gravity.CENTER_VERTICAL or Gravity.END
     }
 
+    /** Ekran bywa gotowy, zanim system powie o wybudzeniu, dlatego sprawdzamy obie kolejności. */
+    private fun wake() {
+        val now = SystemClock.elapsedRealtime()
+        if (slept > 0 && now - slept > SLEEP && (getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isInteractive) { slept = 0; woke = now }
+        if (woke > 0 && now - woke < 15_000) greet()
+    }
+
     /** Powitanie na tle tapety, potem płynnie pojawiają się kafelki. Dowolny przycisk skraca. Nie ma go, gdy zaraz ma się uruchomić wybrana aplikacja. */
     private fun greet() {
         woke = 0
         if (!prefs.hello || !prefs.asked && !isHome(this) || prefs.auto != null || greeting) return
         if (idle) rest(false)
-        greeting = true
+        greeting = true; android.util.Log.i("Launcher", "powitanie")
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         (hello.getChildAt(0) as TextView).setText(if (hour in 5..11) R.string.hello_morning else if (hour in 12..17) R.string.hello_day else R.string.hello_evening)
         (hello.getChildAt(1) as TextView).text = today()
@@ -219,7 +229,7 @@ class HomeActivity : Activity() {
     }
 
     override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
-    override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
+    override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) wake(); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
     /** Nic innego się nie dzieje, więc można o coś zapytać. */
     fun calm() = hasWindowFocus() && !idle && !greeting && !auto && !asking && question?.isShowing != true
     private var asking = false // zaraz pojawi się pytanie o przycisk Home
@@ -291,7 +301,7 @@ class HomeActivity : Activity() {
         HomeKey.visiting = false
         registerReceiver(time, IntentFilter().apply { addAction(Intent.ACTION_TIME_TICK); addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED) })
         showTime(); walls.start()
-        if (woke > 0 && SystemClock.elapsedRealtime() - woke < 15_000) greet()
+        wake()
         if (!prefs.asked && !isHome(this) && !HomeKey.enabled(this)) { prefs.asked = true; asking = true; ui.postDelayed({ asking = false; if (!isFinishing) question = Dialogs.homeButton(this) }, 900) }
     }
 
@@ -435,6 +445,7 @@ class HomeActivity : Activity() {
 
     companion object {
         const val WOKE = "woke"
+        private const val SLEEP = 30_000L
         /** kiedy ekran główny ostatnio się pokazał */
         @Volatile var seen = 0L
         const val IMPORT = "io.github.jkusa87art.launcher.IMPORT"
