@@ -20,7 +20,7 @@
 A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos showing through frosted glass tiles. Free, no account needed. The file is about 200 KB.
 
 <p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Home screen in Polish: HDMI inputs, watching, tools, settings"></p>
-<p align="center"><sub>Wallpaper: H. Zell, CC BY 3.0, Wikimedia Commons. The HDMI inputs shown are examples.</sub></p>
+<p align="center"><sub>Wallpaper: Isiwal, CC BY-SA 4.0, Wikimedia Commons. The HDMI inputs shown are examples.</sub></p>
 
 ## 📥 Download
 
