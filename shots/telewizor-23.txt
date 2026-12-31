@@ -1,0 +1,33 @@
+t.apk: 1 file pushed, 0 skipped. 1049.5 MB/s (264794 bytes in 0.000s)
+Success
+TotalTime: 1270
+OK   telewizor-23 działa
+12-31 22:16:55.838  2993  3010 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+12-31 22:16:56.412  2993  3011 I Launcher: tapety: 24 propozycji
+12-31 22:16:56.694  2993  3011 I Launcher: tapety: 18 pasuje
+OK   telewizor-23 tapety
+INFO telewizor-23 emulator nie przekazał sprzętowego Home
+INFO telewizor-23 po sprzętowym Home:     mResumedActivity: ActivityRecord{277cfcc u0 com.android.tv.settings/.MainSettings t4}
+BŁĄD telewizor-23 zostaje fabryczny:     mResumedActivity: ActivityRecord{277cfcc u0 com.android.tv.settings/.MainSettings t4}
+OK   telewizor-23 Home z adb
+--- aktualizacja: prawdziwy GitHub
+a0.apk: 1 file pushed, 0 skipped. 1285.0 MB/s (264794 bytes in 0.000s)
+Success
+Error: Unknown operation string: REQUEST_INSTALL_PACKAGES
+OK   telewizor-23 pytanie o nową wersję
+OK   telewizor-23 pobranie z GitHuba
+12-31 22:18:37.771  3415  3432 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:54.967  3415  3432 I Launcher: aktualizacja: suma zgodna, 264802 B
+--- aktualizacja: od pytania do nowej wersji
+a1.apk: 1 file pushed, 0 skipped. 1207.2 MB/s (264794 bytes in 0.000s)
+Success
+OK   telewizor-23 zaktualizowany do 0.4.0
+OK   telewizor-23 po aktualizacji wraca ekran główny
+12-31 22:18:57.906  3610  3627 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:19:16.285  3610  3627 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     mResumedActivity: ActivityRecord{a78e68e u0 io.github.jkusa87art.launcher/.HomeActivity t8}
+12-31 22:18:57.906  3610  3627 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:58.407  3610  3628 I Launcher: tapety: 24 propozycji
+12-31 22:18:58.653  3610  3628 I Launcher: tapety: 19 pasuje
+12-31 22:19:16.285  3610  3627 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-23 bez awarii

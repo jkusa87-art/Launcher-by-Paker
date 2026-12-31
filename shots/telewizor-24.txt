@@ -1,0 +1,31 @@
+Success
+TotalTime: 1125
+OK   telewizor-24 działa
+12-31 22:16:31.005  2477  2498 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+12-31 22:16:32.748  2477  2499 I Launcher: tapety: 24 propozycji
+12-31 22:16:33.633  2477  2499 I Launcher: tapety: 16 pasuje
+OK   telewizor-24 tapety
+INFO telewizor-24 emulator nie przekazał sprzętowego Home
+INFO telewizor-24 po sprzętowym Home:     mResumedActivity: ActivityRecord{c6f4396 u0 com.android.tv.settings/.MainSettings t3}
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-24 fabryczny ekran zastąpiony
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-24 Home z adb
+--- aktualizacja: prawdziwy GitHub
+Success
+OK   telewizor-24 pytanie o nową wersję
+OK   telewizor-24 pobranie z GitHuba
+12-31 22:17:58.220  3377  3396 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:14.628  3377  3396 I Launcher: aktualizacja: suma zgodna, 264802 B
+--- aktualizacja: od pytania do nowej wersji
+Success
+OK   telewizor-24 zaktualizowany do 0.4.0
+OK   telewizor-24 po aktualizacji wraca ekran główny
+12-31 22:18:17.815  3556  3575 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:35.223  3556  3575 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     mResumedActivity: ActivityRecord{e078678 u0 io.github.jkusa87art.launcher/.HomeActivity t8}
+12-31 22:18:17.815  3556  3575 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:18.020  3556  3576 I Launcher: tapety: 24 propozycji
+12-31 22:18:18.151  3556  3576 I Launcher: tapety: 14 pasuje
+12-31 22:18:35.223  3556  3575 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-24 bez awarii

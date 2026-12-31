@@ -1,0 +1,34 @@
+failed to clear the 'main' log
+Success
+TotalTime: 783
+OK   telewizor-26 działa
+12-31 22:16:15.807  3321  3345 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+12-31 22:16:17.462  3321  3346 I Launcher: tapety: 24 propozycji
+12-31 22:16:17.652  3321  3346 I Launcher: tapety: 15 pasuje
+OK   telewizor-26 tapety
+INFO telewizor-26 emulator nie przekazał sprzętowego Home
+INFO telewizor-26 po sprzętowym Home:     mResumedActivity: ActivityRecord{2190e6e u0 com.android.tv.settings/.MainSettings t5}
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-26 fabryczny ekran zastąpiony
+Warning: Activity not started, its current task has been brought to the front
+INFO telewizor-26 Home z adb:     mResumedActivity: ActivityRecord{2190e6e u0 com.android.tv.settings/.MainSettings t5}
+--- aktualizacja: prawdziwy GitHub
+Success
+failed to clear the 'main' log
+OK   telewizor-26 pytanie o nową wersję
+OK   telewizor-26 pobranie z GitHuba
+12-31 22:17:55.606  3890  3910 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:11.296  3890  3910 I Launcher: aktualizacja: suma zgodna, 264802 B
+--- aktualizacja: od pytania do nowej wersji
+Success
+ekran zgody:     mResumedActivity: ActivityRecord{862a4d4 u0 com.android.tv.settings/.device.apps.specialaccess.ManageExternalSourcesActivity t9}
+OK   telewizor-26 zaktualizowany do 0.4.0
+OK   telewizor-26 po aktualizacji wraca ekran główny
+12-31 22:18:13.652  4057  4078 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:40.911  4057  4078 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     mResumedActivity: ActivityRecord{e31c9b0 u0 io.github.jkusa87art.launcher/.HomeActivity t10}
+12-31 22:18:13.652  4057  4078 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:13.881  4057  4079 I Launcher: tapety: 24 propozycji
+12-31 22:18:14.042  4057  4079 I Launcher: tapety: 14 pasuje
+12-31 22:18:40.911  4057  4078 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-26 bez awarii

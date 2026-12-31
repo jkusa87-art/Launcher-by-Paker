@@ -1,0 +1,37 @@
+All files should be loaded. Notifying the device.
+Install command complete in 3739 ms
+TotalTime: 1930
+OK   telewizor-34 działa
+12-31 22:16:40.308  2615  2687 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+12-31 22:16:40.822  2615  2688 I Launcher: tapety: 24 propozycji
+12-31 22:16:40.959  2615  2688 I Launcher: tapety: 19 pasuje
+OK   telewizor-34 tapety
+INFO telewizor-34 emulator nie przekazał sprzętowego Home
+INFO telewizor-34 po sprzętowym Home:     topResumedActivity=ActivityRecord{bee0a45 u0 com.android.tv.settings/.MainSettings t7}
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-34 fabryczny ekran zastąpiony
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-34 Home z adb
+--- aktualizacja: prawdziwy GitHub
+All files should be loaded. Notifying the device.
+Install command complete in 578 ms
+OK   telewizor-34 pytanie o nową wersję
+OK   telewizor-34 pobranie z GitHuba
+12-31 22:18:04.121  4581  4603 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:21.153  4581  4603 I Launcher: aktualizacja: suma zgodna, 264802 B
+12-31 22:18:21.462  4581  4581 W Launcher: instalator: 5 INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package io.github.jkusa87art.launcher signatures do not match newer version; ignoring!
+--- aktualizacja: od pytania do nowej wersji
+All files should be loaded. Notifying the device.
+Install command complete in 588 ms
+ekran zgody:     topResumedActivity=ActivityRecord{f35c9c5 u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t9}
+OK   telewizor-34 zaktualizowany do 0.4.0
+OK   telewizor-34 po aktualizacji wraca ekran główny
+12-31 22:18:24.087  4782  4804 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:53.120  4782  4804 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     topResumedActivity=ActivityRecord{b168d0a u0 io.github.jkusa87art.launcher/.HomeActivity t10}
+12-31 22:18:24.087  4782  4804 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:24.278  4782  4805 I Launcher: tapety: 24 propozycji
+12-31 22:18:24.458  4782  4805 I Launcher: tapety: 13 pasuje
+12-31 22:18:53.120  4782  4804 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-34 bez awarii

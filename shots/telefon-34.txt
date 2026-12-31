@@ -1,0 +1,5 @@
+All files should be loaded. Notifying the device.
+Install command complete in 2013 ms
+TotalTime: 1904
+OK   telefon-34 nie zgłasza się jako ekran główny
+OK   telefon-34 bez awarii

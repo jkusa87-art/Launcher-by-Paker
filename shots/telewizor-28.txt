@@ -1,0 +1,36 @@
+Success
+TotalTime: 1217
+OK   telewizor-28 działa
+12-31 22:16:18.211  2985  3022 W Launcher: tapety: java.net.UnknownHostException: Unable to resolve host "commons.wikimedia.org": No address associated with hostname
+--------- beginning of crash
+12-31 22:17:00.189  2985  3986 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+OK   telewizor-28 tapety
+INFO telewizor-28 emulator nie przekazał sprzętowego Home
+INFO telewizor-28 po sprzętowym Home:     mResumedActivity: ActivityRecord{68d7629 u0 com.android.tv.settings/.MainSettings t6}
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-28 fabryczny ekran zastąpiony
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-28 Home z adb
+--- aktualizacja: prawdziwy GitHub
+Success
+OK   telewizor-28 pytanie o nową wersję
+OK   telewizor-28 pobranie z GitHuba
+12-31 22:18:20.995  4431  4451 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:36.605  4431  4451 I Launcher: aktualizacja: suma zgodna, 264802 B
+--- aktualizacja: od pytania do nowej wersji
+Success
+NIE MA: ['Update', 'UPDATE']
+ekran zgody:     mResumedActivity: ActivityRecord{8fc7fc9 u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t9}
+OK   telewizor-28 zaktualizowany do 0.4.0
+OK   telewizor-28 po aktualizacji wraca ekran główny
+12-31 22:18:36.605  4431  4451 I Launcher: aktualizacja: suma zgodna, 264802 B
+12-31 22:18:39.143  4621  4642 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:19:20.062  4621  4642 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     mResumedActivity: ActivityRecord{a209070 u0 io.github.jkusa87art.launcher/.HomeActivity t10}
+12-31 22:18:36.605  4431  4451 I Launcher: aktualizacja: suma zgodna, 264802 B
+12-31 22:18:39.143  4621  4642 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:39.398  4621  4643 I Launcher: tapety: 24 propozycji
+12-31 22:18:39.589  4621  4643 I Launcher: tapety: 19 pasuje
+12-31 22:19:20.062  4621  4642 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-28 bez awarii

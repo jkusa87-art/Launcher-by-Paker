@@ -1,0 +1,38 @@
+All files should be loaded. Notifying the device.
+Install command complete in 746 ms
+TotalTime: 786
+OK   telewizor-30 działa
+12-31 22:16:33.888  2260  2298 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.4.0
+12-31 22:16:37.550  2260  2299 I Launcher: tapety: 24 propozycji
+12-31 22:16:37.939  2260  2299 I Launcher: tapety: 17 pasuje
+OK   telewizor-30 tapety
+INFO telewizor-30 emulator nie przekazał sprzętowego Home
+INFO telewizor-30 po sprzętowym Home:     mResumedActivity: ActivityRecord{b871452 u0 com.android.tv.settings/.MainSettings t6}
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-30 fabryczny ekran zastąpiony
+Warning: Activity not started, its current task has been brought to the front
+OK   telewizor-30 Home z adb
+--- aktualizacja: prawdziwy GitHub
+All files should be loaded. Notifying the device.
+Install command complete in 814 ms
+OK   telewizor-30 pytanie o nową wersję
+OK   telewizor-30 pobranie z GitHuba
+12-31 22:17:59.160  4123  4149 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:15.374  4123  4149 I Launcher: aktualizacja: suma zgodna, 264802 B
+--- aktualizacja: od pytania do nowej wersji
+All files should be loaded. Notifying the device.
+Install command complete in 341 ms
+ekran zgody:     mResumedActivity: ActivityRecord{4c9ed75 u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t8}
+OK   telewizor-30 zaktualizowany do 0.4.0
+OK   telewizor-30 po aktualizacji wraca ekran główny
+12-31 22:18:15.374  4123  4149 I Launcher: aktualizacja: suma zgodna, 264802 B
+12-31 22:18:18.864  4371  4396 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:48.677  4599  4644 I Launcher: aktualizacja: suma zgodna, 264794 B
+po aktualizacji:     mResumedActivity: ActivityRecord{19cf4d6 u0 io.github.jkusa87art.launcher/.HomeActivity t10}
+12-31 22:18:15.374  4123  4149 I Launcher: aktualizacja: suma zgodna, 264802 B
+12-31 22:18:18.864  4371  4396 I Launcher: aktualizacja: najnowsza 0.4.0, jest 0.0.1
+12-31 22:18:19.091  4371  4397 I Launcher: tapety: 24 propozycji
+12-31 22:18:19.242  4371  4397 I Launcher: tapety: 21 pasuje
+12-31 22:18:48.677  4599  4644 I Launcher: aktualizacja: suma zgodna, 264794 B
+OK   telewizor-30 bez awarii
