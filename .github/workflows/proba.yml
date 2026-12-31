@@ -1,5 +1,5 @@
 name: Próba launchera do samochodu
-on: { push: { branches: ['auto-proba*'] } }
+on: { push: { branches: ['test-*', 'auto-proba*'] } }
 permissions: { contents: write }
 concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
 jobs:
