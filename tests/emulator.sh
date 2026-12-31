@@ -26,7 +26,7 @@ for b in re.split(r'\n\s+\* Task\{',t)[1:]:
 print(out)
 PY
 }
-check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || no "$1: lewa aplikacja=$a, prawa=$b"; }
+check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || { no "$1: lewa aplikacja=$a, prawa=$b"; grep -E "^ +\* Task\{" d.txt | grep -v "type=home" | cut -c1-230 | head -9; }; }
 home; sleep 6; shot 1-ekran
 adb shell cmd package set-home-activity $P/.HomeActivity | tail -1
 echo '<map><string name="lang">pl</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
@@ -39,7 +39,8 @@ n=0; t(){ n=$((n+1)); adb shell input keyevent 3; sleep 2; home --es set "'$1|$2
 t $L $R; t $L $V; t $L $V; t $R $L; t $L $R; t $V $L; t $L $V; t $R $V; t $V $R; t $L $R; t $C $V; t $L $V
 adb shell am start -n $R > /dev/null; sleep 3; t $L $R; adb shell am start -n $L > /dev/null; sleep 3; t $L $V; adb shell am force-stop ${V%%/*}; t $L $V
 echo "--- losowa kolejność"; for x in "$V $R" "$R $V" "$C $R" "$R $C" "$L $C" "$C $L" "$V $C" "$L $R" "$L $V"; do t $x; done
-echo "--- pozostałe sposoby (dla porównania)"; keep=$bad; for w in 2 3; do t $L $R $w; t $L $V $w; t $R $L $w; done; bad=$keep
+t $L $R; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 3; shot 4-wstecz; t $L $V
+echo "--- pozostałe sposoby (dla porównania)"; keep=$bad; for w in 3; do t $L $R $w; t $L $V $w; t $R $L $w; done; bad=$keep
 echo "--- jak po uruchomieniu auta: aplikacja w tle, potem ostatni zestaw"
 t $L $R; adb shell input keyevent 3; sleep 2; adb shell am force-stop $P; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; home --es boot "'$T'"; sleep 4; shot 5-start-auta; sleep 4; echo "w tle: $(side ${T%%/*})"; sleep 12; check "start auta" $L $R; shot 5-start-auta-po
 adb shell input keyevent 3; sleep 3; shot 6-wznow

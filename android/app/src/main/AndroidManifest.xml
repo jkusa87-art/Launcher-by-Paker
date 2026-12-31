@@ -26,10 +26,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <!-- puste okna, które na chwilę otwierają podział ekranu -->
-        <activity android:name=".SplitActivity" android:exported="false" android:taskAffinity=".podzial" android:excludeFromRecents="true"
-            android:theme="@style/Blank" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
-        <activity android:name=".SideActivity" android:exported="false" android:taskAffinity=".podzial2" android:excludeFromRecents="true"
+        <!-- puste okno pod lewą aplikacją, z niego otwiera się podział ekranu -->
+        <activity android:name=".SplitActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity=".podzial" android:excludeFromRecents="true"
             android:theme="@style/Blank" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
         <receiver android:name=".UpdateDone" android:exported="false">
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
