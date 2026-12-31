@@ -8,8 +8,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.util.Log
+import java.lang.ref.WeakReference
 
 /** Systemowy podział ekranu. Od Androida 12L flaga LAUNCH_ADJACENT sama go włącza. */
 object Split {
@@ -24,56 +24,54 @@ object Split {
         Log.i("CarLauncher", "zestaw $p, sposób $way")
         ui.removeCallbacksAndMessages(null)
         when (way) {
-            1 -> c.startActivity(Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            1 -> c.startActivity(Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
             2 -> c.startActivities(arrayOf(app(p.left), beside(p.right)))
             else -> { c.startActivity(app(p.left)); ui.postDelayed({ runCatching { c.startActivity(beside(p.right)) }.onFailure { Log.w("CarLauncher", "druga strona: $it") } }, 1200) }
         }
     }
 }
 
-/**
- * Puste okno pod lewą aplikacją. Zostaje w lewej połowie, bo aplikacja otwarta z niego trafia właśnie tam,
- * także wtedy, gdy system pamięta poprzedni układ. Kiedy użytkownik zamknie lewą aplikację, znika razem z podziałem.
- */
+/** Puste okno na cały ekran: obok niego system może otworzyć podział. Resztą zajmuje się [SideActivity]. */
 class SplitActivity : Activity() {
-    private val ui = Handler(Looper.getMainLooper())
-    private var set: Pair2? = null
-    private var turn = 0
-    private var done = 0L
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val s = intent.getStringExtra("set")
+        if (b != null || Pair2.of(s) == null) return finish()
+        now = WeakReference(this)
+        startActivity(Intent(this, SideActivity::class.java).putExtra("set", s)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        window.decorView.postDelayed({ finish() }, 8000)
+    }
+    companion object { private var now: WeakReference<SplitActivity>? = null; fun get() = now?.get(); fun close() { get()?.finish(); now = null } }
+}
 
-    override fun onCreate(b: Bundle?) { super.onCreate(b); if (b == null) take(intent) }
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (!i.getBooleanExtra("again", false)) take(i) }
-    private fun take(i: Intent) { ui.removeCallbacksAndMessages(null); set = Pair2.of(i.getStringExtra("set")); turn = 0 }
+/**
+ * Puste okno w prawej połowie. Android z prawej połowy otwiera „obok” zawsze w lewej, a z okna spoza niej zawsze w prawej,
+ * więc obie aplikacje trafiają na swoje miejsca także wtedy, gdy były już w innym układzie. Bez okna jako źródła Android pomija „obok”.
+ */
+class SideActivity : Activity() {
+    private val ui = Handler(Looper.getMainLooper())
+    private var step = 0
 
     override fun onResume() {
         super.onResume()
-        if (set != null) { if (turn == 0) right() }
-        else if (SystemClock.elapsedRealtime() - done > 3000) finish()
+        if (step > 0) return
+        step = 1
+        ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 250 else 2000)
     }
-
-    private fun right() {
-        val p = set ?: return
-        turn++
-        Log.i("CarLauncher", "próba $turn, w podziale: $isInMultiWindowMode")
-        go(this, Split.beside(p.right)) // bez widocznego okna jako źródła Android pomija „obok”
-        ui.postDelayed({ if (isInMultiWindowMode) left() else if (turn < 3) again() else left() }, if (isInMultiWindowMode) 450 else 1800)
-    }
-    /** System przywrócił stary układ zamiast otworzyć nowy: wracamy na wierzch i próbujemy jeszcze raz. */
-    private fun again() { startActivity(Intent(this, SplitActivity::class.java).putExtra("set", set.toString()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION).putExtra("again", true)); ui.postDelayed({ right() }, 400) }
-
     @Deprecated("Deprecated in Java")
-    override fun onMultiWindowModeChanged(on: Boolean) {
-        @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on)
-        if (on && set != null && turn > 0) { ui.removeCallbacksAndMessages(null); ui.postDelayed({ left() }, 300) }
-    }
+    override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 250) }
 
     private fun left() {
-        val p = set ?: return
-        ui.removeCallbacksAndMessages(null)
-        set = null; done = SystemClock.elapsedRealtime()
-        go(this, Split.app(p.left))
-        if (!isInMultiWindowMode) finish()
+        if (step != 1) return
+        step = 2; ui.removeCallbacksAndMessages(null); Log.i("CarLauncher", "w podziale: $isInMultiWindowMode")
+        val p = Pair2.of(intent.getStringExtra("set")) ?: return finish()
+        go(this, p.left)
+        ui.postDelayed({
+            go(SplitActivity.get() ?: this, p.right)
+            ui.postDelayed({ SplitActivity.close(); finish() }, 700)
+        }, 500)
     }
-    private fun go(c: Context, i: Intent) = runCatching { c.startActivity(i) }.onFailure { Log.w("CarLauncher", "${i.component}: $it") }
+    private fun go(c: Context, key: String) = runCatching { c.startActivity(Split.beside(key)) }.onFailure { Log.w("CarLauncher", "$key: $it") }
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy() }
 }
