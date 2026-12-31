@@ -1,0 +1,33 @@
+name: Launcher do samochodu
+# Gałąź dodaj-auto-vX.Y.Z: dokłada Car-Launcher-Android.apk do istniejącego wydania vX.Y.Z. Plik launchera na telewizor zostaje bez zmian.
+# Najpierw w Radio-by-Paker gałąź podpis-auto-launcher-vX.Y.Z z tym samym commitem. Zwykłe wydania (wydaj-v*) mają od razu oba pliki.
+on: { push: { branches: ['dodaj-auto-v*'] } }
+permissions: { contents: write }
+concurrency: samochod
+jobs:
+  plik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - run: cd samochod/android && gradle testDebugUnitTest lintDebug --no-daemon -q
+      - run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#dodaj-auto-}"; v="${tag#v}"; [ "$v" = "$(node -p "require('./wersja.json').version")" ]
+          [ "$(gh release view --json tagName --jq .tagName)" = "$tag" ]
+          u=https://github.com/jkusa87-art/Radio-by-Paker; git clone -q --depth 1 -b podpisane-auto-launcher "$u" auto
+          [ "$(cat auto/commit.txt)" = "$GITHUB_SHA" ] || { echo "::error::podpisany jest inny commit"; exit 1; }
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); cert(){ "$bt/apksigner" verify --print-certs "$1" | grep 'certificate SHA-256 digest:' | sed 's/.*digest: //' | sort -u; }
+          curl -fsSL -o radio.apk "$u/releases/latest/download/Radio-Android.apk"; [ "$(cert auto/Car-Launcher-Android.apk)" = "$(cert radio.apk)" ]
+          "$bt/aapt2" dump badging auto/Car-Launcher-Android.apk | grep "^package: name='io.github.jkusa87art.carlauncher'.*versionName='$v'"
+          mkdir old out; gh release download "$tag" -D old; (cd old && sha256sum -c SHA256SUMS.txt)
+          { grep -v ' Car-Launcher-Android.apk$' old/SHA256SUMS.txt; (cd auto && sha256sum Car-Launcher-Android.apk); } > out/SHA256SUMS.txt
+          gh release upload "$tag" auto/Car-Launcher-Android.apk --clobber && gh release upload "$tag" out/SHA256SUMS.txt --clobber
+          gh release view "$tag" --json body --jq .body > opis.md
+          grep -q 'Car-Launcher-Android.apk' opis.md || { { cat opis.md; printf '\n\n---\n\n'; cat samochod/ZMIANY.md; } > nowy.md; gh release edit "$tag" --title "Launcher na telewizor i do samochodu $v (wersja testowa)" --notes-file nowy.md; }
+          rm -rf check; gh release download "$tag" -D check; (cd check && sha256sum -c SHA256SUMS.txt); cmp old/Launcher-Android.apk check/Launcher-Android.apk

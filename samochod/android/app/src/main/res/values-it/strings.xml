@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Launcher per auto by Paker</string>
+    <string name="two">Due app affiancate</string>
+    <string name="one">Schermo intero</string>
+    <string name="resume">Riprendi</string>
+    <string name="settings">Impostazioni</string>
+    <string name="add">Nuova coppia</string>
+    <string name="pick_left">App a sinistra</string>
+    <string name="pick_right">App a destra</string>
+    <string name="first">Sposta all’inizio</string>
+    <string name="swap">Scambia i lati</string>
+    <string name="remove">Rimuovi</string>
+    <string name="guard">Margine libero a sinistra: %1$s</string>
+    <string name="auto">Apri l’ultima coppia all’avvio: %1$s</string>
+    <string name="before">Avvia prima in background: %1$s</string>
+    <string name="way">Metodo di divisione: %1$d di 3 (cambialo se non funziona)</string>
+    <string name="home">Imposta come schermata Home</string>
+    <string name="system">Impostazioni dispositivo</string>
+    <string name="language">Lingua</string>
+    <string name="language_system">Lingua di sistema</string>
+    <string name="on">attivo</string>
+    <string name="off">disattivo</string>
+    <string name="soon">Apertura tra un momento</string>
+    <string name="overlay">Per aprire la coppia dopo l’app in background, Android richiede un permesso: mostra sopra altre app. Attivalo nella schermata successiva.</string>
+    <string name="fail">Impossibile aprire l’app.</string>
+    <string name="old">Per aprire due app insieme serve Android 12L o successivo.</string>
+    <string name="up_title">Trovata una nuova versione</string>
+    <string name="up_text">È disponibile la versione %1$s, tu hai la %2$s.</string>
+    <string name="up_yes">Aggiorna</string>
+    <string name="up_skip">Salta</string>
+    <string name="up_check">Controlla aggiornamenti</string>
+    <string name="up_none">Hai la versione più recente (%1$s).</string>
+    <string name="up_get">Scaricamento della versione %1$s…</string>
+    <string name="up_fail">Aggiornamento non riuscito. Controlla la connessione e riprova più tardi.</string>
+    <string name="up_allow">Per aggiornarsi, questa app ha bisogno del tuo permesso. Attivalo nella schermata successiva e torna indietro. Basta farlo una volta.</string>
+    <string name="feedback">Invia commenti</string>
+</resources>

@@ -72,6 +72,9 @@ Napisz, na jakim telewizorze go używasz i co nie działa: **[wiadomość](https
 
 <!-- PAKER:KONIEC -->
 
+> Masz radio samochodowe z Androidem? Zobacz **[Launcher do samochodu by Paker](samochod/README.md)**, w tym samym wydaniu.
+
+
 ---
 
 ## Przycisk Home

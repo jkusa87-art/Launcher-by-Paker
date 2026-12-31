@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Лаунчер для авто by Paker</string>
+    <string name="two">Дві програми поруч</string>
+    <string name="one">На весь екран</string>
+    <string name="resume">Продовжити</string>
+    <string name="settings">Налаштування</string>
+    <string name="add">Нова пара</string>
+    <string name="pick_left">Програма ліворуч</string>
+    <string name="pick_right">Програма праворуч</string>
+    <string name="first">На початок</string>
+    <string name="swap">Поміняти сторони</string>
+    <string name="remove">Видалити</string>
+    <string name="guard">Вільний край ліворуч: %1$s</string>
+    <string name="auto">Відкривати останню пару після запуску авто: %1$s</string>
+    <string name="before">Спершу запустити у фоні: %1$s</string>
+    <string name="way">Спосіб поділу: %1$d з 3 (змініть, якщо не працює)</string>
+    <string name="home">Зробити головним екраном</string>
+    <string name="system">Налаштування пристрою</string>
+    <string name="language">Мова</string>
+    <string name="language_system">Мова системи</string>
+    <string name="on">увімкнено</string>
+    <string name="off">вимкнено</string>
+    <string name="soon">Зараз відкриється</string>
+    <string name="overlay">Щоб відкрити пару після програми у фоні, Android потребує одного дозволу: показ поверх інших програм. Увімкніть його на наступному екрані.</string>
+    <string name="fail">Не вдалося відкрити програму.</string>
+    <string name="old">Для двох програм одночасно потрібен Android 12L або новіший.</string>
+    <string name="up_title">Знайдено нову версію</string>
+    <string name="up_text">Доступна версія %1$s, а у вас %2$s.</string>
+    <string name="up_yes">Оновити</string>
+    <string name="up_skip">Пропустити</string>
+    <string name="up_check">Перевірити оновлення</string>
+    <string name="up_none">У вас найновіша версія (%1$s).</string>
+    <string name="up_get">Завантаження версії %1$s…</string>
+    <string name="up_fail">Оновлення не вдалося. Перевірте інтернет і спробуйте пізніше.</string>
+    <string name="up_allow">Для оновлення програмі потрібен ваш дозвіл. Увімкніть його на наступному екрані й поверніться. Це потрібно лише раз.</string>
+    <string name="feedback">Надіслати відгук</string>
+</resources>

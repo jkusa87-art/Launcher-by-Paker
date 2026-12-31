@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Auto-launcher by Paker</string>
+    <string name="two">Twee apps naast elkaar</string>
+    <string name="one">Volledig scherm</string>
+    <string name="resume">Hervatten</string>
+    <string name="settings">Instellingen</string>
+    <string name="add">Nieuw paar</string>
+    <string name="pick_left">App links</string>
+    <string name="pick_right">App rechts</string>
+    <string name="first">Naar voren</string>
+    <string name="swap">Wissel van kant</string>
+    <string name="remove">Verwijderen</string>
+    <string name="guard">Vrije rand links: %1$s</string>
+    <string name="auto">Laatste paar openen bij starten: %1$s</string>
+    <string name="before">Eerst op de achtergrond starten: %1$s</string>
+    <string name="way">Splitsmethode: %1$d van 3 (wijzig als splitsen niet werkt)</string>
+    <string name="home">Instellen als startscherm</string>
+    <string name="system">Apparaatinstellingen</string>
+    <string name="language">Taal</string>
+    <string name="language_system">Systeemtaal</string>
+    <string name="on">aan</string>
+    <string name="off">uit</string>
+    <string name="soon">Wordt zo geopend</string>
+    <string name="overlay">Om het paar na de achtergrond-app te openen vraagt Android één toestemming: weergeven over andere apps. Zet die op het volgende scherm aan.</string>
+    <string name="fail">De app kon niet worden geopend.</string>
+    <string name="old">Twee apps tegelijk openen vereist Android 12L of nieuwer.</string>
+    <string name="up_title">Nieuwe versie gevonden</string>
+    <string name="up_text">Versie %1$s is beschikbaar, u hebt %2$s.</string>
+    <string name="up_yes">Bijwerken</string>
+    <string name="up_skip">Overslaan</string>
+    <string name="up_check">Controleren op updates</string>
+    <string name="up_none">U hebt de nieuwste versie (%1$s).</string>
+    <string name="up_get">Versie %1$s wordt gedownload…</string>
+    <string name="up_fail">Bijwerken is niet gelukt. Controleer de internetverbinding en probeer het later opnieuw.</string>
+    <string name="up_allow">Om te updaten heeft deze app je toestemming nodig. Zet die op het volgende scherm aan en ga terug. Dit is maar één keer nodig.</string>
+    <string name="feedback">Feedback sturen</string>
+</resources>

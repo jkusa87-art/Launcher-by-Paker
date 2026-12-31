@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Launcher do auta by Paker</string>
+    <string name="two">Dvě aplikace vedle sebe</string>
+    <string name="one">Na celou obrazovku</string>
+    <string name="resume">Pokračovat</string>
+    <string name="settings">Nastavení</string>
+    <string name="add">Nová dvojice</string>
+    <string name="pick_left">Aplikace vlevo</string>
+    <string name="pick_right">Aplikace vpravo</string>
+    <string name="first">Přesunout na začátek</string>
+    <string name="swap">Prohodit strany</string>
+    <string name="remove">Odebrat</string>
+    <string name="guard">Volný okraj vlevo: %1$s</string>
+    <string name="auto">Po startu auta otevřít poslední dvojici: %1$s</string>
+    <string name="before">Nejdřív spustit na pozadí: %1$s</string>
+    <string name="way">Způsob rozdělení: %1$d ze 3 (změňte, když nefunguje)</string>
+    <string name="home">Nastavit jako domovskou obrazovku</string>
+    <string name="system">Nastavení zařízení</string>
+    <string name="language">Jazyk</string>
+    <string name="language_system">Jazyk systému</string>
+    <string name="on">zapnuto</string>
+    <string name="off">vypnuto</string>
+    <string name="soon">Za chvíli se otevře</string>
+    <string name="overlay">Aby se po aplikaci na pozadí otevřela dvojice, vyžaduje Android jedno povolení: zobrazení přes ostatní aplikace. Zapněte ho na další obrazovce.</string>
+    <string name="fail">Aplikaci se nepodařilo otevřít.</string>
+    <string name="old">Otevření dvou aplikací najednou vyžaduje Android 12L nebo novější.</string>
+    <string name="up_title">Nalezena nová verze</string>
+    <string name="up_text">Je dostupná verze %1$s, máte %2$s.</string>
+    <string name="up_yes">Aktualizovat</string>
+    <string name="up_skip">Přeskočit</string>
+    <string name="up_check">Zkontrolovat aktualizace</string>
+    <string name="up_none">Máte nejnovější verzi (%1$s).</string>
+    <string name="up_get">Stahuji verzi %1$s…</string>
+    <string name="up_fail">Aktualizace se nezdařila. Zkontrolujte internet a zkuste to později.</string>
+    <string name="up_allow">K aktualizaci potřebuje aplikace vaše povolení. Zapněte ho na další obrazovce a vraťte se. Stačí to udělat jednou.</string>
+    <string name="feedback">Odeslat připomínky</string>
+</resources>

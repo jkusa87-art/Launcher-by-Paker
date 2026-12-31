@@ -21,6 +21,7 @@ jobs:
           cd android && gradle testDebugUnitTest lintDebug assembleDebug assembleRelease --no-daemon 2>&1 | tee ../budowanie.txt | tail -60
           ls -la app/build/outputs/apk/*/
           cd .. && bash tests/stare.sh
+          cd samochod/android && gradle testDebugUnitTest lintDebug --no-daemon -q
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -58,7 +59,10 @@ jobs:
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); cert(){ "$bt/apksigner" verify --print-certs "$1" | grep 'certificate SHA-256 digest:' | sed 's/.*digest: //' | sort -u; }
           curl -fsSL -o radio.apk "$u/releases/latest/download/Radio-Android.apk"; [ "$(cert podpisane/Launcher-Android.apk)" = "$(cert radio.apk)" ]
           "$bt/aapt2" dump badging podpisane/Launcher-Android.apk | grep "^package: name='io.github.jkusa87art.launcher'.*versionName='$v'"
-          mkdir out; cp podpisane/Launcher-Android.apk out/; cd out; sha256sum * > ../SHA256SUMS.txt
-          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Launcher na telewizor $v (wersja testowa)" --notes-file ../ZMIANY.md * ../SHA256SUMS.txt
+          # launcher do samochodu wychodzi w tym samym wydaniu: przepis podpis-auto-launcher w Radio-by-Paker
+          git clone -q --depth 1 -b podpisane-auto-launcher "$u" auto; [ "$(cat auto/commit.txt)" = "$GITHUB_SHA" ] || { echo "::error::launcher do samochodu: podpisany jest inny commit"; exit 1; }
+          [ "$(cert auto/Car-Launcher-Android.apk)" = "$(cert radio.apk)" ]; "$bt/aapt2" dump badging auto/Car-Launcher-Android.apk | grep "^package: name='io.github.jkusa87art.carlauncher'.*versionName='$v'"
+          mkdir out; cp podpisane/Launcher-Android.apk auto/Car-Launcher-Android.apk out/; cd out; sha256sum * > ../SHA256SUMS.txt
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Launcher na telewizor i do samochodu $v (wersja testowa)" --notes-file ../ZMIANY.md * ../SHA256SUMS.txt
           gh release download "$tag" -D ../check && (cd ../check && sha256sum -c SHA256SUMS.txt)
           gh release edit "$tag" --draft=false --latest

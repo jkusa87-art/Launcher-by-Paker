@@ -72,6 +72,9 @@ Tell us which TV you use and what does not work: **[message](https://pakersoft.c
 
 <!-- PAKER:KONIEC -->
 
+> Have an Android car radio? See **[Car Launcher by Paker](samochod/README.en.md)**, in the same release.
+
+
 ---
 
 ## Home button

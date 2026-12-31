@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Araç Launcher by Paker</string>
+    <string name="two">Yan yana iki uygulama</string>
+    <string name="one">Tam ekran</string>
+    <string name="resume">Devam et</string>
+    <string name="settings">Ayarlar</string>
+    <string name="add">Yeni ikili</string>
+    <string name="pick_left">Soldaki uygulama</string>
+    <string name="pick_right">Sağdaki uygulama</string>
+    <string name="first">Başa taşı</string>
+    <string name="swap">Yer değiştir</string>
+    <string name="remove">Kaldır</string>
+    <string name="guard">Solda boş alan: %1$s</string>
+    <string name="auto">Araç çalışınca son ikiliyi aç: %1$s</string>
+    <string name="before">Önce arka planda başlat: %1$s</string>
+    <string name="way">Bölme yöntemi: %1$d / 3 (çalışmazsa değiştirin)</string>
+    <string name="home">Ana ekran yap</string>
+    <string name="system">Cihaz ayarları</string>
+    <string name="language">Dil</string>
+    <string name="language_system">Sistem dili</string>
+    <string name="on">açık</string>
+    <string name="off">kapalı</string>
+    <string name="soon">Birazdan açılacak</string>
+    <string name="overlay">Arka plandaki uygulamadan sonra ikiliyi açmak için Android tek bir izin ister: diğer uygulamaların üzerinde gösterme. Sonraki ekranda açın.</string>
+    <string name="fail">Uygulama açılamadı.</string>
+    <string name="old">İki uygulamayı birlikte açmak için Android 12L veya üstü gerekir.</string>
+    <string name="up_title">Yeni sürüm bulundu</string>
+    <string name="up_text">%1$s sürümü hazır, sizdeki sürüm %2$s.</string>
+    <string name="up_yes">Güncelle</string>
+    <string name="up_skip">Atla</string>
+    <string name="up_check">Güncellemeleri denetle</string>
+    <string name="up_none">En son sürüme sahipsiniz (%1$s).</string>
+    <string name="up_get">%1$s sürümü indiriliyor…</string>
+    <string name="up_fail">Güncelleme başarısız oldu. İnterneti denetleyip daha sonra yeniden deneyin.</string>
+    <string name="up_allow">Güncellenebilmesi için bu uygulamanın izninize ihtiyacı var. Sonraki ekranda izin verip geri dönün. Bu yalnızca bir kez gerekir.</string>
+    <string name="feedback">Geri bildirim gönder</string>
+</resources>

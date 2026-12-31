@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Launcher do samochodu by Paker</string>
+    <string name="two">Dwie aplikacje obok siebie</string>
+    <string name="one">Na cały ekran</string>
+    <string name="resume">Wznów</string>
+    <string name="settings">Ustawienia</string>
+    <string name="add">Nowy zestaw</string>
+    <string name="pick_left">Aplikacja po lewej</string>
+    <string name="pick_right">Aplikacja po prawej</string>
+    <string name="first">Przesuń na początek</string>
+    <string name="swap">Zamień strony</string>
+    <string name="remove">Usuń</string>
+    <string name="guard">Wolny pas przy lewej krawędzi: %1$s</string>
+    <string name="auto">Po uruchomieniu auta otwórz ostatni zestaw: %1$s</string>
+    <string name="before">Najpierw uruchom w tle: %1$s</string>
+    <string name="way">Sposób podziału: %1$d z 3 (zmień, gdy podział nie działa)</string>
+    <string name="home">Ustaw jako ekran główny</string>
+    <string name="system">Ustawienia urządzenia</string>
+    <string name="language">Język</string>
+    <string name="language_system">Język systemu</string>
+    <string name="on">włączone</string>
+    <string name="off">wyłączone</string>
+    <string name="soon">Za chwilę otworzę</string>
+    <string name="overlay">Żeby po aplikacji w tle otworzyć zestaw, Android wymaga jednej zgody: wyświetlanie nad innymi aplikacjami. Włącz ją na następnym ekranie.</string>
+    <string name="fail">Nie udało się otworzyć aplikacji.</string>
+    <string name="old">Otwieranie dwóch aplikacji naraz wymaga Androida 12L lub nowszego.</string>
+    <string name="up_title">Znaleziono nową wersję</string>
+    <string name="up_text">Dostępna jest wersja %1$s, a masz %2$s.</string>
+    <string name="up_yes">Aktualizuj</string>
+    <string name="up_skip">Pomiń</string>
+    <string name="up_check">Sprawdź aktualizacje</string>
+    <string name="up_none">Masz najnowszą wersję (%1$s).</string>
+    <string name="up_get">Pobieram wersję %1$s…</string>
+    <string name="up_fail">Aktualizacja się nie udała. Sprawdź internet i spróbuj później.</string>
+    <string name="up_allow">Żeby się aktualizować, launcher potrzebuje Twojej zgody. Włącz ją na następnym ekranie, a potem wróć. Wystarczy zrobić to raz.</string>
+    <string name="feedback">Prześlij uwagi</string>
+</resources>

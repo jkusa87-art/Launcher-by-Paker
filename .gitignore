@@ -3,3 +3,5 @@ android/**/build/
 *.apk
 shots/
 __pycache__/
+samochod/android/.gradle/
+samochod/android/**/build/
