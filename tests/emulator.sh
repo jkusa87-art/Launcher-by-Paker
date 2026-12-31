@@ -19,7 +19,7 @@ import re,sys
 t=open('d.txt',encoding='utf8',errors='replace').read(); p=sys.argv[1]; out='brak'
 for b in re.split(r'\n\s+\* Task\{',t)[1:]:
     h=b.split('\n',1)[0]
-    if p not in b[:3000] or 'visible=true' not in h: continue
+    if ':'+p+' ' not in h or 'visible=true' not in h: continue
     m=re.search(r'mode=([\w-]+)',h); r=re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',b) or re.search(r'bounds=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',b)
     if r:
         x,y,X,Y=map(int,r.groups()); out='pełny' if X-x>1500 or X-x==0 else ('lewa' if x<300 else 'prawa'); break
@@ -35,7 +35,7 @@ adb shell settings put system time_12_24 24
 home; sleep 3
 # pierwsze uruchomienia tych programów trwają długo, więc najpierw je otwieramy
 for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done
-n=0; t(){ n=$((n+1)); adb shell input keyevent 3; sleep 2; home --es set "'$1|$2'" --ei way ${3:-1}; sleep ${4:-8}; check "$n. ${1%%/*} | ${2%%/*} (sposób ${3:-1})" $1 $2; shot 2-$(printf %02d $n); }
+n=0; t(){ n=$((n+1)); adb shell input keyevent 3; sleep 2; home --es set "'$1|$2'" --ei way ${3:-1}; sleep ${4:-10}; check "$n. ${1%%/*} | ${2%%/*} (sposób ${3:-1})" $1 $2; shot 2-$(printf %02d $n); }
 t $L $R; t $L $V; t $L $V; t $R $L; t $L $R; t $V $L; t $L $V; t $R $V; t $V $R; t $L $R; t $C $V; t $L $V
 adb shell am start -n $R > /dev/null; sleep 3; t $L $R; adb shell am start -n $L > /dev/null; sleep 3; t $L $V; adb shell am force-stop ${V%%/*}; t $L $V
 echo "--- losowa kolejność"; for x in "$V $R" "$R $V" "$C $R" "$R $C" "$L $C" "$C $L" "$V $C" "$L $R" "$L $V"; do t $x; done

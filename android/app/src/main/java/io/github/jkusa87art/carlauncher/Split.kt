@@ -20,11 +20,14 @@ object Split {
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
     fun beside(key: String): Intent = app(key).addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
 
+    fun blank(c: Context, p: Pair2, turn: Int): Intent = Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).putExtra("turn", turn)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+
     fun open(c: Context, p: Pair2, way: Int) {
         Log.i("CarLauncher", "zestaw $p, sposób $way")
         ui.removeCallbacksAndMessages(null)
         when (way) {
-            1 -> c.startActivity(Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            1 -> c.startActivity(blank(c, p, 1))
             2 -> c.startActivities(arrayOf(app(p.left), beside(p.right)))
             else -> { c.startActivity(app(p.left)); ui.postDelayed({ runCatching { c.startActivity(beside(p.right)) }.onFailure { Log.w("CarLauncher", "druga strona: $it") } }, 1200) }
         }
@@ -38,7 +41,7 @@ class SplitActivity : Activity() {
         val s = intent.getStringExtra("set")
         if (b != null || Pair2.of(s) == null) return finish()
         now = WeakReference(this)
-        startActivity(Intent(this, SideActivity::class.java).putExtra("set", s)
+        startActivity(Intent(this, SideActivity::class.java).putExtra("set", s).putExtra("turn", intent.getIntExtra("turn", 1))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NO_ANIMATION))
         window.decorView.postDelayed({ finish() }, 8000)
     }
@@ -69,8 +72,15 @@ class SideActivity : Activity() {
         go(this, p.left)
         ui.postDelayed({
             go(SplitActivity.get() ?: this, p.right)
-            ui.postDelayed({ SplitActivity.close(); finish() }, 700)
+            ui.postDelayed({ SplitActivity.close(); ui.postDelayed({ end(p) }, 600) }, 600)
         }, 500)
+    }
+    /** To okno leży pod prawą aplikacją, więc widzi, czy podział przetrwał. Jeśli nie, zaczynamy od nowa. */
+    private fun end(p: Pair2) {
+        val turn = intent.getIntExtra("turn", 1)
+        Log.i("CarLauncher", "próba $turn, podział: $isInMultiWindowMode")
+        if (!isInMultiWindowMode && turn < 3 && Split.works) runCatching { startActivity(Split.blank(this, p, turn + 1)) }
+        finish()
     }
     private fun go(c: Context, key: String) = runCatching { c.startActivity(Split.beside(key)) }.onFailure { Log.w("CarLauncher", "$key: $it") }
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy() }
