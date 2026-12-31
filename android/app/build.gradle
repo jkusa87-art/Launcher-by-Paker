@@ -1,0 +1,33 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'io.github.jkusa87art.carlauncher'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.jkusa87art.carlauncher'
+        minSdk 26
+        targetSdk 35
+        // wersja z wersja.json (0.1.0 -> 100)
+        def v = new groovy.json.JsonSlurper().parse(file('../../wersja.json')).version
+        if (project.hasProperty('testVersion')) v = project.property('testVersion')
+        def n = v.tokenize('.')*.toInteger()
+        // -PupdateUrl i -PtestVersion tylko do prób aktualizacji na emulatorze
+        def from = project.findProperty('updateUrl') ?: 'https://github.com/jkusa87-art/Car-Launcher-by-Paker'
+        buildConfigField 'String', 'UPDATE', "\"$from\""
+        manifestPlaceholders = [http: from.startsWith('http:').toString()]
+        versionName v
+        versionCode n[0] * 10000 + n[1] * 100 + n[2]
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        // plik wydania jest podpisywany dopiero w Radio-by-Paker (wspólny klucz Paker)
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    lint { abortOnError true; checkReleaseBuilds false; disable 'GradleDependency', 'AndroidGradlePluginVersion', 'OldTargetApi' }
+}
+// Celowo bez żadnych bibliotek: launcher ma być mały i szybki.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

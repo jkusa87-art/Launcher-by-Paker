@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Лаунчер для авто by Paker</string>
+    <string name="two">Два приложения рядом</string>
+    <string name="one">На весь экран</string>
+    <string name="resume">Продолжить</string>
+    <string name="settings">Настройки</string>
+    <string name="add">Новая пара</string>
+    <string name="pick_left">Приложение слева</string>
+    <string name="pick_right">Приложение справа</string>
+    <string name="first">В начало</string>
+    <string name="swap">Поменять стороны</string>
+    <string name="remove">Удалить</string>
+    <string name="guard">Свободный край слева: %1$s</string>
+    <string name="auto">Открывать последнюю пару при запуске авто: %1$s</string>
+    <string name="before">Сначала запустить в фоне: %1$s</string>
+    <string name="way">Способ разделения: %1$d из 3 (измените, если не работает)</string>
+    <string name="home">Сделать главным экраном</string>
+    <string name="system">Настройки устройства</string>
+    <string name="language">Язык</string>
+    <string name="language_system">Язык системы</string>
+    <string name="on">включено</string>
+    <string name="off">выключено</string>
+    <string name="soon">Сейчас откроется</string>
+    <string name="fail">Не удалось открыть приложение.</string>
+    <string name="old">Для двух приложений сразу нужен Android 12L или новее.</string>
+    <string name="up_title">Найдена новая версия</string>
+    <string name="up_text">Доступна версия %1$s, а у вас %2$s.</string>
+    <string name="up_yes">Обновить</string>
+    <string name="up_skip">Пропустить</string>
+    <string name="up_check">Проверить обновления</string>
+    <string name="up_none">У вас последняя версия (%1$s).</string>
+    <string name="up_get">Загрузка версии %1$s…</string>
+    <string name="up_fail">Обновление не удалось. Проверьте интернет и попробуйте позже.</string>
+    <string name="up_allow">Для обновления приложению нужно ваше разрешение. Включите его на следующем экране и вернитесь. Это нужно только один раз.</string>
+    <string name="feedback">Отправить отзыв</string>
+</resources>

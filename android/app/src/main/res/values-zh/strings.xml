@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">车载桌面 by Paker</string>
+    <string name="two">两个应用并排</string>
+    <string name="one">全屏</string>
+    <string name="resume">继续</string>
+    <string name="settings">设置</string>
+    <string name="add">新组合</string>
+    <string name="pick_left">左侧应用</string>
+    <string name="pick_right">右侧应用</string>
+    <string name="first">移到最前</string>
+    <string name="swap">左右互换</string>
+    <string name="remove">移除</string>
+    <string name="guard">左侧留空：%1$s</string>
+    <string name="auto">启动车辆时打开上次组合：%1$s</string>
+    <string name="before">先在后台启动：%1$s</string>
+    <string name="way">分屏方式：%1$d / 3（无效时请更换）</string>
+    <string name="home">设为主屏幕</string>
+    <string name="system">设备设置</string>
+    <string name="language">语言</string>
+    <string name="language_system">系统语言</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="soon">即将打开</string>
+    <string name="fail">无法打开该应用。</string>
+    <string name="old">同时打开两个应用需要 Android 12L 或更高版本。</string>
+    <string name="up_title">发现新版本</string>
+    <string name="up_text">最新版本为 %1$s，您当前的版本为 %2$s。</string>
+    <string name="up_yes">更新</string>
+    <string name="up_skip">跳过</string>
+    <string name="up_check">检查更新</string>
+    <string name="up_none">您已是最新版本（%1$s）。</string>
+    <string name="up_get">正在下载版本 %1$s…</string>
+    <string name="up_fail">更新失败。请检查网络，稍后再试。</string>
+    <string name="up_allow">此应用需要您的许可才能更新。请在下一个屏幕中开启，然后返回。只需操作一次。</string>
+    <string name="feedback">发送反馈</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Auto-Launcher by Paker</string>
+    <string name="two">Zwei Apps nebeneinander</string>
+    <string name="one">Ganzer Bildschirm</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="add">Neues Paar</string>
+    <string name="pick_left">App links</string>
+    <string name="pick_right">App rechts</string>
+    <string name="first">An den Anfang</string>
+    <string name="swap">Seiten tauschen</string>
+    <string name="remove">Entfernen</string>
+    <string name="guard">Freier Rand links: %1$s</string>
+    <string name="auto">Letztes Paar beim Autostart öffnen: %1$s</string>
+    <string name="before">Zuerst im Hintergrund starten: %1$s</string>
+    <string name="way">Teilungsmethode: %1$d von 3 (ändern, wenn die Teilung nicht klappt)</string>
+    <string name="home">Als Startbildschirm festlegen</string>
+    <string name="system">Geräteeinstellungen</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="on">ein</string>
+    <string name="off">aus</string>
+    <string name="soon">Wird gleich geöffnet</string>
+    <string name="fail">Die App konnte nicht geöffnet werden.</string>
+    <string name="old">Zwei Apps gleichzeitig zu öffnen erfordert Android 12L oder neuer.</string>
+    <string name="up_title">Neue Version gefunden</string>
+    <string name="up_text">Version %1$s ist verfügbar, Sie haben %2$s.</string>
+    <string name="up_yes">Aktualisieren</string>
+    <string name="up_skip">Überspringen</string>
+    <string name="up_check">Nach Updates suchen</string>
+    <string name="up_none">Sie haben die neueste Version (%1$s).</string>
+    <string name="up_get">Version %1$s wird geladen…</string>
+    <string name="up_fail">Das Update hat nicht geklappt. Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</string>
+    <string name="up_allow">Für Updates braucht diese App Ihre Erlaubnis. Schalten Sie sie auf dem nächsten Bildschirm ein und gehen Sie zurück. Das ist nur einmal nötig.</string>
+    <string name="feedback">Feedback senden</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Launcher do auta by Paker</string>
+    <string name="two">Dve aplikácie vedľa seba</string>
+    <string name="one">Na celú obrazovku</string>
+    <string name="resume">Pokračovať</string>
+    <string name="settings">Nastavenia</string>
+    <string name="add">Nová dvojica</string>
+    <string name="pick_left">Aplikácia vľavo</string>
+    <string name="pick_right">Aplikácia vpravo</string>
+    <string name="first">Presunúť na začiatok</string>
+    <string name="swap">Vymeniť strany</string>
+    <string name="remove">Odstrániť</string>
+    <string name="guard">Voľný okraj vľavo: %1$s</string>
+    <string name="auto">Po štarte auta otvoriť poslednú dvojicu: %1$s</string>
+    <string name="before">Najprv spustiť na pozadí: %1$s</string>
+    <string name="way">Spôsob rozdelenia: %1$d z 3 (zmeňte, keď nefunguje)</string>
+    <string name="home">Nastaviť ako domovskú obrazovku</string>
+    <string name="system">Nastavenia zariadenia</string>
+    <string name="language">Jazyk</string>
+    <string name="language_system">Jazyk systému</string>
+    <string name="on">zapnuté</string>
+    <string name="off">vypnuté</string>
+    <string name="soon">O chvíľu sa otvorí</string>
+    <string name="fail">Aplikáciu sa nepodarilo otvoriť.</string>
+    <string name="old">Otvorenie dvoch aplikácií naraz vyžaduje Android 12L alebo novší.</string>
+    <string name="up_title">Našla sa nová verzia</string>
+    <string name="up_text">Dostupná je verzia %1$s, máte %2$s.</string>
+    <string name="up_yes">Aktualizovať</string>
+    <string name="up_skip">Preskočiť</string>
+    <string name="up_check">Skontrolovať aktualizácie</string>
+    <string name="up_none">Máte najnovšiu verziu (%1$s).</string>
+    <string name="up_get">Sťahujem verziu %1$s…</string>
+    <string name="up_fail">Aktualizácia sa nepodarila. Skontrolujte internet a skúste to neskôr.</string>
+    <string name="up_allow">Na aktualizáciu potrebuje aplikácia vaše povolenie. Zapnite ho na ďalšej obrazovke a vráťte sa. Stačí to urobiť raz.</string>
+    <string name="feedback">Odoslať pripomienky</string>
+</resources>

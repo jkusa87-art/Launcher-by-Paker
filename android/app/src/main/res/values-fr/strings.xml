@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plik z tools/teksty.py -->
+<resources>
+    <string name="app_name">Launcher auto by Paker</string>
+    <string name="two">Deux applis côte à côte</string>
+    <string name="one">Plein écran</string>
+    <string name="resume">Reprendre</string>
+    <string name="settings">Réglages</string>
+    <string name="add">Nouvelle paire</string>
+    <string name="pick_left">Appli à gauche</string>
+    <string name="pick_right">Appli à droite</string>
+    <string name="first">Mettre en premier</string>
+    <string name="swap">Inverser les côtés</string>
+    <string name="remove">Supprimer</string>
+    <string name="guard">Marge libre à gauche : %1$s</string>
+    <string name="auto">Ouvrir la dernière paire au démarrage : %1$s</string>
+    <string name="before">Lancer d’abord en arrière-plan : %1$s</string>
+    <string name="way">Méthode de partage : %1$d sur 3 (à changer si le partage échoue)</string>
+    <string name="home">Définir comme écran d’accueil</string>
+    <string name="system">Réglages de l’appareil</string>
+    <string name="language">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="on">activé</string>
+    <string name="off">désactivé</string>
+    <string name="soon">Ouverture dans un instant</string>
+    <string name="fail">Impossible d’ouvrir l’appli.</string>
+    <string name="old">Ouvrir deux applis à la fois nécessite Android 12L ou plus récent.</string>
+    <string name="up_title">Nouvelle version trouvée</string>
+    <string name="up_text">La version %1$s est disponible, vous avez la %2$s.</string>
+    <string name="up_yes">Mettre à jour</string>
+    <string name="up_skip">Ignorer</string>
+    <string name="up_check">Rechercher des mises à jour</string>
+    <string name="up_none">Vous avez la dernière version (%1$s).</string>
+    <string name="up_get">Téléchargement de la version %1$s…</string>
+    <string name="up_fail">La mise à jour a échoué. Vérifiez la connexion Internet et réessayez plus tard.</string>
+    <string name="up_allow">Pour se mettre à jour, cette appli a besoin de votre autorisation. Activez-la sur l’écran suivant, puis revenez. Une seule fois suffit.</string>
+    <string name="feedback">Envoyer un avis</string>
+</resources>
