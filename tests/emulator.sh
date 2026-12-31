@@ -35,12 +35,12 @@ PY
 go(){ adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true "$@" > /dev/null; sleep 4; }
 go; t "HDMI 1" dlugo; shot 10-menu-wejscia; t "Nazwa"; shot 11-nazwy; t "Dekoder"; sleep 1; has "Dekoder, HDMI 1" || has "Dekoder" && ok "nazwa wejścia" || no "nazwa wejścia"
 t "YouTube" dlugo; t "Uruchamiaj po włączeniu telewizora"; adb shell am force-stop com.google.android.youtube.tv
-t "Ustawienia launchera"; shot 12-ustawienia; t "Blokada PIN*"; shot 13-pin-opis; t "Ustaw PIN"; key 9 10 11 12; sleep 1; key 9 10 11 12; sleep 2
+t "Ustawienia launchera"; shot 12-ustawienia; key 20 20 20 20 20 20 20 20; t "Blokada PIN*"; shot 13-pin-opis; t "Ustaw PIN"; key 9 10 11 12; sleep 1; key 9 10 11 12; sleep 2
 t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok "zły PIN odrzucony" || no "zły PIN"; key 9 10 11 12; sleep 1; t "Zablokuj PIN-em"; sleep 2; shot 15-klodka
 t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
 adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
 adb shell am force-stop com.google.android.youtube.tv
-go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 11); do key KEYCODE_DPAD_DOWN; done; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 12); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 15); do key KEYCODE_DPAD_DOWN; done; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 16); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
 adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
 shot 16-bez-kopii
 
@@ -55,6 +55,17 @@ adb shell am force-stop $P; jez pl; for r in Radio-by-Paker/Radio IPTV-by-Paker/
 go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 60%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
 key 22 22 22; sleep 1; shot 24-szklo-100; key 21 21 21 21 21 21 21 21 21 21; sleep 1; shot 25-szklo-0; key 22 22 22 22 KEYCODE_DPAD_CENTER; sleep 1; has "Przezroczystość kafelków" && no "OK nie zamyka suwaka" || ok "OK zamyka suwak"
 t "Ustawienia launchera"; has "Przezroczystość kafelków: 40%" && ok "przezroczystość zapamiętana" || no "przezroczystość niezapamiętana"; key KEYCODE_BACK
+echo "--- 0.4: matowe szkło, kafelki, pogoda, powitanie"
+curl -s -A "$UA" "https://pl.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&generator=prefixsearch&gpslimit=5&redirects=1&prop=coordinates%7Cdescription&coprop=type%7Cglobe&colimit=20&gpssearch=Krasocin" | head -c 700; echo
+adb shell am force-stop $P; jez pl '<int name="glass" value="80" />'; go; shot 30-szklo-80
+t "Ustawienia launchera"; t "Matowe szkło*"; sleep 1; shot 31-bez-szkla; t "Ustawienia launchera"; has "Matowe szkło: wyłączone" && ok "wyłączenie szkła" || no "wyłączenie szkła"; t "Matowe szkło*"; sleep 1
+t "Ustawienia launchera"; t "Kafelki aplikacji*"; t "ikona i nazwa"; sleep 3; shot 32-ikony
+t "Ustawienia launchera"; key 20 20 20 20 20 20 20 20 20 20 20 20; t "Pogoda*"; sleep 1; shot 33-miasto; adb shell input text Krasocin; sleep 1; key 66; sleep 5; shot 34-wyniki; t "Krasocin*" || no "wyszukiwanie miasta"; sleep 6
+adb logcat -d -s Launcher | grep -q "pogoda: [-0-9]" && ok "pogoda" || no "pogoda: $(adb logcat -d -s Launcher | grep -E 'pogoda|miasto' | tail -2)"; shot 35-pogoda
+adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1.5; shot 36-powitanie; sleep 5; shot 37-po-powitaniu
+adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1; key 20; sleep 1; has "Pogoda" ; shot 38-powitanie-przerwane
+key 20 20 20 20 20; sleep 1; shot 39-dol; adb shell dumpsys gfxinfo $P reset > /dev/null; for i in 1 2 3; do key 19 19 19 20 20 20; done; adb shell dumpsys gfxinfo $P | grep -E 'Total frames|Janky frames:|50th|90th'
+echo "--- wybudzenie po minucie"; key 223; sleep 64; key 224; sleep 1.5; shot 40-wybudzenie; sleep 5; shot 41-po-wybudzeniu
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"

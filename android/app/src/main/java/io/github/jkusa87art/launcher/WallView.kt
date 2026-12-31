@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Shader
 import android.view.View
 
@@ -15,25 +16,41 @@ import android.view.View
 class WallView(c: Context) : View(c) {
     private var old: Bitmap? = null
     private var now: Bitmap? = null
+    private var softOld: Bitmap? = null
+    private var soft: Bitmap? = null
+    /** kafelki z matowym szkłem rysują się razem z przejściem tapety */
+    var frame: () -> Unit = {}
     private var fade = 1f
     private var anim: ValueAnimator? = null
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val shade = Paint()
     private val m = Matrix()
 
-    fun show(b: Bitmap?, animate: Boolean) {
+    fun show(b: Bitmap?, s: Bitmap?, animate: Boolean) {
         anim?.cancel()
-        old = if (animate) now else null; now = b; fade = if (animate) 0f else 1f
+        old = if (animate) now else null; softOld = if (animate) soft else null; now = b; soft = s; fade = if (animate) 0f else 1f
         if (animate) anim = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 700
-            addUpdateListener { fade = it.animatedValue as Float; if (fade >= 1f) old = null; invalidate() }
+            addUpdateListener { fade = it.animatedValue as Float; if (fade >= 1f) { old = null; softOld = null }; invalidate(); frame() }
             start()
         }
-        invalidate()
+        invalidate(); frame()
+    }
+
+    private val all = RectF()
+    /** Rozmyta tapeta pod kafelkiem, który leży w punkcie x, y ekranu. false = nie ma czego rysować. */
+    fun glass(c: Canvas, x: Float, y: Float): Boolean {
+        val a = softOld; val b = soft
+        if (a == null && b == null) return false
+        c.save(); c.translate(-x, -y); all.set(0f, 0f, width.toFloat(), height.toFloat())
+        if (a != null) { paint.alpha = 255; c.drawBitmap(a, null, all, paint) }
+        if (b != null) { paint.alpha = (fade * 255).toInt(); c.drawBitmap(b, null, all, paint) }
+        c.restore()
+        return true
     }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
-        shade.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), intArrayOf(Color.argb(130, 6, 12, 24), Color.argb(70, 6, 12, 24), Color.argb(170, 6, 12, 24)), floatArrayOf(0f, .3f, 1f), Shader.TileMode.CLAMP)
+        shade.shader = shade(h)
     }
 
     private fun put(c: Canvas, b: Bitmap, a: Float) {
@@ -49,4 +66,9 @@ class WallView(c: Context) : View(c) {
     }
 
     override fun hasOverlappingRendering() = false
+
+    companion object {
+        /** góra (zegar) i dół (napisy rzędów) ciemniejsze, środek zdjęcia prawie bez zmian */
+        fun shade(h: Int) = LinearGradient(0f, 0f, 0f, h.toFloat(), intArrayOf(Color.argb(150, 6, 12, 24), Color.argb(66, 6, 12, 24), Color.argb(96, 6, 12, 24), Color.argb(185, 6, 12, 24)), floatArrayOf(0f, .28f, .6f, 1f), Shader.TileMode.CLAMP)
+    }
 }

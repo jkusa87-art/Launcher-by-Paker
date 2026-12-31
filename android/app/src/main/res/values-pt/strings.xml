@@ -107,5 +107,26 @@
     <string name="home_key_desc">Faz o botão Início abrir o Launcher para TV by Paker. Reage apenas a esse botão e à tela inicial original. Não lê a tela, não guarda nem envia nada.</string>
     <string name="later">Mais tarde</string>
     <string name="about">Sobre</string>
-    <string name="about_text">Uma tela inicial leve e rápida para Android TV (versão de teste). Sem anúncios, sem conta, sem rastreamento.\n\nFotos: Wikimedia Commons, com autor e licença na tela.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Uma tela inicial leve e rápida para Android TV (versão de teste). Gratuito.\n\nFotos: Wikimedia Commons, com autor e licença na tela.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Vidro fosco</string>
+    <string name="look">Blocos dos apps</string>
+    <string name="look_banner">banners</string>
+    <string name="look_icon">ícone e nome</string>
+    <string name="weather">Clima</string>
+    <string name="weather_off">Desativar o clima</string>
+    <string name="city">Cidade</string>
+    <string name="search">Buscar</string>
+    <string name="city_none">Não encontrada. Verifique o nome e a conexão com a internet.</string>
+    <string name="hello">Saudação ao ligar a TV</string>
+    <string name="hello_morning">Bom dia</string>
+    <string name="hello_day">Boa tarde</string>
+    <string name="hello_evening">Boa noite</string>
+    <string name="w_clear">Céu limpo</string>
+    <string name="w_part">Parcialmente nublado</string>
+    <string name="w_cloud">Nublado</string>
+    <string name="w_fog">Nevoeiro</string>
+    <string name="w_rain">Chuva</string>
+    <string name="w_sleet">Chuva com neve</string>
+    <string name="w_snow">Neve</string>
+    <string name="w_storm">Trovoada</string>
 </resources>

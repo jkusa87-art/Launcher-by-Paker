@@ -40,6 +40,12 @@ class HomeActivity : Activity() {
     lateinit var prefs: Prefs
     lateinit var walls: Wallpapers
     lateinit var update: Update
+    lateinit var weather: Weather
+    private lateinit var hello: LinearLayout
+    private lateinit var skies: List<TextView>
+    private var greeting = false
+    private var slept = 0L
+    private var woke = 0L
     private lateinit var rows: Rows
     private lateinit var list: LinearLayout
     private lateinit var clock: TextView
@@ -55,11 +61,22 @@ class HomeActivity : Activity() {
     var apps: Map<Row, List<Item>> = emptyMap(); private set
     private var turn = 0
     private lateinit var top: View
+    private lateinit var wall: WallView
     private var auto = false // czeka na uruchomienie po włączeniu telewizora
     private var tries = 0
     private var idle = false
     private var swallow = false
     private val rest = Runnable { rest(true) }
+    private val bye = Runnable { bye() }
+    /** Telewizor zwykle tylko usypia, więc wybudzenie po co najmniej minucie też jest włączeniem. */
+    private val screen = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            val now = SystemClock.elapsedRealtime()
+            if (i.action == Intent.ACTION_SCREEN_OFF) { slept = now; return }
+            if (slept > 0 && now - slept > 60_000) { woke = now; if (hasWindowFocus()) greet() }
+            slept = 0
+        }
+    }
 
     private val time = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = showTime() }
     private val packages = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { ui.removeCallbacks(again); ui.postDelayed(again, 600) } }
@@ -83,25 +100,70 @@ class HomeActivity : Activity() {
         root.addView(rows, MATCH_PARENT, MATCH_PARENT)
         // górna belka przewija się razem z rzędami, więc nic na siebie nie nachodzi
         clock = text(34f, Color.WHITE); date = text(14f, 0xFFDCE4F0.toInt()); net = text(13f, ORANGE)
-        val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock); addView(date); addView(net) }
+        val sky = text(14f, Color.WHITE); val sky2 = text(20f, Color.WHITE); skies = listOf(sky, sky2)
+        val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; addView(clock); addView(date); addView(sky); addView(net) }
         val credit = text(10f, 0xB3FFFFFF.toInt()).apply { maxLines = 1; gravity = Gravity.START }
         top = FrameLayout(this).apply {
             addView(credit, FrameLayout.LayoutParams(px(420), WRAP_CONTENT, Gravity.START or Gravity.TOP))
             addView(right, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.END or Gravity.TOP))
         }
         root.addView(top, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(px(48), px(24), px(48), 0) })
-        rows.viewTreeObserver.addOnScrollChangedListener { if (!idle) place() }
+        rows.viewTreeObserver.addOnScrollChangedListener {
+            if (!idle && !greeting) place()
+            if (prefs.frost) for ((_, s) in strips) for (k in 0 until s.childCount) (s.getChildAt(k) as Tile).moved()
+        }
+        hello = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; alpha = 0f; visibility = View.GONE; setBackgroundColor(0x66060C18)
+            addView(text(44f, Color.WHITE).apply { typeface = android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL) })
+            addView(text(18f, 0xFFDCE4F0.toInt()).apply { setPadding(0, px(6), 0, px(14)) }); addView(sky2, WRAP_CONTENT, WRAP_CONTENT)
+        }
+        root.addView(hello, MATCH_PARENT, MATCH_PARENT)
+        this.wall = wall; wall.frame = ::glass
         setContentView(root)
         walls = Wallpapers(this, prefs, wall) { credit.text = it }
         val f = IntentFilter().apply { addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addAction(Intent.ACTION_PACKAGE_CHANGED); addDataScheme("package") }
         registerReceiver(packages, f)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.registerCallback(tv, ui) }
         update = Update(this)
+        registerReceiver(screen, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
+        weather = Weather(this, prefs) { t, icon -> for (v in skies) sky(v, t, icon) }
         ready = true
         val boot = justBooted() // zawsze zapisujemy ten start, żeby nie zadziałał drugi raz
         auto = prefs.auto != null && b == null && (boot || intent.getBooleanExtra(WOKE, false))
+        if (b == null && (boot || BuildConfig.DEBUG && intent.getBooleanExtra("hello", false))) greet()
         reload()
         intent.takeIf { it.action == IMPORT }?.data?.let { load(it) }
+    }
+
+    private fun sky(v: TextView, t: String, icon: Int) {
+        v.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
+        v.text = t; val s = (v.textSize * 1.35f).toInt()
+        v.setCompoundDrawablesRelative(if (icon == 0) null else getDrawable(icon)?.apply { setBounds(0, 0, s, s) }, null, null, null)
+        v.compoundDrawablePadding = px(6); v.gravity = Gravity.CENTER_VERTICAL or Gravity.END
+    }
+
+    /** Powitanie na tle tapety, potem płynnie pojawiają się kafelki. Dowolny przycisk skraca. Nie ma go, gdy zaraz ma się uruchomić wybrana aplikacja. */
+    private fun greet() {
+        woke = 0
+        if (!prefs.hello || !prefs.asked && !isHome(this) || prefs.auto != null || greeting) return
+        if (idle) rest(false)
+        greeting = true
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        (hello.getChildAt(0) as TextView).setText(if (hour in 5..11) R.string.hello_morning else if (hour in 12..17) R.string.hello_day else R.string.hello_evening)
+        (hello.getChildAt(1) as TextView).text = today()
+        rows.animate().cancel(); rows.alpha = 0f; top.alpha = 0f
+        hello.visibility = View.VISIBLE; hello.animate().alpha(1f).setDuration(500).start()
+        ui.removeCallbacks(bye); ui.postDelayed(bye, 4_000)
+    }
+    private fun bye() {
+        if (!greeting) return
+        greeting = false; ui.removeCallbacks(bye)
+        hello.animate().alpha(0f).setDuration(450).withEndAction { if (!greeting) hello.visibility = View.GONE }.start()
+        rows.animate().alpha(1f).setDuration(450).start(); place()
+    }
+    private fun today(): String {
+        val l = Locale.getDefault(); val now = Date()
+        return "${DateFormat.getTimeFormat(this).format(now)}  ·  ${SimpleDateFormat(DateFormat.getBestDateTimePattern(l, "EEEEdMMMM"), l).format(now)}"
     }
 
     private var ready = false
@@ -159,7 +221,7 @@ class HomeActivity : Activity() {
     override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
     override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
     /** Nic innego się nie dzieje, więc można o coś zapytać. */
-    fun calm() = hasWindowFocus() && !idle && !auto && !asking && question?.isShowing != true
+    fun calm() = hasWindowFocus() && !idle && !greeting && !auto && !asking && question?.isShowing != true
     private var asking = false // zaraz pojawi się pytanie o przycisk Home
     private var question: android.app.Dialog? = null
     /** Nowa przezroczystość ramek bez przeładowania listy. */
@@ -189,6 +251,7 @@ class HomeActivity : Activity() {
         if (!ready) return super.dispatchKeyEvent(e)
         if (e.action == KeyEvent.ACTION_DOWN) {
             auto = false
+            if (greeting) { swallow = true; bye(); awake(); return true }
             if (idle) { swallow = true; awake(); return true } // pierwszy przycisk tylko pokazuje kafelki
             awake()
         }
@@ -228,13 +291,14 @@ class HomeActivity : Activity() {
         HomeKey.visiting = false
         registerReceiver(time, IntentFilter().apply { addAction(Intent.ACTION_TIME_TICK); addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED) })
         showTime(); walls.start()
+        if (woke > 0 && SystemClock.elapsedRealtime() - woke < 15_000) greet()
         if (!prefs.asked && !isHome(this) && !HomeKey.enabled(this)) { prefs.asked = true; asking = true; ui.postDelayed({ asking = false; if (!isFinishing) question = Dialogs.homeButton(this) }, 900) }
     }
 
-    override fun onStop() { if (ready) { unregisterReceiver(time); walls.stop() }; super.onStop() }
+    override fun onStop() { if (ready) { unregisterReceiver(time); walls.stop(); bye() }; super.onStop() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (ready && level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
     override fun onDestroy() {
-        if (ready) { unregisterReceiver(packages); update.close() }
+        if (ready) { unregisterReceiver(packages); unregisterReceiver(screen); update.close() }
         ui.removeCallbacksAndMessages(null)
         runCatching { (getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager)?.unregisterCallback(tv) }
         work.shutdown(); super.onDestroy()
@@ -260,6 +324,7 @@ class HomeActivity : Activity() {
         val vpn = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
         net.text = if (!online()) getString(R.string.offline) else if (vpn) "VPN" else ""
         if (idle) drift()
+        weather.tick()
         update.tick()
     }
 
@@ -294,7 +359,7 @@ class HomeActivity : Activity() {
             val head = TextView(this).apply { text = name; textSize = 14f; setTextColor(0xFFE8EDF6.toInt()); setShadowLayer(5f, 0f, 1f, 0xCC000000.toInt()); maxLines = 1 }
             val line = LinearLayout(this).apply { clipChildren = false; clipToPadding = false }
             for (i in items) {
-                val t = Tile(this, i, small)
+                val t = Tile(this, i, small, wall)
                 t.setOnClickListener { tap(i) }
                 t.setOnLongClickListener { if (menu(r, i)) { Pin.guard(this) { Dialogs.tile(this, r, i) }; true } else false }
                 t.setOnKeyListener { _, code, e -> key(r, t, code, e) }
@@ -302,7 +367,7 @@ class HomeActivity : Activity() {
                     if (on) { focusKey = i.key; focusRow = r; last[r] = i.key }
                     head.text = if (on && i.wide) "$name  ·  ${i.title}" else name // baner może nie mówić, co to za aplikacja
                 }
-                line.add(t, w, if (small) px(54) else w * 9 / 16) { rightMargin = px(12) }
+                line.add(t, w, if (r == Row.SETTINGS) px(46) else if (small) px(54) else w * 9 / 16) { rightMargin = px(12) }
             }
             val s = Strip(this).apply { setPadding(px(48), px(8), px(36), px(10)); addView(line) }
             list.add(head, MATCH_PARENT, WRAP_CONTENT) { leftMargin = px(50); topMargin = px(6) }

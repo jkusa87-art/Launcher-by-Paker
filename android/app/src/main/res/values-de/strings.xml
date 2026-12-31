@@ -107,5 +107,26 @@
     <string name="home_key_desc">Lässt die Home-Taste TV-Launcher by Paker öffnen. Reagiert nur auf die Home-Taste und den werkseitigen Startbildschirm. Liest den Bildschirm nicht, speichert und sendet nichts.</string>
     <string name="later">Später</string>
     <string name="about">Über</string>
-    <string name="about_text">Ein leichter, schneller Startbildschirm für Android TV (Testversion). Ohne Werbung, Konto und Tracking.\n\nFotos: Wikimedia Commons, Autor und Lizenz werden angezeigt.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Ein leichter, schneller Startbildschirm für Android TV (Testversion). Kostenlos.\n\nFotos: Wikimedia Commons, Autor und Lizenz werden angezeigt.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Milchglas</string>
+    <string name="look">App-Kacheln</string>
+    <string name="look_banner">Banner</string>
+    <string name="look_icon">Symbol und Name</string>
+    <string name="weather">Wetter</string>
+    <string name="weather_off">Wetter ausschalten</string>
+    <string name="city">Ort</string>
+    <string name="search">Suchen</string>
+    <string name="city_none">Nicht gefunden. Prüfen Sie den Namen und die Internetverbindung.</string>
+    <string name="hello">Begrüßung nach dem Einschalten</string>
+    <string name="hello_morning">Guten Morgen</string>
+    <string name="hello_day">Guten Tag</string>
+    <string name="hello_evening">Guten Abend</string>
+    <string name="w_clear">Klar</string>
+    <string name="w_part">Teils bewölkt</string>
+    <string name="w_cloud">Bewölkt</string>
+    <string name="w_fog">Nebel</string>
+    <string name="w_rain">Regen</string>
+    <string name="w_sleet">Schneeregen</string>
+    <string name="w_snow">Schnee</string>
+    <string name="w_storm">Gewitter</string>
 </resources>

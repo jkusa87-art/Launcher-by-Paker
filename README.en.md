@@ -17,7 +17,7 @@
 
 > **Do not install it on a phone or tablet.** It is made for a remote and a big screen.
 
-A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos behind them. No ads, no account, no tracking. The file is about 200 KB.
+A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos showing through frosted glass tiles. Free, no account needed. The file is about 200 KB.
 
 <p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Home screen in Polish: HDMI inputs, watching, tools, settings"></p>
 <p align="center"><sub>Wallpaper: H. Zell, CC BY 3.0, Wikimedia Commons. The HDMI inputs shown are examples.</sub></p>
@@ -98,6 +98,10 @@ The original home screen stays on the TV. Open it with the **Original home scree
 - **Continue watching** (off by default): unfinished titles from apps that report them to Android.
 - **Wallpapers**: landscape photos, own photos from memory and USB, offline drawings or a dark background.
 - **Tile transparency** from 0 to 100%: only the background fades, text and icons stay clear. Banners with a light or patterned background (such as Netflix) are left as they are.
+- **Frosted glass**: the blurred wallpaper shows under the tiles. When turned off, the wallpaper under a transparent tile stays sharp.
+- **Matching tiles**: every app can show its icon and name instead of its own banner.
+- **Weather next to the clock** (off by default): enter a city and pick it from the list. Data: MET Norway.
+- **Greeting** when the TV turns on: time, date and weather. Any button skips it, and it can be turned off.
 - **Updates**: when the TV turns on, the launcher asks about a new version (“Update” or “Skip”).
 - **Screen protection**: after 10 idle minutes the tiles disappear and the clock changes place every minute.
 - **Settings copy** in `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. On another TV open this file in a file manager.

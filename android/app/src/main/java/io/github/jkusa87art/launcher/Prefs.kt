@@ -35,6 +35,17 @@ class Prefs(c: Context) {
     var tile: Int get() = sp.getInt("tile", 144); set(v) = sp.edit().putInt("tile", v).apply()
     /** przezroczystość ramek kafelków w procentach */
     var glass: Int get() = sp.getInt("glass", 40).coerceIn(0, 100); set(v) = sp.edit().putInt("glass", v).apply()
+    /** matowe szkło pod kafelkami; na najsłabszych urządzeniach domyślnie wyłączone */
+    var frost: Boolean get() = sp.getBoolean("frost", !low); set(v) = sp.edit().putBoolean("frost", v).apply()
+    private val low by lazy { (app.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).isLowRamDevice }
+    /** wszystkie aplikacje jako ikona z nazwą zamiast banerów */
+    var icons: Boolean get() = sp.getBoolean("icons", false); set(v) = sp.edit().putBoolean("icons", v).apply()
+    /** powitanie po włączeniu telewizora */
+    var hello: Boolean get() = sp.getBoolean("hello", true); set(v) = sp.edit().putBoolean("hello", v).apply()
+    /** miasto do pogody: „szerokość;długość”; bez miasta pogoda jest wyłączona */
+    val spot: Pair<Double, Double>? get() = sp.getString("place", null)?.split(';')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 && it[0] in -90.0..90.0 && it[1] in -180.0..180.0 }?.let { it[0] to it[1] }
+    val placeName: String get() = sp.getString("placeName", "")!!
+    fun place(p: Place?) = sp.edit().putString("place", p?.let { "${it.lat};${it.lon}" }).putString("placeName", p?.name).apply()
     /** po ilu minutach bezczynności zostają sama tapeta i zegar; 0 = nigdy */
     var idle: Int get() = sp.getInt("idle", 10); set(v) = sp.edit().putInt("idle", v).apply()
     /** kafelek uruchamiany po włączeniu telewizora */
@@ -67,9 +78,9 @@ class Prefs(c: Context) {
 /** Plik kopii ustawień: tylko znane pola i typy, bez PIN-u. Testy w CopyTest. */
 object Copy {
     private val INTS = mapOf("wall" to 0..3, "minutes" to 1..1440, "tile" to 100..220, "glass" to 0..100, "idle" to 0..60)
-    private val BOOLS = setOf("next")
+    private val BOOLS = setOf("next", "frost", "icons", "hello")
     private val SETS = setOf("hidden", "locked")
-    private val TEXTS = setOf("auto", "autoName", "lang")
+    private val TEXTS = setOf("auto", "autoName", "lang", "place", "placeName")
     private val PREFIX = listOf("order.", "row.", "name.", "label.")
 
     fun mine(k: String) = k in INTS || k in BOOLS || k in SETS || k in TEXTS || PREFIX.any { k.startsWith(it) }

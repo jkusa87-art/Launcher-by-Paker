@@ -6,10 +6,15 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.text.InputType
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.SeekBar
+import android.widget.Toast
 
 /** Wszystkie okienka obsługuje się pilotem: góra, dół, OK, Wstecz. */
 object Dialogs {
@@ -92,6 +97,28 @@ object Dialogs {
         choose(a, R.string.language, names, codes.indexOf(a.prefs.lang)) { a.prefs.lang = codes[it]; a.restart() }
     }
 
+    /** Miasto wpisuje się klawiaturą telewizora, a potem wybiera z listy, bo nazwy się powtarzają. */
+    private fun city(a: HomeActivity) {
+        val m = a.px(24)
+        val edit = EditText(a).apply { setSingleLine(); setText(a.prefs.placeName); setSelection(text.length); hint = a.getString(R.string.city); inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS; imeOptions = EditorInfo.IME_ACTION_SEARCH }
+        val box = FrameLayout(a).apply { setPadding(m, m / 2, m, 0); addView(edit) }
+        fun find() {
+            val q = edit.text.toString().trim(); if (q.isEmpty()) return
+            Thread {
+                val l = Weather.find(a, q)
+                a.runOnUiThread {
+                    if (a.isFinishing || a.isDestroyed) return@runOnUiThread
+                    if (l.isNullOrEmpty()) Toast.makeText(a, R.string.city_none, Toast.LENGTH_LONG).show()
+                    else menu(a, a.getString(R.string.city), l.map { c -> (if (c.about.isEmpty()) c.name else "${c.name} – ${c.about}") to { a.prefs.place(c); a.weather.changed() } })
+                }
+            }.start()
+        }
+        val w = AlertDialog.Builder(a).setTitle(R.string.city).setView(box).setPositiveButton(R.string.search) { _, _ -> find() }.setNegativeButton(android.R.string.cancel, null).create()
+        edit.setOnEditorActionListener { _, _, e -> if (e == null || e.action == KeyEvent.ACTION_DOWN) { w.dismiss(); find() }; true }
+        w.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        w.show(); edit.requestFocus()
+    }
+
     fun settings(a: HomeActivity) {
         val p = a.prefs
         val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black), a.getString(R.string.wall_own))
@@ -106,7 +133,10 @@ object Dialogs {
             l += a.getString(R.string.wall_next) to { a.walls.next() }
         }
         l += "${a.getString(R.string.tile_size)}: ${sizeNames.getOrElse(sizes.indexOf(p.tile)) { "" }}" to { choose(a, R.string.tile_size, sizeNames, sizes.indexOf(p.tile)) { p.tile = sizes[it]; a.reload() } }
+        val looks = listOf(a.getString(R.string.look_banner), a.getString(R.string.look_icon))
+        l += "${a.getString(R.string.look)}: ${looks[if (p.icons) 1 else 0]}" to { choose(a, R.string.look, looks, if (p.icons) 1 else 0) { p.icons = it == 1; a.reload() } }
         l += "${a.getString(R.string.glass)}: ${p.glass}%" to { glass(a) }
+        l += "${a.getString(R.string.frost)}: ${a.getString(if (p.frost) R.string.on else R.string.off)}" to { p.frost = !p.frost; a.walls.again() }
         l += "${a.getString(R.string.auto_is)}: ${if (p.auto == null) a.getString(R.string.auto_none) else p.autoName}" to {
             val b = AlertDialog.Builder(a).setTitle(R.string.auto_is).setMessage(R.string.auto_how).setPositiveButton(android.R.string.ok, null)
             if (p.auto != null) b.setNeutralButton(R.string.auto_off) { _, _ -> p.auto = null }
@@ -116,6 +146,10 @@ object Dialogs {
         if (android.os.Build.VERSION.SDK_INT >= 26) l += "${a.getString(R.string.row_continue)}: ${a.getString(if (p.next) R.string.on else R.string.off)}" to { if (p.next) { p.next = false; a.reload() } else watchNext(a) }
         val rest = listOf(0, 3, 10); val restNames = listOf(a.getString(R.string.never), a.getString(R.string.min_3), a.getString(R.string.min_10))
         l += "${a.getString(R.string.idle)}: ${restNames.getOrElse(rest.indexOf(p.idle)) { "" }}" to { choose(a, R.string.idle, restNames, rest.indexOf(p.idle)) { p.idle = rest[it]; a.awake() } }
+        l += "${a.getString(R.string.weather)}: ${if (p.spot == null) a.getString(R.string.off) else p.placeName}" to {
+            if (p.spot == null) city(a) else menu(a, "${a.getString(R.string.weather)}: ${p.placeName}", listOf(a.getString(R.string.city) to { city(a) }, a.getString(R.string.weather_off) to { p.place(null); a.weather.changed() }))
+        }
+        l += "${a.getString(R.string.hello)}: ${a.getString(if (p.hello) R.string.on else R.string.off)}" to { p.hello = !p.hello }
         val hidden = p.hiddenNames()
         if (hidden.isNotEmpty()) l += "${a.getString(R.string.hidden)}: ${hidden.size}" to {
             menu(a, a.getString(R.string.hidden_pick), hidden.map { (k, n) -> n to { p.show(k); a.reload() } })
@@ -133,7 +167,7 @@ object Dialogs {
         }
         l += a.getString(R.string.up_check) to { a.update.check(true) }
         l += a.getString(R.string.about) to {
-            AlertDialog.Builder(a).setTitle("${a.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}").setMessage(a.getString(R.string.about_text)).setPositiveButton(android.R.string.ok, null).show()
+            AlertDialog.Builder(a).setTitle("${a.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}").setMessage(a.getString(R.string.about_text) + "\n\n${a.getString(R.string.weather)}: MET Norway (CC BY 4.0), Wikipedia").setPositiveButton(android.R.string.ok, null).show()
         }
         menu(a, a.getString(R.string.launcher_settings), l)
     }

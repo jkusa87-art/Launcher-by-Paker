@@ -107,5 +107,26 @@
     <string name="home_key_desc">Hace que el botón Inicio abra Launcher para TV by Paker. Solo reacciona a ese botón y al inicio original. No lee la pantalla, ni guarda ni envía nada.</string>
     <string name="later">Más tarde</string>
     <string name="about">Acerca de</string>
-    <string name="about_text">Una pantalla de inicio ligera y rápida para Android TV (versión de prueba). Sin anuncios, sin cuenta, sin rastreo.\n\nFotos: Wikimedia Commons, con autor y licencia en pantalla.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Una pantalla de inicio ligera y rápida para Android TV (versión de prueba). Gratis.\n\nFotos: Wikimedia Commons, con autor y licencia en pantalla.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Cristal esmerilado</string>
+    <string name="look">Mosaicos de apps</string>
+    <string name="look_banner">banners</string>
+    <string name="look_icon">icono y nombre</string>
+    <string name="weather">Tiempo</string>
+    <string name="weather_off">Desactivar el tiempo</string>
+    <string name="city">Ciudad</string>
+    <string name="search">Buscar</string>
+    <string name="city_none">No encontrado. Comprueba el nombre y la conexión a internet.</string>
+    <string name="hello">Saludo al encender el TV</string>
+    <string name="hello_morning">Buenos días</string>
+    <string name="hello_day">Buenas tardes</string>
+    <string name="hello_evening">Buenas noches</string>
+    <string name="w_clear">Despejado</string>
+    <string name="w_part">Parcialmente nublado</string>
+    <string name="w_cloud">Nublado</string>
+    <string name="w_fog">Niebla</string>
+    <string name="w_rain">Lluvia</string>
+    <string name="w_sleet">Aguanieve</string>
+    <string name="w_snow">Nieve</string>
+    <string name="w_storm">Tormenta</string>
 </resources>

@@ -107,5 +107,26 @@
     <string name="home_key_desc">Dzięki tej usłudze przycisk Home otwiera Launcher na telewizor by Paker. Reaguje tylko na przycisk Home i na otwarcie fabrycznego ekranu głównego. Nie czyta ekranu, niczego nie zapisuje ani nie wysyła.</string>
     <string name="later">Później</string>
     <string name="about">O programie</string>
-    <string name="about_text">Lekki i szybki ekran główny na telewizor z Androidem (wersja testowa). Bez reklam, bez konta i bez śledzenia.\n\nZdjęcia: Wikimedia Commons, autor i licencja są podane na ekranie.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Lekki i szybki ekran główny na telewizor z Androidem (wersja testowa). Darmowy.\n\nZdjęcia: Wikimedia Commons, autor i licencja są podane na ekranie.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Matowe szkło</string>
+    <string name="look">Kafelki aplikacji</string>
+    <string name="look_banner">banery</string>
+    <string name="look_icon">ikona i nazwa</string>
+    <string name="weather">Pogoda</string>
+    <string name="weather_off">Wyłącz pogodę</string>
+    <string name="city">Miasto</string>
+    <string name="search">Szukaj</string>
+    <string name="city_none">Nie znaleziono. Sprawdź nazwę i połączenie z internetem.</string>
+    <string name="hello">Powitanie po włączeniu telewizora</string>
+    <string name="hello_morning">Dzień dobry</string>
+    <string name="hello_day">Miłego popołudnia</string>
+    <string name="hello_evening">Dobry wieczór</string>
+    <string name="w_clear">Bezchmurnie</string>
+    <string name="w_part">Częściowe zachmurzenie</string>
+    <string name="w_cloud">Pochmurno</string>
+    <string name="w_fog">Mgła</string>
+    <string name="w_rain">Deszcz</string>
+    <string name="w_sleet">Deszcz ze śniegiem</string>
+    <string name="w_snow">Śnieg</string>
+    <string name="w_storm">Burza</string>
 </resources>

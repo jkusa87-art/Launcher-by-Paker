@@ -107,5 +107,26 @@
     <string name="home_key_desc">Laat de Home-knop Tv-launcher by Paker openen. Reageert alleen op die knop en het oorspronkelijke startscherm. Leest het scherm niet, bewaart en verstuurt niets.</string>
     <string name="later">Later</string>
     <string name="about">Over</string>
-    <string name="about_text">Een licht en snel startscherm voor Android TV (testversie). Zonder reclame, account of tracking.\n\nFoto’s: Wikimedia Commons, maker en licentie staan op het scherm.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Een licht en snel startscherm voor Android TV (testversie). Gratis.\n\nFoto’s: Wikimedia Commons, maker en licentie staan op het scherm.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Matglas</string>
+    <string name="look">App-tegels</string>
+    <string name="look_banner">banners</string>
+    <string name="look_icon">pictogram en naam</string>
+    <string name="weather">Weer</string>
+    <string name="weather_off">Weer uitschakelen</string>
+    <string name="city">Plaats</string>
+    <string name="search">Zoeken</string>
+    <string name="city_none">Niet gevonden. Controleer de naam en de internetverbinding.</string>
+    <string name="hello">Begroeting na het aanzetten</string>
+    <string name="hello_morning">Goedemorgen</string>
+    <string name="hello_day">Goedemiddag</string>
+    <string name="hello_evening">Goedenavond</string>
+    <string name="w_clear">Helder</string>
+    <string name="w_part">Half bewolkt</string>
+    <string name="w_cloud">Bewolkt</string>
+    <string name="w_fog">Mist</string>
+    <string name="w_rain">Regen</string>
+    <string name="w_sleet">Natte sneeuw</string>
+    <string name="w_snow">Sneeuw</string>
+    <string name="w_storm">Onweer</string>
 </resources>

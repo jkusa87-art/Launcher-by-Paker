@@ -107,5 +107,26 @@
     <string name="home_key_desc">Le bouton Accueil ouvre Launcher TV by Paker. Réagit seulement à ce bouton et à l’accueil d’origine. Ne lit pas l’écran, n’enregistre et n’envoie rien.</string>
     <string name="later">Plus tard</string>
     <string name="about">À propos</string>
-    <string name="about_text">Un écran d’accueil léger et rapide pour Android TV (version de test). Sans pub, sans compte, sans suivi.\n\nPhotos : Wikimedia Commons, auteur et licence affichés.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Un écran d’accueil léger et rapide pour Android TV (version de test). Gratuit.\n\nPhotos : Wikimedia Commons, auteur et licence affichés.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Verre dépoli</string>
+    <string name="look">Tuiles des applis</string>
+    <string name="look_banner">bannières</string>
+    <string name="look_icon">icône et nom</string>
+    <string name="weather">Météo</string>
+    <string name="weather_off">Désactiver la météo</string>
+    <string name="city">Ville</string>
+    <string name="search">Rechercher</string>
+    <string name="city_none">Introuvable. Vérifiez le nom et la connexion Internet.</string>
+    <string name="hello">Message d’accueil à l’allumage</string>
+    <string name="hello_morning">Bonjour</string>
+    <string name="hello_day">Bon après-midi</string>
+    <string name="hello_evening">Bonsoir</string>
+    <string name="w_clear">Ciel dégagé</string>
+    <string name="w_part">Partiellement nuageux</string>
+    <string name="w_cloud">Nuageux</string>
+    <string name="w_fog">Brouillard</string>
+    <string name="w_rain">Pluie</string>
+    <string name="w_sleet">Pluie et neige</string>
+    <string name="w_snow">Neige</string>
+    <string name="w_storm">Orage</string>
 </resources>

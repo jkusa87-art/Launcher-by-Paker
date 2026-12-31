@@ -107,5 +107,26 @@
     <string name="home_key_desc">Il tasto Home apre Launcher per TV by Paker. Reagisce solo a quel tasto e alla Home originale. Non legge lo schermo, non salva e non invia nulla.</string>
     <string name="later">Più tardi</string>
     <string name="about">Informazioni</string>
-    <string name="about_text">Una Home leggera e veloce per Android TV (versione di prova). Senza pubblicità, account o tracciamento.\n\nFoto: Wikimedia Commons, autore e licenza sullo schermo.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Una Home leggera e veloce per Android TV (versione di prova). Gratuita.\n\nFoto: Wikimedia Commons, autore e licenza sullo schermo.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Vetro satinato</string>
+    <string name="look">Riquadri delle app</string>
+    <string name="look_banner">banner</string>
+    <string name="look_icon">icona e nome</string>
+    <string name="weather">Meteo</string>
+    <string name="weather_off">Disattiva il meteo</string>
+    <string name="city">Città</string>
+    <string name="search">Cerca</string>
+    <string name="city_none">Non trovata. Controlla il nome e la connessione a Internet.</string>
+    <string name="hello">Saluto all’accensione della TV</string>
+    <string name="hello_morning">Buongiorno</string>
+    <string name="hello_day">Buon pomeriggio</string>
+    <string name="hello_evening">Buonasera</string>
+    <string name="w_clear">Sereno</string>
+    <string name="w_part">Parzialmente nuvoloso</string>
+    <string name="w_cloud">Nuvoloso</string>
+    <string name="w_fog">Nebbia</string>
+    <string name="w_rain">Pioggia</string>
+    <string name="w_sleet">Nevischio</string>
+    <string name="w_snow">Neve</string>
+    <string name="w_storm">Temporale</string>
 </resources>

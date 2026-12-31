@@ -51,7 +51,7 @@ object Items {
                     start(Intent(Intent.ACTION_MAIN).addCategory(cat).setComponent(comp).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
                 }
                 item.load = {
-                    val banner = if (tv) runCatching { a.loadBanner(pm) ?: ai.loadBanner(pm) }.getOrNull() else null
+                    val banner = if (tv && !prefs.icons) runCatching { a.loadBanner(pm) ?: ai.loadBanner(pm) }.getOrNull() else null
                     val px = c.resources.displayMetrics.density
                     if (banner != null) { item.wide = true; item.art = Art.clear(draw(banner, (prefs.tile * px).toInt(), (prefs.tile * px * 9 / 16).toInt()), px) }
                     else item.art = runCatching { r.loadIcon(pm) }.getOrNull()?.let { draw(it, (48 * px).toInt(), (48 * px).toInt()) }

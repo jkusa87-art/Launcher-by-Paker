@@ -107,5 +107,26 @@
     <string name="home_key_desc">Ana ekran düğmesi TV Launcher by Paker’ı açar. Yalnızca bu düğmeye ve özgün ana ekrana tepki verir. Ekranı okumaz, hiçbir şey kaydetmez veya göndermez.</string>
     <string name="later">Daha sonra</string>
     <string name="about">Hakkında</string>
-    <string name="about_text">Android TV için hafif ve hızlı ana ekran (test sürümü). Reklam, hesap ve izleme yok.\n\nFotoğraflar: Wikimedia Commons, yazar ve lisans ekranda gösterilir.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Android TV için hafif ve hızlı ana ekran (test sürümü). Ücretsiz.\n\nFotoğraflar: Wikimedia Commons, yazar ve lisans ekranda gösterilir.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Buzlu cam</string>
+    <string name="look">Uygulama kutucukları</string>
+    <string name="look_banner">afişler</string>
+    <string name="look_icon">simge ve ad</string>
+    <string name="weather">Hava durumu</string>
+    <string name="weather_off">Hava durumunu kapat</string>
+    <string name="city">Şehir</string>
+    <string name="search">Ara</string>
+    <string name="city_none">Bulunamadı. Adı ve internet bağlantısını denetleyin.</string>
+    <string name="hello">TV açılınca karşılama</string>
+    <string name="hello_morning">Günaydın</string>
+    <string name="hello_day">İyi günler</string>
+    <string name="hello_evening">İyi akşamlar</string>
+    <string name="w_clear">Açık</string>
+    <string name="w_part">Parçalı bulutlu</string>
+    <string name="w_cloud">Bulutlu</string>
+    <string name="w_fog">Sis</string>
+    <string name="w_rain">Yağmur</string>
+    <string name="w_sleet">Karla karışık yağmur</string>
+    <string name="w_snow">Kar</string>
+    <string name="w_storm">Gök gürültülü fırtına</string>
 </resources>

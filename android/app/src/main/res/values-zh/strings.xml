@@ -107,5 +107,26 @@
     <string name="home_key_desc">让主页键打开 电视桌面 by Paker。只响应主页键和原主屏幕，不读取屏幕，不保存或发送任何信息。</string>
     <string name="later">稍后</string>
     <string name="about">关于</string>
-    <string name="about_text">适用于 Android TV 的轻快主屏幕（测试版）。无广告、无需账号、无跟踪。\n\n照片：Wikimedia Commons，屏幕上显示作者和许可。\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">适用于 Android TV 的轻快主屏幕（测试版）。免费。\n\n照片：Wikimedia Commons，屏幕上显示作者和许可。\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">磨砂玻璃</string>
+    <string name="look">应用磁贴</string>
+    <string name="look_banner">横幅</string>
+    <string name="look_icon">图标和名称</string>
+    <string name="weather">天气</string>
+    <string name="weather_off">关闭天气</string>
+    <string name="city">城市</string>
+    <string name="search">搜索</string>
+    <string name="city_none">未找到。请检查名称和网络连接。</string>
+    <string name="hello">开机问候</string>
+    <string name="hello_morning">早上好</string>
+    <string name="hello_day">下午好</string>
+    <string name="hello_evening">晚上好</string>
+    <string name="w_clear">晴</string>
+    <string name="w_part">多云</string>
+    <string name="w_cloud">阴</string>
+    <string name="w_fog">雾</string>
+    <string name="w_rain">雨</string>
+    <string name="w_sleet">雨夹雪</string>
+    <string name="w_snow">雪</string>
+    <string name="w_storm">雷雨</string>
 </resources>

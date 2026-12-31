@@ -107,5 +107,26 @@
     <string name="home_key_desc">Makes the Home button open TV Launcher by Paker. Reacts only to the Home button and to the TV’s own home screen opening. Does not read the screen, store or send anything.</string>
     <string name="later">Later</string>
     <string name="about">About</string>
-    <string name="about_text">A light and fast home screen for Android TV (test version). No ads, no account, no tracking.\n\nPhotos: Wikimedia Commons, author and licence shown on screen.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">A light and fast home screen for Android TV (test version). Free of charge.\n\nPhotos: Wikimedia Commons, author and licence shown on screen.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Frosted glass</string>
+    <string name="look">App tiles</string>
+    <string name="look_banner">banners</string>
+    <string name="look_icon">icon and name</string>
+    <string name="weather">Weather</string>
+    <string name="weather_off">Turn weather off</string>
+    <string name="city">City</string>
+    <string name="search">Search</string>
+    <string name="city_none">Not found. Check the name and the internet connection.</string>
+    <string name="hello">Greeting after turning the TV on</string>
+    <string name="hello_morning">Good morning</string>
+    <string name="hello_day">Good afternoon</string>
+    <string name="hello_evening">Good evening</string>
+    <string name="w_clear">Clear</string>
+    <string name="w_part">Partly cloudy</string>
+    <string name="w_cloud">Cloudy</string>
+    <string name="w_fog">Fog</string>
+    <string name="w_rain">Rain</string>
+    <string name="w_sleet">Sleet</string>
+    <string name="w_snow">Snow</string>
+    <string name="w_storm">Thunderstorm</string>
 </resources>

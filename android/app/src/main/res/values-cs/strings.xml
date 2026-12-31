@@ -107,5 +107,26 @@
     <string name="home_key_desc">Tlačítko Home otevře TV launcher by Paker. Reaguje jen na toto tlačítko a na původní domovskou obrazovku. Nečte obrazovku, nic neukládá ani neodesílá.</string>
     <string name="later">Později</string>
     <string name="about">O aplikaci</string>
-    <string name="about_text">Lehká a rychlá domovská obrazovka pro Android TV (testovací verze). Bez reklam, účtu a sledování.\n\nFotky: Wikimedia Commons, autor a licence jsou na obrazovce.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Lehká a rychlá domovská obrazovka pro Android TV (testovací verze). Zdarma.\n\nFotky: Wikimedia Commons, autor a licence jsou na obrazovce.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Matné sklo</string>
+    <string name="look">Dlaždice aplikací</string>
+    <string name="look_banner">bannery</string>
+    <string name="look_icon">ikona a název</string>
+    <string name="weather">Počasí</string>
+    <string name="weather_off">Vypnout počasí</string>
+    <string name="city">Město</string>
+    <string name="search">Hledat</string>
+    <string name="city_none">Nenalezeno. Zkontrolujte název a připojení k internetu.</string>
+    <string name="hello">Uvítání po zapnutí televize</string>
+    <string name="hello_morning">Dobré ráno</string>
+    <string name="hello_day">Dobré odpoledne</string>
+    <string name="hello_evening">Dobrý večer</string>
+    <string name="w_clear">Jasno</string>
+    <string name="w_part">Polojasno</string>
+    <string name="w_cloud">Zataženo</string>
+    <string name="w_fog">Mlha</string>
+    <string name="w_rain">Déšť</string>
+    <string name="w_sleet">Déšť se sněhem</string>
+    <string name="w_snow">Sníh</string>
+    <string name="w_storm">Bouřka</string>
 </resources>

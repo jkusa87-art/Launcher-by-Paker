@@ -17,10 +17,7 @@ import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.concurrent.Executors
-import javax.net.ssl.HttpsURLConnection
 import kotlin.math.sin
 
 /** Zmieniające się tapety. Zegar chodzi tylko wtedy, gdy ekran główny jest widoczny, a obraz znika z pamięci, gdy działa inna aplikacja. */
@@ -43,11 +40,14 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
     fun stop() { running = false; ui.removeCallbacks(tick) }
 
     /** Inna aplikacja jest na wierzchu: oddajemy pamięć. */
-    fun drop() { if (!running) { shown = false; view.show(null, false) } }
+    fun drop() { if (!running) { shown = false; view.show(null, null, false) } }
 
     fun next() { prefs.dev.edit().putInt("at", prefs.dev.getInt("at", 0) + 1).apply(); show(true) }
 
     fun changed() { show(true); work.execute { runCatching { refresh() } } }
+
+    /** Ta sama tapeta narysowana od nowa, np. po włączeniu matowego szkła. */
+    fun again() { if (shown) show(false) }
 
     private fun plan() {
         ui.removeCallbacks(tick)
@@ -70,7 +70,9 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
             }
             if (mode == 3) b = runCatching { Photos.pick(c, at, if (low) 1280 else 1920) }.getOrNull()
             if (b == null && mode != 2) b = drawn(at) // brak internetu: własny rysunek
-            ui.post { if (shown) { view.show(b, animate); credit(text) }; plan() }
+            val m = c.resources.displayMetrics
+            val soft = if (b != null && prefs.frost) runCatching { Glass.soft(b, view.width.takeIf { it > 0 } ?: m.widthPixels, view.height.takeIf { it > 0 } ?: m.heightPixels) }.onFailure { Log.w("Launcher", "szkło: $it") }.getOrNull() else null
+            ui.post { if (shown) { view.show(b, soft, animate); credit(text) }; plan() }
         }
     }
 
@@ -123,19 +125,10 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         if (need <= 0) prefs.dev.edit().putLong("fresh", now).apply()
     }
 
-    private fun open(u: String) = (URL(u).openConnection() as HttpURLConnection).apply {
-        OldTls.get(c)?.let { (this as? HttpsURLConnection)?.sslSocketFactory = it }
-        connectTimeout = 15_000; readTimeout = 20_000
-        setRequestProperty("User-Agent", "LauncherByPaker/${BuildConfig.VERSION_NAME} (https://pakersoft.com; pakersoft@gmail.com)")
-    }
-
-    private fun get(u: String): String {
-        val h = open(u)
-        try { if (h.responseCode != 200) error("HTTP ${h.responseCode}"); return h.inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { h.disconnect() }
-    }
+    private fun get(u: String) = Net.get(c, u)
 
     private fun save(u: String, to: File): Boolean {
-        val h = open(u)
+        val h = Net.open(c, u)
         try {
             if (h.responseCode != 200) { Log.w("Launcher", "zdjęcie: HTTP ${h.responseCode}"); return false }
             val size = h.contentLength

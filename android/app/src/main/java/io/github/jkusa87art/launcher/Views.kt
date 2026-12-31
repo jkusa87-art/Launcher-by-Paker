@@ -3,10 +3,12 @@ package io.github.jkusa87art.launcher
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Shader
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -21,13 +23,14 @@ const val ORANGE = 0xFFF08A24.toInt()
 
 /** Kafelek rysowany w całości jednym widokiem: na słabym telewizorze to dużo taniej niż kilka widoków na kafelek. */
 @Suppress("DEPRECATION")
-class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
+class Tile(c: Context, val item: Item, private val small: Boolean, private val wall: WallView? = null) : View(c) {
     private val d = resources.displayMetrics.density
     private val r = 9 * d
     private val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 13 * d; isFakeBoldText = true; setShadowLayer(3 * d, 0f, d, SHADE) }
     private val sub = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC3CEDF.toInt(); textSize = 11 * d; setShadowLayer(3 * d, 0f, d, SHADE) }
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3 * d; color = ORANGE }
     private val shade = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = d }
     private val pic = Paint(Paint.FILTER_BITMAP_FLAG)
     private val glyph = if (item.icon != 0) c.getDrawable(item.icon)?.mutate() else null
     private val box = RectF()
@@ -43,6 +46,18 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
         clipToOutline = true
         if (item.dim) alpha = .6f
     }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { edge.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), 0x70FFFFFF, 0x1CFFFFFF, Shader.TileMode.CLAMP) }
+
+    private val at = FloatArray(2)
+    /** Miejsce kafelka na ekranie, bez powiększenia wybranego kafelka. */
+    private fun place() {
+        at[0] = left.toFloat(); at[1] = top.toFloat()
+        var p = parent as? View
+        while (p != null && p !== wall?.parent) { at[0] += p.left - p.scrollX.toFloat(); at[1] += p.top - p.scrollY.toFloat(); p = p.parent as? View }
+    }
+    /** Po przewinięciu pod szkłem jest inny fragment tapety; kafelki poza ekranem pomijamy. */
+    fun moved() { place(); val w = wall ?: return; if (at[0] < w.width && at[0] + width > 0 && at[1] < w.height && at[1] + height > 0) invalidate() }
 
     override fun onFocusChanged(on: Boolean, dir: Int, from: Rect?) {
         super.onFocusChanged(on, dir, from)
@@ -65,13 +80,18 @@ class Tile(c: Context, val item: Item, private val small: Boolean) : View(c) {
         val art = item.art
         val h = height.toFloat()
         val a = 255 * (100 - glass) / 100 // wybrany kafelek zawsze jest wyraźniejszy
-        c.drawColor(if (isFocused) (maxOf(a, 200) shl 24) or 0x283A5E else (a shl 24) or 0x17233B)
+        place()
+        if (wall?.glass(c, at[0], at[1]) == true) {
+            c.drawColor(if (isFocused) (maxOf(a * 6 / 10, 120) shl 24) or 0x34496F else (a * 6 / 10 shl 24) or 0x17233B)
+            c.drawColor(0x12FFFFFF)
+            val i = edge.strokeWidth / 2; c.drawRoundRect(i, i, width - i, h - i, r - i, r - i, edge)
+        } else c.drawColor(if (isFocused) (maxOf(a, 200) shl 24) or 0x283A5E else (a shl 24) or 0x17233B)
         if (art != null && item.wide) {
             // plakat pionowy przycinamy do kafelka zamiast rozciągać
             val k = maxOf(width / art.width.toFloat(), h / art.height); val w = art.width * k; val hh = art.height * k
             box.set((width - w) / 2, (h - hh) / 2, (width + w) / 2, (h + hh) / 2); c.drawBitmap(art, null, box, pic)
         } else {
-            val s = (if (small) 26 else 40) * d
+            val s = (if (small) 24 else 40) * d
             val x = 11 * d
             if (art != null) { box.set(x, (h - s) / 2, x + s, (h + s) / 2); c.drawBitmap(art, null, box, pic) }
             glyph?.let {

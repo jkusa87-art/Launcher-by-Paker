@@ -17,7 +17,7 @@
 
 > **Nie instaluj na telefonie ani tablecie.** Program jest zrobiony pod pilota i duży ekran.
 
-Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów. Bez reklam, bez konta i bez śledzenia. Plik ma około 200 KB.
+Ekran główny na telewizory i przystawki z Android TV i Google TV: wejścia HDMI na górze, pod nimi aplikacje do oglądania, narzędzia i ustawienia, a w tle zmieniające się zdjęcia krajobrazów widoczne przez kafelki z matowego szkła. Darmowy i bez zakładania konta. Plik ma około 200 KB.
 
 <p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Ekran główny: wejścia HDMI, oglądanie, narzędzia, ustawienia"></p>
 <p align="center"><sub>Tapeta: H. Zell, CC BY 3.0, Wikimedia Commons. Wejścia HDMI na zrzucie są przykładowe.</sub></p>
@@ -104,6 +104,10 @@ Fabryczny ekran główny zostaje w telewizorze. Wrócisz do niego kafelkiem **Po
 - **Kontynuuj oglądanie** (domyślnie wyłączone): niedokończone filmy z aplikacji, które same zgłaszają je Androidowi.
 - **Tapety**: zdjęcia krajobrazów, własne zdjęcia z pamięci i USB, rysunki bez internetu albo ciemne tło.
 - **Przezroczystość kafelków** od 0 do 100%: zmienia się samo tło, napisy i ikony zostają wyraźne. Banery z jasnym albo wzorzystym tłem (np. Netflix) zostają bez zmian.
+- **Matowe szkło**: pod kafelkami widać rozmytą tapetę. Można je wyłączyć, wtedy tapeta pod przezroczystym kafelkiem jest ostra.
+- **Jednolite kafelki**: każda aplikacja może mieć ikonę i nazwę zamiast własnego banera.
+- **Pogoda przy zegarze** (domyślnie wyłączona): wpisz miasto i wybierz je z listy. Dane: MET Norway.
+- **Powitanie** po włączeniu telewizora: godzina, data i pogoda. Dowolny przycisk je skraca, można je wyłączyć.
 - **Aktualizacje**: po włączeniu telewizora launcher sam pyta o nową wersję („Aktualizuj” albo „Pomiń”).
 - **Ochrona ekranu**: po 10 minutach bezczynności kafelki znikają, a zegar co minutę zmienia miejsce.
 - **Kopia ustawień** do pliku `Download/Paker/Launcher TV/Launcher-TV-kopia.json`. Na innym telewizorze otwórz ten plik w menedżerze plików.

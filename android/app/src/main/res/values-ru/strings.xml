@@ -107,5 +107,26 @@
     <string name="home_key_desc">Кнопка Home открывает ТВ-лаунчер by Paker. Реагирует только на эту кнопку и заводской главный экран. Не читает экран, ничего не сохраняет и не отправляет.</string>
     <string name="later">Позже</string>
     <string name="about">О программе</string>
-    <string name="about_text">Лёгкий и быстрый главный экран для Android TV (тестовая версия). Без рекламы, аккаунта и слежки.\n\nФото: Wikimedia Commons, автор и лицензия указаны на экране.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="about_text">Лёгкий и быстрый главный экран для Android TV (тестовая версия). Бесплатный.\n\nФото: Wikimedia Commons, автор и лицензия указаны на экране.\n\npakersoft.com\npakersoft@gmail.com</string>
+    <string name="frost">Матовое стекло</string>
+    <string name="look">Плитки приложений</string>
+    <string name="look_banner">баннеры</string>
+    <string name="look_icon">значок и название</string>
+    <string name="weather">Погода</string>
+    <string name="weather_off">Отключить погоду</string>
+    <string name="city">Город</string>
+    <string name="search">Искать</string>
+    <string name="city_none">Не найдено. Проверьте название и подключение к интернету.</string>
+    <string name="hello">Приветствие после включения ТВ</string>
+    <string name="hello_morning">Доброе утро</string>
+    <string name="hello_day">Добрый день</string>
+    <string name="hello_evening">Добрый вечер</string>
+    <string name="w_clear">Ясно</string>
+    <string name="w_part">Переменная облачность</string>
+    <string name="w_cloud">Облачно</string>
+    <string name="w_fog">Туман</string>
+    <string name="w_rain">Дождь</string>
+    <string name="w_sleet">Дождь со снегом</string>
+    <string name="w_snow">Снег</string>
+    <string name="w_storm">Гроза</string>
 </resources>
