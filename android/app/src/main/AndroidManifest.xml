@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- tylko gdy użytkownik włączy start razem z autem: bez tej zgody Android nie pozwala otworzyć zestawu po uruchomieniu Yanosika w tle -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <queries>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
@@ -24,8 +26,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <!-- puste okno, które na chwilę zajmuje lewą połowę (drugi sposób podziału) -->
+        <!-- puste okna, które na chwilę otwierają podział ekranu -->
         <activity android:name=".SplitActivity" android:exported="false" android:taskAffinity=".podzial" android:excludeFromRecents="true"
+            android:theme="@style/Blank" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
+        <activity android:name=".SideActivity" android:exported="false" android:taskAffinity=".podzial2" android:excludeFromRecents="true"
             android:theme="@style/Blank" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
         <receiver android:name=".UpdateDone" android:exported="false">
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>

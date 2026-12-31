@@ -23,6 +23,7 @@
     <string name="on">увімкнено</string>
     <string name="off">вимкнено</string>
     <string name="soon">Зараз відкриється</string>
+    <string name="overlay">Щоб відкрити пару після програми у фоні, Android потребує одного дозволу: показ поверх інших програм. Увімкніть його на наступному екрані.</string>
     <string name="fail">Не вдалося відкрити програму.</string>
     <string name="old">Для двох програм одночасно потрібен Android 12L або новіший.</string>
     <string name="up_title">Знайдено нову версію</string>

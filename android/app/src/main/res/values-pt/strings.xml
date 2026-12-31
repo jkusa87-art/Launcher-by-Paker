@@ -23,6 +23,7 @@
     <string name="on">ativado</string>
     <string name="off">desativado</string>
     <string name="soon">Abrindo em instantes</string>
+    <string name="overlay">Para abrir o par depois do app em segundo plano, o Android exige uma permissão: sobrepor a outros apps. Ative-a na próxima tela.</string>
     <string name="fail">Não foi possível abrir o app.</string>
     <string name="old">Abrir dois apps ao mesmo tempo exige Android 12L ou mais recente.</string>
     <string name="up_title">Nova versão encontrada</string>

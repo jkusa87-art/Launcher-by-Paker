@@ -23,6 +23,7 @@
     <string name="on">włączone</string>
     <string name="off">wyłączone</string>
     <string name="soon">Za chwilę otworzę</string>
+    <string name="overlay">Żeby po aplikacji w tle otworzyć zestaw, Android wymaga jednej zgody: wyświetlanie nad innymi aplikacjami. Włącz ją na następnym ekranie.</string>
     <string name="fail">Nie udało się otworzyć aplikacji.</string>
     <string name="old">Otwieranie dwóch aplikacji naraz wymaga Androida 12L lub nowszego.</string>
     <string name="up_title">Znaleziono nową wersję</string>

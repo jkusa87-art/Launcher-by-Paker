@@ -23,6 +23,7 @@
     <string name="on">aan</string>
     <string name="off">uit</string>
     <string name="soon">Wordt zo geopend</string>
+    <string name="overlay">Om het paar na de achtergrond-app te openen vraagt Android één toestemming: weergeven over andere apps. Zet die op het volgende scherm aan.</string>
     <string name="fail">De app kon niet worden geopend.</string>
     <string name="old">Twee apps tegelijk openen vereist Android 12L of nieuwer.</string>
     <string name="up_title">Nieuwe versie gevonden</string>

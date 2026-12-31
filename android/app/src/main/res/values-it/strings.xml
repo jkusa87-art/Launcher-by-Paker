@@ -23,6 +23,7 @@
     <string name="on">attivo</string>
     <string name="off">disattivo</string>
     <string name="soon">Apertura tra un momento</string>
+    <string name="overlay">Per aprire la coppia dopo l’app in background, Android richiede un permesso: mostra sopra altre app. Attivalo nella schermata successiva.</string>
     <string name="fail">Impossibile aprire l’app.</string>
     <string name="old">Per aprire due app insieme serve Android 12L o successivo.</string>
     <string name="up_title">Trovata una nuova versione</string>

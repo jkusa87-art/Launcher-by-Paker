@@ -23,6 +23,7 @@
     <string name="on">on</string>
     <string name="off">off</string>
     <string name="soon">Opening in a moment</string>
+    <string name="overlay">To open the pair after the background app, Android needs one permission: display over other apps. Turn it on in the next screen.</string>
     <string name="fail">This app could not be opened.</string>
     <string name="old">Opening two apps at once needs Android 12L or newer.</string>
     <string name="up_title">New version found</string>

@@ -23,6 +23,7 @@
     <string name="on">zapnuto</string>
     <string name="off">vypnuto</string>
     <string name="soon">Za chvíli se otevře</string>
+    <string name="overlay">Aby se po aplikaci na pozadí otevřela dvojice, vyžaduje Android jedno povolení: zobrazení přes ostatní aplikace. Zapněte ho na další obrazovce.</string>
     <string name="fail">Aplikaci se nepodařilo otevřít.</string>
     <string name="old">Otevření dvou aplikací najednou vyžaduje Android 12L nebo novější.</string>
     <string name="up_title">Nalezena nová verze</string>

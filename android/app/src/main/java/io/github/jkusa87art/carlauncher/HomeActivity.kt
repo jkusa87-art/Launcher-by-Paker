@@ -221,7 +221,7 @@ class HomeActivity : Activity() {
         box = AlertDialog.Builder(this).setTitle(R.string.soon).setMessage(name(p)).setNegativeButton(android.R.string.cancel, null).setOnDismissListener { box = null; starting = false; ui.removeCallbacks(run) }.show()
         run = Runnable {
             box?.setOnDismissListener(null); box?.dismiss(); box = null; starting = false
-            val first = prefs.before?.takeIf { it in byKey && it != p.left && it != p.right }
+            val first = prefs.before?.takeIf { Settings.canDrawOverlays(this) && it in byKey && it != p.left && it != p.right }
             if (first == null) open(p) else { go { startActivity(Split.app(first)) }; ui.postDelayed({ open(p) }, 6000) }
         }
         ui.postDelayed(run, 4000)
@@ -249,8 +249,8 @@ class HomeActivity : Activity() {
         val on = getString(R.string.on); val off = getString(R.string.off)
         val l = ArrayList<Pair<String, () -> Unit>>()
         l += getString(R.string.guard, if (prefs.guard) on else off) to { prefs.guard = !prefs.guard; build(); settings() }
-        l += getString(R.string.auto, if (prefs.auto) on else off) to { prefs.auto = !prefs.auto; settings() }
-        l += getString(R.string.before, prefs.before?.let { byKey[it]?.label } ?: off) to { ask(getString(R.string.before, ""), listOf(off) + apps.map { it.label }) { i -> prefs.before = if (i == 0) null else apps[i - 1].key; settings() } }
+        l += getString(R.string.auto, if (prefs.auto) on else off) to { prefs.auto = !prefs.auto; if (prefs.auto && prefs.before != null && !Settings.canDrawOverlays(this)) overlay() else settings() }
+        l += getString(R.string.before, prefs.before?.let { byKey[it]?.label } ?: off) to { ask(getString(R.string.before, ""), listOf(off) + apps.map { it.label }) { i -> prefs.before = if (i == 0) null else apps[i - 1].key; if (prefs.auto && i > 0 && !Settings.canDrawOverlays(this)) overlay() else settings() } }
         l += getString(R.string.way, prefs.way) to { prefs.way = prefs.way % 3 + 1; settings() }
         l += getString(R.string.home) to { go { startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         l += getString(R.string.system) to { go { startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -258,6 +258,13 @@ class HomeActivity : Activity() {
         l += getString(R.string.up_check) to { update.check(true) }
         l += getString(R.string.feedback) to { go { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://pakersoft.com/feedback/index.html#app=car-launcher&version=${BuildConfig.VERSION_NAME}&platform=android&lang=${if (resources.configuration.locales[0].language == "pl") "pl" else "en"}"))) } }
         ask("${getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}", l.map { it.first }) { l[it].second() }
+    }
+
+    private fun overlay() {
+        box?.dismiss()
+        box = AlertDialog.Builder(this).setMessage(R.string.overlay).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
+            go { startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }.setOnDismissListener { if (it === box) box = null }.show()
     }
 
     private fun language() {

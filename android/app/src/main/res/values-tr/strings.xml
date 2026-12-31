@@ -23,6 +23,7 @@
     <string name="on">açık</string>
     <string name="off">kapalı</string>
     <string name="soon">Birazdan açılacak</string>
+    <string name="overlay">Arka plandaki uygulamadan sonra ikiliyi açmak için Android tek bir izin ister: diğer uygulamaların üzerinde gösterme. Sonraki ekranda açın.</string>
     <string name="fail">Uygulama açılamadı.</string>
     <string name="old">İki uygulamayı birlikte açmak için Android 12L veya üstü gerekir.</string>
     <string name="up_title">Yeni sürüm bulundu</string>

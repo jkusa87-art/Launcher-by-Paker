@@ -23,6 +23,7 @@
     <string name="on">sí</string>
     <string name="off">no</string>
     <string name="soon">Se abrirá en un momento</string>
+    <string name="overlay">Para abrir la pareja tras la app en segundo plano, Android exige un permiso: mostrar sobre otras apps. Actívalo en la pantalla siguiente.</string>
     <string name="fail">No se pudo abrir la app.</string>
     <string name="old">Abrir dos apps a la vez requiere Android 12L o posterior.</string>
     <string name="up_title">Hay una versión nueva</string>

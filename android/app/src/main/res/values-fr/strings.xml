@@ -23,6 +23,7 @@
     <string name="on">activé</string>
     <string name="off">désactivé</string>
     <string name="soon">Ouverture dans un instant</string>
+    <string name="overlay">Pour ouvrir la paire après l’appli en arrière-plan, Android demande une autorisation : superposition aux autres applis. Activez-la sur l’écran suivant.</string>
     <string name="fail">Impossible d’ouvrir l’appli.</string>
     <string name="old">Ouvrir deux applis à la fois nécessite Android 12L ou plus récent.</string>
     <string name="up_title">Nouvelle version trouvée</string>

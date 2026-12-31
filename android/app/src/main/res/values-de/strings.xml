@@ -23,6 +23,7 @@
     <string name="on">ein</string>
     <string name="off">aus</string>
     <string name="soon">Wird gleich geöffnet</string>
+    <string name="overlay">Um das Paar nach der Hintergrund-App zu öffnen, verlangt Android eine Erlaubnis: Einblenden über anderen Apps. Schalten Sie sie auf dem nächsten Bildschirm ein.</string>
     <string name="fail">Die App konnte nicht geöffnet werden.</string>
     <string name="old">Zwei Apps gleichzeitig zu öffnen erfordert Android 12L oder neuer.</string>
     <string name="up_title">Neue Version gefunden</string>

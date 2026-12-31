@@ -23,6 +23,7 @@
     <string name="on">включено</string>
     <string name="off">выключено</string>
     <string name="soon">Сейчас откроется</string>
+    <string name="overlay">Чтобы открыть пару после приложения в фоне, Android требует одно разрешение: показ поверх других приложений. Включите его на следующем экране.</string>
     <string name="fail">Не удалось открыть приложение.</string>
     <string name="old">Для двух приложений сразу нужен Android 12L или новее.</string>
     <string name="up_title">Найдена новая версия</string>

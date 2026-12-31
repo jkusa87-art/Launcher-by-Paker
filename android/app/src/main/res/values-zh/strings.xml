@@ -23,6 +23,7 @@
     <string name="on">开</string>
     <string name="off">关</string>
     <string name="soon">即将打开</string>
+    <string name="overlay">要在后台应用启动后打开组合，Android 需要一项权限：显示在其他应用上层。请在下一个屏幕中开启。</string>
     <string name="fail">无法打开该应用。</string>
     <string name="old">同时打开两个应用需要 Android 12L 或更高版本。</string>
     <string name="up_title">发现新版本</string>

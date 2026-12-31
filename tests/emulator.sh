@@ -38,9 +38,10 @@ for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done
 n=0; t(){ n=$((n+1)); adb shell input keyevent 3; sleep 2; home --es set "'$1|$2'" --ei way ${3:-1}; sleep ${4:-8}; check "$n. ${1%%/*} | ${2%%/*} (sposób ${3:-1})" $1 $2; shot 2-$(printf %02d $n); }
 t $L $R; t $L $V; t $L $V; t $R $L; t $L $R; t $V $L; t $L $V; t $R $V; t $V $R; t $L $R; t $C $V; t $L $V
 adb shell am start -n $R > /dev/null; sleep 3; t $L $R; adb shell am start -n $L > /dev/null; sleep 3; t $L $V; adb shell am force-stop ${V%%/*}; t $L $V
+echo "--- losowa kolejność"; for x in "$V $R" "$R $V" "$C $R" "$R $C" "$L $C" "$C $L" "$V $C" "$L $R" "$L $V"; do t $x; done
 echo "--- pozostałe sposoby (dla porównania)"; keep=$bad; for w in 2 3; do t $L $R $w; t $L $V $w; t $R $L $w; done; bad=$keep
 echo "--- jak po uruchomieniu auta: aplikacja w tle, potem ostatni zestaw"
-t $L $R; adb shell input keyevent 3; sleep 2; adb shell am force-stop $P; home --es boot "'$T'"; sleep 4; shot 5-start-auta; sleep 4; echo "w tle: $(side ${T%%/*})"; sleep 12; check "start auta" $L $R; shot 5-start-auta-po
+t $L $R; adb shell input keyevent 3; sleep 2; adb shell am force-stop $P; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; home --es boot "'$T'"; sleep 4; shot 5-start-auta; sleep 4; echo "w tle: $(side ${T%%/*})"; sleep 12; check "start auta" $L $R; shot 5-start-auta-po
 adb shell input keyevent 3; sleep 3; shot 6-wznow
 adb shell input tap 170 640; sleep 2; shot 7-ustawienia; adb shell input keyevent 4
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii"
