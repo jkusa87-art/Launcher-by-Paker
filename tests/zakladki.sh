@@ -33,7 +33,7 @@ set_tabs(){ printf '<map><string name="lang">pl</string><string name="weather">o
   adb shell am force-stop $P; adb shell "run-as $P sh -c 'cp /data/local/tmp/c.xml shared_prefs/carlauncher.xml; echo \"<map><string name=\\\"lang\\\">pl</string></map>\" > shared_prefs/launcher.xml'"; }
 set_tabs; for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done; adb logcat -c
 home; sleep 4; shot 02-samochod
-python3 tests/stuk.py "Zakładki: Wideo*|Zakładki: Całe*"; sleep 2; shot 03-pytanie-o-zgode; python3 tests/stuk.py --jest "wyświetlanie nad innymi" && ok "pytanie o zgodę" || no "pytanie o zgodę"; python3 tests/stuk.py "PÓŹNIEJ|Później|Later|LATER"; sleep 6; one "bez zgody otwiera aplikację"; grip && no "uchwyt bez zgody" || ok "bez zgody nie ma uchwytu"
+python3 tests/stuk.py "Zakładki: All Your Video*|Zakładki: Całe*"; sleep 2; shot 03-pytanie-o-zgode; python3 tests/stuk.py --jest "wyświetlanie nad innymi" && ok "pytanie o zgodę" || no "pytanie o zgodę"; python3 tests/stuk.py "PÓŹNIEJ|Później|Later|LATER"; sleep 6; one "bez zgody otwiera aplikację"; grip && no "uchwyt bez zgody" || ok "bez zgody nie ma uchwytu"
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 3; sleep 3; grip && no "uchwyt na pulpicie" || ok "na pulpicie nie ma uchwytu"
 home --ei tab 1; sleep 11; pair "zakładka z parą"; grip && ok "uchwyt nad aplikacjami" || no "brak uchwytu"; shot 04-para-i-uchwyt
 # miejsca w poziomie 1920x720, jednostka 1,5 px: uchwyt na 80% wysokości, pasek na środku
@@ -44,11 +44,11 @@ g; sleep 7; adb shell dumpsys window windows | grep -c 'Zakładki' ; shot 08-pas
 g; adb shell input tap 82 245; sleep 4; desk "zakładka Pulpit"; grip && no "uchwyt został na pulpicie" || ok "uchwyt znika na pulpicie"
 home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 8 533 8 200 600; sleep 1; shot 09-uchwyt-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep gripY && ok "miejsce uchwytu zapamiętane" || no "miejsce uchwytu"
 adb shell input keyevent 3; sleep 3; python3 tests/stuk.py "Nowa zakładka"; sleep 1; shot 10-nowa; python3 tests/stuk.py "Radio by Paker"; sleep 1; shot 11-druga; python3 tests/stuk.py "Tylko jedna aplikacja"; sleep 2; shot 12-dodana
-adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '^1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }
+adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '#10;1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }
 echo "--- telefon"
 adb shell wm size 1080x2340; adb shell wm density 420; sleep 4; set_tabs; adb shell "run-as $P sed -i 's#>CAR<#>PHONE<#;s#</map>#<boolean name=\"welcome\" value=\"true\" /></map>#' shared_prefs/device.xml"; adb shell input keyevent 3; sleep 6; shot 20-telefon
 home --ei tab 2; sleep 7; one "telefon: aplikacja"; shot 21-telefon-uchwyt
-Y=$(adb shell dumpsys window windows | grep -A14 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+' | tr '\n' ' '); echo "uchwyt: $Y"; set -- $Y
+Y=$(adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+' | tr '\n' ' '); echo "uchwyt: $Y"; set -- $Y
 [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1.5; shot 22-telefon-pasek; sleep 6
 home --ei tab 1; sleep 11; shot 23-telefon-para; echo "para na telefonie: $(side ${L%%/*}) / $(side ${R%%/*})"
 adb shell wm user-rotation lock 1; sleep 4; shot 24-telefon-bokiem; adb shell wm user-rotation lock 0

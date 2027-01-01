@@ -165,8 +165,8 @@ class PhoneActivity : Base() {
         if (again3) { again3 = false; ui.postDelayed({ if (!isDestroyed) showSettings() }, 250) }
     }
 
-    override fun onStart() { super.onStart(); Strip.hide(); if (Tabs.now != 0) { Tabs.now = 0; if (apps.isNotEmpty()) showTabs() }; walls.start(); widgets.start() }
-    override fun onStop() { walls.stop(); widgets.stop(); if (Tabs.now == 0) Tabs.now = -1; if (!isChangingConfigurations) Strip.show(this); super.onStop() }
+    override fun onStart() { super.onStart(); if (Strip.enter() && apps.isNotEmpty()) showTabs(); walls.start(); widgets.start() }
+    override fun onStop() { walls.stop(); widgets.stop(); Strip.leave(this); super.onStop() }
     override fun onResume() { super.onResume(); front = true; showTime(); dots(); update.back(); update.tick(); weather.tick() }
     override fun onPause() { front = false; super.onPause() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }

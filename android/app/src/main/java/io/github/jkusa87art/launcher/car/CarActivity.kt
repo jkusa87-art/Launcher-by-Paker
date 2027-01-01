@@ -104,8 +104,8 @@ class CarActivity : Base() {
         if (BuildConfig.DEBUG) test(intent)
     }
 
-    override fun onStart() { super.onStart(); Strip.hide(); if (Tabs.now != 0) { Tabs.now = 0; if (apps.isNotEmpty()) build() }; walls.start() }
-    override fun onStop() { walls.stop(); if (Tabs.now == 0) Tabs.now = -1; if (!isChangingConfigurations) Strip.show(this); super.onStop() }
+    override fun onStart() { super.onStart(); if (Strip.enter() && apps.isNotEmpty()) build(); walls.start() }
+    override fun onStop() { walls.stop(); Strip.leave(this); super.onStop() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
 
 

@@ -1,16 +1,19 @@
 package io.github.jkusa87art.launcher.tabs
 
 import android.annotation.SuppressLint
-import android.content.ComponentCallbacks
+import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PixelFormat
+import android.graphics.Point
 import android.graphics.drawable.GradientDrawable
+import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.Display
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -21,6 +24,7 @@ import io.github.jkusa87art.launcher.Device
 import io.github.jkusa87art.launcher.Look
 import io.github.jkusa87art.launcher.R
 import io.github.jkusa87art.launcher.car.Prefs
+import java.util.Locale
 import kotlin.math.abs
 
 /**
@@ -28,20 +32,29 @@ import kotlin.math.abs
  * Działa tylko za zgodą użytkownika na wyświetlanie nad innymi aplikacjami. Nie widzi ani nie zapisuje tego, co jest pod spodem.
  */
 @android.annotation.TargetApi(28)
-object Strip : ComponentCallbacks {
+object Strip : DisplayManager.DisplayListener {
     private val ui = Handler(Looper.getMainLooper())
     private var c: Context? = null
     private var grip: View? = null
     private var bar: View? = null
 
-    /** Launcher zszedł z ekranu. */
-    fun show(a: Context) {
-        val x = a.applicationContext
-        if (c != null || !Tabs.on(x) || !Tabs.allowed(x) || Tabs.list(x).isEmpty()) return
-        c = x; x.registerComponentCallbacks(this); hold()
-    }
-    fun hide() { val x = c ?: return; c = null; x.unregisterComponentCallbacks(this); ui.removeCallbacksAndMessages(null); drop() }
+    /** ile ekranów launchera jest widocznych; przez chwilę bywają dwa, a uchwyt na pulpicie jest niepotrzebny */
+    private var home = 0
+    /** Launcher na ekranie. true: trzeba odświeżyć pasek, bo otwarta była inna zakładka. */
+    fun enter(): Boolean { home++; hide(); return (Tabs.now != 0).also { Tabs.now = 0 } }
+    fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1; show(a.applicationContext) }
 
+    private fun show(app: Context) {
+        val x = Prefs(app).lang?.let { l -> app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale(l)) }) } ?: app
+        if (c != null || !Tabs.on(x) || !Tabs.allowed(x) || Tabs.list(x).isEmpty()) return
+        c = x; screens(x).registerDisplayListener(this, ui); hold()
+    }
+    fun hide() { val x = c ?: return; c = null; screens(x).unregisterDisplayListener(this); ui.removeCallbacksAndMessages(null); drop() }
+
+    private fun screens(x: Context) = x.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    /** Prawdziwy rozmiar ekranu po obrocie: program w tle dostaje w zasobach stary. */
+    private fun size(x: Context) = Point().also { @Suppress("DEPRECATION") screens(x).getDisplay(Display.DEFAULT_DISPLAY)?.getRealSize(it) }
+    private var last = Point()
     private fun wm(x: Context) = x.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private fun drop() { val x = c ?: Device.app; for (v in listOfNotNull(grip, bar)) runCatching { wm(x).removeViewImmediate(v) }; grip = null; bar = null }
     private fun put(x: Context, v: View, w: Int, h: Int, flags: Int, g: Int, f: (WindowManager.LayoutParams) -> Unit = {}): Boolean {
@@ -53,8 +66,8 @@ object Strip : ComponentCallbacks {
     @SuppressLint("ClickableViewAccessibility")
     private fun hold() {
         val x = c ?: return; drop()
-        val k = Tabs.unit(x); val up = Tabs.upright(x); val m = x.resources.displayMetrics
-        val long = (96 * k).toInt(); val thin = (16 * k).toInt(); val space = (if (up) m.heightPixels else m.widthPixels) - long
+        val k = Tabs.unit(x); last = size(x); val up = last.x > last.y
+        val long = (96 * k).toInt(); val thin = (16 * k).toInt(); val space = (if (up) last.y else last.x) - long
         val sp = Prefs(x).dev; val key = if (up) "gripY" else "gripX"; var part = sp.getFloat(key, if (up) .8f else .5f)
         val color = Tabs.list(x).getOrNull(Tabs.now - 1)?.let { Tab.TINTS[it.tint] } ?: Look.accent
         val v = object : View(x) {
@@ -84,7 +97,7 @@ object Strip : ComponentCallbacks {
     @SuppressLint("ClickableViewAccessibility")
     private fun open() {
         val x = c ?: return; drop()
-        val k = Tabs.unit(x); val up = Tabs.upright(x); val m = (8 * k).toInt()
+        val k = Tabs.unit(x); val up = size(x).let { it.x > it.y }; val m = (8 * k).toInt()
         val back = Runnable { hold() }
         val v = FrameLayout(x).apply {
             background = GradientDrawable().apply { setColor(Look.alpha(Look.back, 0xF0)); cornerRadius = 20 * k; setStroke(maxOf(1, k.toInt()), 0x40808080) }; setPadding(m, m, m, m)
@@ -95,6 +108,7 @@ object Strip : ComponentCallbacks {
         ui.removeCallbacksAndMessages(null); ui.postDelayed(back, 6000)
     }
 
-    override fun onConfigurationChanged(n: Configuration) { ui.removeCallbacksAndMessages(null); ui.postDelayed({ hold() }, 300) }
-    @Deprecated("Deprecated in Java") override fun onLowMemory() {}
+    override fun onDisplayChanged(id: Int) { val x = c ?: return; if (size(x) != last) { last = size(x); ui.removeCallbacksAndMessages(null); ui.postDelayed({ hold() }, 300) } }
+    override fun onDisplayAdded(id: Int) {}
+    override fun onDisplayRemoved(id: Int) {}
 }
