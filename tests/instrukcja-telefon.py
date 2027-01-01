@@ -82,7 +82,7 @@ class Lang:
     def run(self): self.phone(); self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
 
 adb("root"); time.sleep(3); adb("wait-for-device")
-for r, f in [("Radio", "Radio"), ("Video", "Video"), ("IPTV", "IPTV"), ("PDF-Reader", "PDF-Reader"), ("QR", "QR")]:
+for r, f in [("Radio", "Radio"), ("Video", "Video"), ("IPTV", "IPTV"), ("PDF-Reader", "PDFReader"), ("QR", "QR")]:
     urllib.request.urlretrieve(f"{G}{r}-by-Paker/releases/latest/download/{f}-Android.apk", "a.apk"); print(r, adb("install", "-r", "-g", "a.apk", t=300).strip()[-40:], flush=True)
 print(adb("install", "-r", "android/app/build/outputs/apk/debug/app-debug.apk", t=300).strip()[-40:]); bad = 0
 for c in ("global hide_error_dialogs 1", "system time_12_24 24", "secure show_ime_with_hard_keyboard 0", "system accelerometer_rotation 0"): sh("settings put " + c)

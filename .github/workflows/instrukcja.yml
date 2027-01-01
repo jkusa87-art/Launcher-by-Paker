@@ -1,10 +1,12 @@
 name: Ekrany do instrukcji
+# Gałąź instrukcja-tel*: tylko telefon i samochód; instrukcja-tv*: tylko telewizor; inna instrukcja*: wszystko. Wynik: gałąź podglad-<nazwa gałęzi>.
 on:
   push: { branches: ['instrukcja*'] }
 permissions: { contents: write }
 concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
 jobs:
   ekrany:
+    if: ${{ !startsWith(github.ref_name, 'instrukcja-tel') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -35,6 +37,7 @@ jobs:
         if: always()
         with: { name: 'e-${{ env.n }}', path: shots }
   telefon:
+    if: ${{ !startsWith(github.ref_name, 'instrukcja-tv') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
@@ -75,4 +78,4 @@ jobs:
       - run: |
           echo "$GITHUB_SHA" > shots/commit.txt
           git checkout -q --orphan pg && git rm -rfq --cached . && git add -f shots
-          git -c user.name=PakerSoft.com -c user.email=PakerSoft@gmail.com commit -qm "Ekrany do instrukcji" && git push -qf origin pg:refs/heads/podglad-instrukcja
+          git -c user.name=PakerSoft.com -c user.email=PakerSoft@gmail.com commit -qm "Ekrany do instrukcji" && git push -qf origin "pg:refs/heads/podglad-$GITHUB_REF_NAME"

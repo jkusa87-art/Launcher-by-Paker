@@ -9,7 +9,7 @@ key(){ for k in "$@"; do adb shell input keyevent $k; sleep .5; done; }
 go(){ adb shell am start -W -n $P/.HomeActivity "$@" > /dev/null; sleep 3; }
 pref(){ adb shell run-as $P cat shared_prefs/launcher.xml; }
 adb shell settings put global hide_error_dialogs 1; adb shell settings put system time_12_24 24
-for r in Radio-by-Paker/Radio IPTV-by-Paker/IPTV PDF-Reader-by-Paker/PDF-Reader QR-by-Paker/QR; do curl -fsSL -o b.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r b.apk | tail -1; done
+for r in Radio-by-Paker/Radio IPTV-by-Paker/IPTV PDF-Reader-by-Paker/PDFReader QR-by-Paker/QR; do curl -fsSL -o b.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r b.apk | tail -1; done
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tail -1; adb logcat -c
 go; jest "Set as home screen" && ok "powitanie" || no "powitanie"; shot 01-powitanie
 echo '<map><string name="lang">pl</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
