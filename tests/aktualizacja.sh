@@ -5,7 +5,8 @@ logi(){ adb logcat -d -s Launcher | grep -E 'aktualizacja|instalator' | tail -4;
 # uiautomator bywa ślepy na Androidzie 9: wtedy pilotem, w prawo i OK (przycisk zgody jest tam po prawej)
 prawy(){ for k in 22 22 22 23; do adb shell input keyevent $k; sleep .5; done; }
 zgoda(){ adb shell appops set $P REQUEST_INSTALL_PACKAGES allow 2>/dev/null; adb shell settings put secure install_non_market_apps 1 2>/dev/null; adb shell settings put global install_non_market_apps 1 2>/dev/null; }
-stary(){ adb uninstall $P > /dev/null; adb install -r $1 | tail -1; [ -n "$2" ] && zgoda; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 8; python3 tests/stuk.py "Later|LATER"; sleep 1; }
+stary(){ # poprzednia próba mogła właśnie kończyć instalowanie nowszej wersji, wtedy jeszcze raz
+  for n in 1 2 3; do adb shell am force-stop $P; adb uninstall $P > /dev/null; adb install -r $1 2>&1 | tail -3 | grep -m1 Success && break; sleep 5; done; [ -n "$2" ] && zgoda; adb logcat -c; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 8; python3 tests/stuk.py "Later|LATER"; sleep 1; }
 echo "--- aktualizacja: prawdziwy GitHub"; stary a0.apk zgoda
 python3 tests/stuk.py --jest "0.0.1" && ok "pytanie o nową wersję" || no "brak pytania o nową wersję"; adb exec-out screencap -p > $S/${N:-api}-nowa-wersja.png
 python3 tests/stuk.py "Update|UPDATE"; for i in $(seq 20); do adb logcat -d -s Launcher | grep -q "suma zgodna" && break; sleep 2; done
