@@ -62,9 +62,9 @@ class Lang:
         self.start("PHONE"); m = self.find("p_menu"); self.shot("p-menu1", m); tap(m); self.shot("p-menu2"); sh("am", "force-stop", P); sh("am", "start", "-W", "-n", P + "/.HomeActivity"); time.sleep(4)
         s = self.find("search"); self.shot("p-find1", s); tap(s); time.sleep(1.5); sh("input", "text", "paker"); time.sleep(1.5); self.shot("p-find2")
         self.start("PHONE"); tap(self.find("p_menu")); right = self.find("p_photos")[0]; done = 0
-        for n in [n for n in nodes() if n["p"] == P and n["t"] and n["b"][2] <= right + 4 and len(n["t"]) > 2][1:12]:  # pierwsza aplikacja, której nie ma na ekranie głównym
+        for n in [n for n in nodes() if n["p"] == P and n["t"] and n["b"][2] <= right + 4 and len(n["t"]) > 2][1:14]:  # pierwsza aplikacja, której nie ma na ekranie głównym
             hold(n["b"]); N = nodes(); hit = [x["b"] for x in N if x["t"] == self.T["p_add_home"]]
-            if hit: self.shot("p-add2", hit[0]); back(); self.shot("p-add1", n["b"]); done = 1; break
+            if hit and any(x["t"] == self.T["p_add_dock"] for x in N): self.shot("p-add2", hit[0]); back(); self.shot("p-add1", n["b"]); done = 1; break
             if any(x["id"] == "android:id/parentPanel" for x in N): back()
         assert done, self.l + ": żadnej aplikacji do dodania"
         self.start("PHONE"); f = next(n["b"] for n in nodes() if n["d"] == "Paker" or n["t"] == "Paker"); self.shot("p-fold1", f); tap(f); self.shot("p-fold2"); back()
