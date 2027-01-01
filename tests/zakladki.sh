@@ -1,0 +1,58 @@
+#!/bin/bash
+# Zakładki na emulatorze: w samochodzie (1920x720) i na telefonie, także uchwyt nad innymi aplikacjami.
+P=io.github.jkusa87art.launcher; S=shots; mkdir -p $S; bad=0
+ok(){ echo "OK   $1"; }; no(){ echo "BŁĄD $1"; bad=1; }
+shot(){ adb exec-out screencap -p > $S/z-$1.png; }
+home(){ adb shell am start -W -n $P/.HomeActivity "$@" > /dev/null; }
+main(){ adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$1" | tail -1 | tr -d '\r' | sed -E 's#^([^/]+)/\.#\1/\1.#'; }
+side(){ adb shell dumpsys activity activities > d.txt; python3 - "$1" <<'PY'
+import re,sys
+t=open('d.txt',encoding='utf8',errors='replace').read(); p=sys.argv[1]; out='brak'
+W=int(re.search(r'mAppBounds=Rect\(\d+, \d+ - (\d+)',t)[1])
+for b in re.split(r'\n\s+\* Task\{',t)[1:]:
+    h=b.split('\n',1)[0]
+    if ':'+p+' ' not in h or 'visible=true' not in h: continue
+    r=re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',b) or re.search(r'bounds=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',b)
+    if r: x,y,X,Y=map(int,r.groups()); out='pełny' if X-x==0 or X-x>W*.8 and y<200 and Y-y>300 and not re.search('multi-window',h) else 'lewa' if x<W*.2 else 'prawa'; break
+print(out)
+PY
+}
+pair(){ local a b; a=$(side ${L%%/*}); b=$(side ${R%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || no "$1: $a/$b"; }
+one(){ local a; a=$(side ${V%%/*}); [ "$a" = pełny ] && ok "$1: $a" || { no "$1: $a"; grep -E '^ +\* Task\{' d.txt | head -6; }; }
+desk(){ adb shell dumpsys activity activities | grep -m1 topResumedActivity | grep -q $P && ok "$1" || no "$1"; }
+grip(){ adb shell dumpsys window windows | grep -q 'Zakładki'; }
+adb shell settings put global hide_error_dialogs 1; adb shell settings put system time_12_24 24
+adb shell wm size 1920x720; adb shell wm density 200; adb shell settings put system accelerometer_rotation 0; sleep 4
+for r in Radio-by-Paker/Radio Video-by-Paker/Video; do curl -fsSL -o a.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r -g a.apk | tail -1; done
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tail -1
+home --es kind CAR; sleep 6; shot 01-pierwsze-uruchomienie
+adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -q 'name="tabs"' && ok "pierwsze zakładki założone" || no "pierwsze zakładki"
+R=$(main io.github.jkusa87art.radio); V=$(main io.github.jkusa87art.video); M=$(main com.google.android.apps.maps); case "$M" in *apps.maps/*) L=$M;; *) L=$(main com.android.settings);; esac; echo "lewa=$L prawa=$R wideo=$V"
+adb shell cmd package set-home-activity $P/.Home | tail -1
+set_tabs(){ printf '<map><string name="lang">pl</string><string name="weather">off</string><boolean name="guard" value="false" /><string name="tabs">0;%s|%s&#10;4;%s</string></map>' "$L" "$R" "$V" > c.xml; adb push c.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/c.xml
+  adb shell am force-stop $P; adb shell "run-as $P sh -c 'cp /data/local/tmp/c.xml shared_prefs/carlauncher.xml; echo \"<map><string name=\\\"lang\\\">pl</string></map>\" > shared_prefs/launcher.xml'"; }
+set_tabs; for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done; adb logcat -c
+home; sleep 4; shot 02-samochod
+python3 tests/stuk.py "Zakładki: Wideo*|Zakładki: Całe*"; sleep 2; shot 03-pytanie-o-zgode; python3 tests/stuk.py --jest "wyświetlanie nad innymi" && ok "pytanie o zgodę" || no "pytanie o zgodę"; python3 tests/stuk.py "PÓŹNIEJ|Później|Later|LATER"; sleep 6; one "bez zgody otwiera aplikację"; grip && no "uchwyt bez zgody" || ok "bez zgody nie ma uchwytu"
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 3; sleep 3; grip && no "uchwyt na pulpicie" || ok "na pulpicie nie ma uchwytu"
+home --ei tab 1; sleep 11; pair "zakładka z parą"; grip && ok "uchwyt nad aplikacjami" || no "brak uchwytu"; shot 04-para-i-uchwyt
+# miejsca w poziomie 1920x720, jednostka 1,5 px: uchwyt na 80% wysokości, pasek na środku
+g(){ adb shell input tap 8 ${GY:-533}; sleep 1.5; }
+g; shot 05-pasek; adb shell input tap 82 464; sleep 7; one "z pary na jedną aplikację"; shot 06-jedna
+g; adb shell input tap 82 355; sleep 11; pair "z jednej aplikacji na parę"; shot 07-znowu-para
+g; sleep 7; adb shell dumpsys window windows | grep -c 'Zakładki' ; shot 08-pasek-sam-sie-chowa
+g; adb shell input tap 82 245; sleep 4; desk "zakładka Pulpit"; grip && no "uchwyt został na pulpicie" || ok "uchwyt znika na pulpicie"
+home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 8 533 8 200 600; sleep 1; shot 09-uchwyt-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep gripY && ok "miejsce uchwytu zapamiętane" || no "miejsce uchwytu"
+adb shell input keyevent 3; sleep 3; python3 tests/stuk.py "Nowa zakładka"; sleep 1; shot 10-nowa; python3 tests/stuk.py "Radio by Paker"; sleep 1; shot 11-druga; python3 tests/stuk.py "Tylko jedna aplikacja"; sleep 2; shot 12-dodana
+adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '^1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }
+echo "--- telefon"
+adb shell wm size 1080x2340; adb shell wm density 420; sleep 4; set_tabs; adb shell "run-as $P sed -i 's#>CAR<#>PHONE<#;s#</map>#<boolean name=\"welcome\" value=\"true\" /></map>#' shared_prefs/device.xml"; adb shell input keyevent 3; sleep 6; shot 20-telefon
+home --ei tab 2; sleep 7; one "telefon: aplikacja"; shot 21-telefon-uchwyt
+Y=$(adb shell dumpsys window windows | grep -A14 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+' | tr '\n' ' '); echo "uchwyt: $Y"; set -- $Y
+[ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 1.5; shot 22-telefon-pasek; sleep 6
+home --ei tab 1; sleep 11; shot 23-telefon-para; echo "para na telefonie: $(side ${L%%/*}) / $(side ${R%%/*})"
+adb shell wm user-rotation lock 1; sleep 4; shot 24-telefon-bokiem; adb shell wm user-rotation lock 0
+adb shell input keyevent 3; sleep 3; desk "telefon: Home"; shot 25-telefon-pulpit
+adb logcat -d -s CarLauncher | tail -25
+adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii"
+exit $bad
