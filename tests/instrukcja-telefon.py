@@ -40,7 +40,7 @@ class Lang:
     def start(self, kind, asked=True, extra=""):
         sh("am", "force-stop", P); car = kind == "CAR"
         self.xml("launcher", f'<string name="lang">{self.l}</string><int name="wall" value="4" /><int name="mode" value="{2 if car else 1}" />' + extra)
-        self.xml("carlauncher", '<string name="weather">off</string>'); self.xml("device", f'<string name="kind">{kind}</string>' + ('<boolean name="asked" value="true" />' if asked else ""))
+        self.xml("carlauncher", '<string name="weather">off</string>'); self.xml("device", f'<string name="kind">{kind}</string>' + ('<boolean name="asked" value="true" /><boolean name="welcome" value="true" />' if asked else ""))
         sh("am", "start", "-W", "-n", P + "/.HomeActivity"); time.sleep(6)
     def find(self, *keys, N=None, tail=False):
         for _ in range(4):

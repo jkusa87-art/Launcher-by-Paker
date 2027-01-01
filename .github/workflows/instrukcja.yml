@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: { j: ['pl,en,de', 'fr,es,it', 'pt,nl,cs', 'sk,uk,ru', 'tr,zh'] }
+      matrix: { j: "${{ fromJSON(contains(github.ref_name, 'proba') && '[\"pl\"]' || '[\"pl,en,de\",\"fr,es,it\",\"pt,nl,cs\",\"sk,uk,ru\",\"tr,zh\"]') }}" } # gałąź z „proba” w nazwie: tylko polski
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
