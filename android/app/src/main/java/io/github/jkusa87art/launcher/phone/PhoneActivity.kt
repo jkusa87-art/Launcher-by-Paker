@@ -491,7 +491,7 @@ class PhoneActivity : Base() {
         val panel = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(px(8), px(8), px(8), px(8)); background = sheetBack(240, 380, 22) }
         val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = plate(if (Look.dark) Look.alpha(Look.tile, 0xD8) else 0xF2FFFFFF.toInt(), 14 * d); setPadding(px(4), px(6), px(4), px(8)) }
         val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(8), px(6), 0, 0) }
-        val find = field(getString(R.string.p_search)).apply { imeOptions = EditorInfo.IME_ACTION_GO or EditorInfo.IME_FLAG_NO_EXTRACT_UI; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS }
+        val find = field(getString(R.string.search)).apply { contentDescription = getString(R.string.p_search); imeOptions = EditorInfo.IME_ACTION_GO or EditorInfo.IME_FLAG_NO_EXTRACT_UI; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS }
         fun tap(x: Any, v: View?) { when (x) { is Prog -> open(x.key, v); is Person -> go { startActivity(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.getLookupUri(x.id, x.look))) }; is Pair<*, *> -> if (x.first == R.drawable.i_person) requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), 42) else web(find.text.toString()) } }
         fun search() {
             val raw = find.text.toString().trim(); val q = Find.fold(raw); val hidden = prefs.hidden
@@ -591,7 +591,7 @@ class PhoneActivity : Base() {
             for (i in 0..5) addView(FrameLayout(context).apply {
                 val (x, y) = Look.pair(i, Look.dark); val a = Look.accentOf(i, prefs.color, Look.dark)
                 background = touch(android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, intArrayOf(x, y)).apply { cornerRadius = 12 * d; setStroke(px(if (i == prefs.skin) 3 else 1), if (i == prefs.skin) a else Look.alpha(Look.dim, 70)) }, 12 * d)
-                addView(text("■", 20, a).apply { gravity = Gravity.CENTER; includeFontPadding = true }, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.TOP).apply { topMargin = px(4) })
+                addView(ImageView(context).apply { setImageDrawable(StartMark(a)) }, FrameLayout.LayoutParams(px(20), px(20), Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = px(13) })
                 addView(text(getString(Look.NAMES[i]), 13, Look.ink, 1).apply { gravity = Gravity.CENTER }, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM).apply { bottomMargin = px(9) })
                 isFocusable = true; contentDescription = getString(Look.NAMES[i]); setOnClickListener { prefs.skin = i; redo() }
             })

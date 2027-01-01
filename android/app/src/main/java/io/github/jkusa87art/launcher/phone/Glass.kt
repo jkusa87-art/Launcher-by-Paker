@@ -48,11 +48,11 @@ fun plate(color: Int, r: Float, line: Int = 0, width: Int = 0) = GradientDrawabl
 
 /** Znak Start: trzy kwadraty w kolorze wyróżnienia i jeden w kolorze tekstu, jak na pasku zadań w Windows. */
 @android.annotation.TargetApi(28)
-class StartMark : Drawable() {
+class StartMark(private val color: Int = Look.accent) : Drawable() {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     override fun draw(c: Canvas) {
         val s = minOf(bounds.width(), bounds.height()).toFloat(); val x = bounds.exactCenterX() - s / 2; val y = bounds.exactCenterY() - s / 2; val k = s * .46f; val r = s * .07f
-        for (i in 0..3) { p.color = if (i == 3) Look.ink else Look.accent; val a = x + (i % 2) * (s - k); val b = y + (i / 2) * (s - k); c.drawRoundRect(a, b, a + k, b + k, r, r, p) }
+        for (i in 0..3) { p.color = if (i == 3) Look.ink else color; val a = x + (i % 2) * (s - k); val b = y + (i / 2) * (s - k); c.drawRoundRect(a, b, a + k, b + k, r, r, p) }
     }
     override fun setAlpha(a: Int) {}
     override fun setColorFilter(f: ColorFilter?) {}
