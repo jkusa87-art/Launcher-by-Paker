@@ -61,7 +61,7 @@ class Lang:
         self.start("PHONE", asked=False); self.shot("p-home1", self.find("p_home_set")); tap(self.find("kind")); self.shot("p-home2", self.find("k_phone", tail=True))
         self.start("PHONE"); m = self.find("p_menu"); self.shot("p-menu1", m); tap(m); self.shot("p-menu2"); sh("am", "force-stop", P); sh("am", "start", "-W", "-n", P + "/.HomeActivity"); time.sleep(4)
         s = self.find("search"); self.shot("p-find1", s); tap(s); time.sleep(1.5); sh("input", "text", "paker"); time.sleep(1.5); self.shot("p-find2")
-        self.start("PHONE"); tap(self.find("p_menu")); right = self.find("p_photos")[0]; done = 0
+        self.start("PHONE"); tap(self.find("p_menu")); right = self.find("network")[0]; done = 0
         for n in [n for n in nodes() if n["p"] == P and n["t"] and n["b"][2] <= right + 4 and len(n["t"]) > 2][1:14]:  # pierwsza aplikacja, której nie ma na ekranie głównym
             hold(n["b"]); N = nodes(); hit = [x["b"] for x in N if x["t"] == self.T["p_add_home"]]
             if hit and any(x["t"] == self.T["p_add_dock"] for x in N): self.shot("p-add2", hit[0]); back(); self.shot("p-add1", n["b"]); done = 1; break
