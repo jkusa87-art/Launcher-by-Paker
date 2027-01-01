@@ -238,4 +238,13 @@
     <string name="p_empty">Houd een app in het startmenu ingedrukt om die hier toe te voegen</string>
     <string name="p_menu">Startmenu</string>
     <string name="p_look">Uiterlijk</string>
+    <string name="tabs">Tabbladen</string>
+    <string name="t_desk">Bureaublad</string>
+    <string name="t_add">Nieuw tabblad</string>
+    <string name="t_first">App in het tabblad</string>
+    <string name="t_second">Tweede app ernaast</string>
+    <string name="t_one">Slechts één app</string>
+    <string name="t_color">Volgende kleur</string>
+    <string name="t_over">Tabbladen boven apps</string>
+    <string name="t_ask">Sta op het volgende scherm “Weergeven vóór andere apps” toe om van tabblad te wisselen zonder terug te gaan naar de launcher. Aan de rand verschijnt dan een smalle greep: tik erop voor de tabbladen, sleep om hem te verplaatsen. De launcher ziet niet wat er op het scherm staat.</string>
 </resources>

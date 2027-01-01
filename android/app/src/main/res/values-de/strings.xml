@@ -238,4 +238,13 @@
     <string name="p_empty">Halten Sie eine App im Startmenü gedrückt, um sie hier hinzuzufügen</string>
     <string name="p_menu">Startmenü</string>
     <string name="p_look">Darstellung</string>
+    <string name="tabs">Tabs</string>
+    <string name="t_desk">Desktop</string>
+    <string name="t_add">Neuer Tab</string>
+    <string name="t_first">App im Tab</string>
+    <string name="t_second">Zweite App daneben</string>
+    <string name="t_one">Nur eine App</string>
+    <string name="t_color">Nächste Farbe</string>
+    <string name="t_over">Tabs über Apps</string>
+    <string name="t_ask">Um Tabs ohne Rückkehr zum Launcher zu wechseln, erlauben Sie auf der nächsten Seite „Über anderen Apps einblenden“. Am Bildschirmrand erscheint dann ein schmaler Griff: Tippen zeigt die Tabs, Ziehen verschiebt ihn. Der Launcher sieht nicht, was auf dem Bildschirm ist.</string>
 </resources>

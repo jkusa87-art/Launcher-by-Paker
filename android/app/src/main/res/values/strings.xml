@@ -238,4 +238,13 @@
     <string name="p_empty">Hold an app in the Start menu to add it here</string>
     <string name="p_menu">Start menu</string>
     <string name="p_look">Appearance</string>
+    <string name="tabs">Tabs</string>
+    <string name="t_desk">Desktop</string>
+    <string name="t_add">New tab</string>
+    <string name="t_first">App in the tab</string>
+    <string name="t_second">Second app next to it</string>
+    <string name="t_one">Only one app</string>
+    <string name="t_color">Next color</string>
+    <string name="t_over">Tabs over apps</string>
+    <string name="t_ask">To switch tabs without going back to the launcher, allow “display over other apps” on the next screen. A narrow handle will then appear at the edge of the screen: tap it to see the tabs, drag it to move it. The launcher does not see what is on the screen.</string>
 </resources>

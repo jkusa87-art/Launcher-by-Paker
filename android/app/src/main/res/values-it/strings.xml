@@ -238,4 +238,13 @@
     <string name="p_empty">Tieni premuta un’app nel menu Start per aggiungerla qui</string>
     <string name="p_menu">Menu Start</string>
     <string name="p_look">Aspetto</string>
+    <string name="tabs">Schede</string>
+    <string name="t_desk">Desktop</string>
+    <string name="t_add">Nuova scheda</string>
+    <string name="t_first">App nella scheda</string>
+    <string name="t_second">Seconda app accanto</string>
+    <string name="t_one">Solo un’app</string>
+    <string name="t_color">Colore successivo</string>
+    <string name="t_over">Schede sopra le app</string>
+    <string name="t_ask">Per cambiare scheda senza tornare al launcher, consenti «Mostra sopra altre app» nella schermata successiva. Sul bordo apparirà una maniglia sottile: toccala per vedere le schede, trascinala per spostarla. Il launcher non vede cosa c’è sullo schermo.</string>
 </resources>

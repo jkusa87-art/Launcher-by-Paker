@@ -238,4 +238,13 @@
     <string name="p_empty">Przytrzymaj aplikację w menu Start, żeby ją tu dodać</string>
     <string name="p_menu">Menu Start</string>
     <string name="p_look">Wygląd</string>
+    <string name="tabs">Zakładki</string>
+    <string name="t_desk">Pulpit</string>
+    <string name="t_add">Nowa zakładka</string>
+    <string name="t_first">Aplikacja w zakładce</string>
+    <string name="t_second">Druga aplikacja obok</string>
+    <string name="t_one">Tylko jedna aplikacja</string>
+    <string name="t_color">Następny kolor</string>
+    <string name="t_over">Zakładki nad aplikacjami</string>
+    <string name="t_ask">Żeby zmieniać zakładki bez wracania do launchera, pozwól na następnym ekranie na „wyświetlanie nad innymi aplikacjami”. Przy krawędzi ekranu pojawi się wtedy wąski uchwyt: dotknij go, żeby zobaczyć zakładki, przeciągnij, żeby go przesunąć. Launcher nie widzi tego, co jest na ekranie.</string>
 </resources>

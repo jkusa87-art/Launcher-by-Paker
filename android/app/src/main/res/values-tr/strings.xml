@@ -238,4 +238,13 @@
     <string name="p_empty">Buraya eklemek için Başlat menüsünde uygulamayı basılı tutun</string>
     <string name="p_menu">Başlat menüsü</string>
     <string name="p_look">Görünüm</string>
+    <string name="tabs">Sekmeler</string>
+    <string name="t_desk">Masaüstü</string>
+    <string name="t_add">Yeni sekme</string>
+    <string name="t_first">Sekmedeki uygulama</string>
+    <string name="t_second">Yanındaki ikinci uygulama</string>
+    <string name="t_one">Yalnızca bir uygulama</string>
+    <string name="t_color">Sonraki renk</string>
+    <string name="t_over">Uygulamaların üzerinde sekmeler</string>
+    <string name="t_ask">Launcher’a dönmeden sekme değiştirmek için sonraki ekranda “diğer uygulamaların üzerinde göster” iznini verin. Ekranın kenarında ince bir tutamak belirir: sekmeleri görmek için dokunun, taşımak için sürükleyin. Launcher ekranda ne olduğunu görmez.</string>
 </resources>

@@ -238,4 +238,13 @@
     <string name="p_empty">在开始菜单中长按应用即可添加到此处</string>
     <string name="p_menu">开始菜单</string>
     <string name="p_look">外观</string>
+    <string name="tabs">标签页</string>
+    <string name="t_desk">桌面</string>
+    <string name="t_add">新标签页</string>
+    <string name="t_first">标签页中的应用</string>
+    <string name="t_second">并排的第二个应用</string>
+    <string name="t_one">仅一个应用</string>
+    <string name="t_color">下一种颜色</string>
+    <string name="t_over">应用上方的标签页</string>
+    <string name="t_ask">要在不返回桌面的情况下切换标签页，请在下一屏允许“显示在其他应用上层”。屏幕边缘会出现一个细长手柄：点按可查看标签页，拖动可移动位置。桌面不会读取屏幕内容。</string>
 </resources>

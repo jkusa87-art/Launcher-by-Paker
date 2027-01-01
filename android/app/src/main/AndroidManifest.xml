@@ -15,7 +15,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
-    <!-- samochód: tylko przy włączonym starcie razem z autem, żeby otworzyć zestaw po aplikacji w tle -->
+    <!-- samochód: tylko przy włączonym starcie razem z autem, żeby otworzyć zestaw po aplikacji w tle; na telefonie i w samochodzie: uchwyt zakładek nad innymi aplikacjami, za zgodą użytkownika -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />

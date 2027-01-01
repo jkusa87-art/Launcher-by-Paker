@@ -238,4 +238,13 @@
     <string name="p_empty">Segure um app no menu Iniciar para adicioná-lo aqui</string>
     <string name="p_menu">Menu Iniciar</string>
     <string name="p_look">Aparência</string>
+    <string name="tabs">Abas</string>
+    <string name="t_desk">Área inicial</string>
+    <string name="t_add">Nova aba</string>
+    <string name="t_first">App da aba</string>
+    <string name="t_second">Segundo app ao lado</string>
+    <string name="t_one">Somente um app</string>
+    <string name="t_color">Próxima cor</string>
+    <string name="t_over">Abas sobre os apps</string>
+    <string name="t_ask">Para trocar de aba sem voltar ao launcher, permita “Sobrepor a outros apps” na próxima tela. Uma alça fina aparecerá na borda: toque para ver as abas e arraste para movê-la. O launcher não vê o que está na tela.</string>
 </resources>

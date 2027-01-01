@@ -238,4 +238,13 @@
     <string name="p_empty">Удерживайте приложение в меню «Пуск», чтобы добавить его сюда</string>
     <string name="p_menu">Меню «Пуск»</string>
     <string name="p_look">Вид</string>
+    <string name="tabs">Вкладки</string>
+    <string name="t_desk">Рабочий стол</string>
+    <string name="t_add">Новая вкладка</string>
+    <string name="t_first">Приложение во вкладке</string>
+    <string name="t_second">Второе приложение рядом</string>
+    <string name="t_one">Только одно приложение</string>
+    <string name="t_color">Следующий цвет</string>
+    <string name="t_over">Вкладки поверх приложений</string>
+    <string name="t_ask">Чтобы переключать вкладки без возврата в лаунчер, разрешите на следующем экране «отображение поверх других приложений». У края появится узкая ручка: коснитесь её, чтобы увидеть вкладки, перетащите, чтобы передвинуть. Лаунчер не видит, что на экране.</string>
 </resources>

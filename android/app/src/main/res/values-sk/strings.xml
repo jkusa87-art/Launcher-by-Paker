@@ -238,4 +238,13 @@
     <string name="p_empty">Podržte aplikáciu v ponuke Štart a pridajte ju sem</string>
     <string name="p_menu">Ponuka Štart</string>
     <string name="p_look">Vzhľad</string>
+    <string name="tabs">Karty</string>
+    <string name="t_desk">Plocha</string>
+    <string name="t_add">Nová karta</string>
+    <string name="t_first">Aplikácia na karte</string>
+    <string name="t_second">Druhá aplikácia vedľa</string>
+    <string name="t_one">Iba jedna aplikácia</string>
+    <string name="t_color">Ďalšia farba</string>
+    <string name="t_over">Karty nad aplikáciami</string>
+    <string name="t_ask">Ak chcete prepínať karty bez návratu do launchera, povoľte na ďalšej obrazovke „zobrazenie cez iné aplikácie“. Pri okraji sa objaví úzky úchyt: ťuknutím zobrazíte karty, potiahnutím ho presuniete. Launcher nevidí, čo je na obrazovke.</string>
 </resources>

@@ -238,4 +238,13 @@
     <string name="p_empty">Утримуйте програму в меню «Пуск», щоб додати її сюди</string>
     <string name="p_menu">Меню «Пуск»</string>
     <string name="p_look">Вигляд</string>
+    <string name="tabs">Вкладки</string>
+    <string name="t_desk">Стільниця</string>
+    <string name="t_add">Нова вкладка</string>
+    <string name="t_first">Застосунок у вкладці</string>
+    <string name="t_second">Другий застосунок поруч</string>
+    <string name="t_one">Лише один застосунок</string>
+    <string name="t_color">Наступний колір</string>
+    <string name="t_over">Вкладки над застосунками</string>
+    <string name="t_ask">Щоб перемикати вкладки без повернення до лаунчера, дозвольте на наступному екрані «показ поверх інших застосунків». Біля краю з’явиться вузька ручка: торкніться її, щоб побачити вкладки, перетягніть, щоб пересунути. Лаунчер не бачить, що на екрані.</string>
 </resources>

@@ -238,4 +238,13 @@
     <string name="p_empty">Podržte aplikaci v nabídce Start a přidejte ji sem</string>
     <string name="p_menu">Nabídka Start</string>
     <string name="p_look">Vzhled</string>
+    <string name="tabs">Karty</string>
+    <string name="t_desk">Plocha</string>
+    <string name="t_add">Nová karta</string>
+    <string name="t_first">Aplikace na kartě</string>
+    <string name="t_second">Druhá aplikace vedle</string>
+    <string name="t_one">Jen jedna aplikace</string>
+    <string name="t_color">Další barva</string>
+    <string name="t_over">Karty nad aplikacemi</string>
+    <string name="t_ask">Chcete-li přepínat karty bez návratu do launcheru, povolte na další obrazovce „zobrazení přes ostatní aplikace“. U okraje se objeví úzký úchyt: klepnutím zobrazíte karty, tažením ho přesunete. Launcher nevidí, co je na obrazovce.</string>
 </resources>

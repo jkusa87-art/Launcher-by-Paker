@@ -74,6 +74,8 @@ import io.github.jkusa87art.launcher.Wallpapers
 import io.github.jkusa87art.launcher.Win
 import io.github.jkusa87art.launcher.car.Sky
 import io.github.jkusa87art.launcher.car.Weather
+import io.github.jkusa87art.launcher.tabs.Strip
+import io.github.jkusa87art.launcher.tabs.Tabs
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -103,6 +105,8 @@ class PhoneActivity : Base() {
     private lateinit var column: LinearLayout
     private lateinit var dock: LinearLayout
     private lateinit var credit: TextView
+    /** zakładki: w pionie u góry, w poziomie po lewej */
+    private lateinit var tabs: FrameLayout
     private var clock: TextView? = null
     private var date: TextView? = null
     private var skyBox: LinearLayout? = null
@@ -138,6 +142,7 @@ class PhoneActivity : Base() {
         root.addView(dock, FrameLayout.LayoutParams(MATCH_PARENT, px(64), Gravity.BOTTOM))
         credit = text("", 9, Look.dim).apply { gravity = Gravity.CENTER; alpha = .8f }
         root.addView(credit, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM))
+        tabs = FrameLayout(this); root.addView(tabs, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         wall.frame = ::repaint
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
@@ -160,8 +165,8 @@ class PhoneActivity : Base() {
         if (again3) { again3 = false; ui.postDelayed({ if (!isDestroyed) showSettings() }, 250) }
     }
 
-    override fun onStart() { super.onStart(); walls.start(); widgets.start() }
-    override fun onStop() { walls.stop(); widgets.stop(); super.onStop() }
+    override fun onStart() { super.onStart(); Strip.hide(); if (Tabs.now != 0) { Tabs.now = 0; if (apps.isNotEmpty()) showTabs() }; walls.start(); widgets.start() }
+    override fun onStop() { walls.stop(); widgets.stop(); if (Tabs.now == 0) Tabs.now = -1; if (!isChangingConfigurations) Strip.show(this); super.onStop() }
     override fun onResume() { super.onResume(); front = true; showTime(); dots(); update.back(); update.tick(); weather.tick() }
     override fun onPause() { front = false; super.onPause() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
@@ -175,6 +180,7 @@ class PhoneActivity : Base() {
     override fun onNewIntent(i: Intent) {
         super.onNewIntent(i)
         if (i.action == HomeActivity.IMPORT) i.data?.let { bring(it) }
+        if (BuildConfig.DEBUG) i.getIntExtra("tab", -1).let { n -> if (n >= 0) ui.postDelayed({ Tabs.open(this, n) }, 500) } // próby na emulatorze
         if (front) { closeAll(); home.smoothScrollTo(0, 0) } else closeAll()
     }
     override fun calm() = front && hasWindowFocus() && over.isEmpty()
@@ -196,11 +202,19 @@ class PhoneActivity : Base() {
 
     private fun fit() {
         val side = px(12)
-        home.setPadding(insets.left + side, insets.top + px(8), insets.right + side, maxOf(insets.bottom, px(14)) + px(84))
-        (dock.layoutParams as FrameLayout.LayoutParams).setMargins(insets.left + side, 0, insets.right + side, maxOf(insets.bottom, px(14)) + px(6)); dock.requestLayout()
+        val up = Tabs.upright(this); val some = Tabs.on(this); val left = insets.left + side + if (some && up) px(96) else 0
+        (tabs.layoutParams as FrameLayout.LayoutParams).run { width = if (up) px(88) else MATCH_PARENT; height = if (up) MATCH_PARENT else px(42); setMargins(insets.left + side, insets.top + px(6), insets.right + side, if (up) maxOf(insets.bottom, px(14)) else 0) }; tabs.requestLayout()
+        home.setPadding(left, insets.top + px(8) + if (some && !up) px(48) else 0, insets.right + side, maxOf(insets.bottom, px(14)) + px(84))
+        (dock.layoutParams as FrameLayout.LayoutParams).setMargins(left, 0, insets.right + side, maxOf(insets.bottom, px(14)) + px(6)); dock.requestLayout()
         (credit.layoutParams as FrameLayout.LayoutParams).bottomMargin = maxOf(insets.bottom - px(2), px(4)); credit.requestLayout()
         for (v in over) (v.tag as? () -> Unit)?.invoke()
         ui.post(::repaint)
+    }
+
+    private fun showTabs() {
+        tabs.removeAllViews(); tabs.visibility = if (Tabs.on(this)) View.VISIBLE else View.GONE
+        if (Tabs.on(this)) tabs.addView(Tabs.bar(this, Tabs.upright(this), pick = { Tabs.tap(this, it) }, hold = { Tabs.edit(this, it) { showTabs() } }, add = { Tabs.add(this, apps.filter { here(it.key) }.map { it.key to it.title }) { showTabs() } }), MATCH_PARENT, MATCH_PARENT)
+        fit()
     }
 
     private fun load() {
@@ -215,6 +229,7 @@ class PhoneActivity : Base() {
                 if (isDestroyed) return@post
                 apps = l; byKey.clear(); l.forEach { byKey[it.key] = it }
                 if (prefs.home == null && l.isNotEmpty()) starter()
+                Tabs.forget(); Tabs.seed(this, l.map { it.key })
                 build()
             }
         }
@@ -252,7 +267,7 @@ class PhoneActivity : Base() {
         if (cells.isEmpty() && apps.isNotEmpty()) column.addView(text(getString(R.string.p_empty), 14, Look.dim, 3).apply { gravity = Gravity.CENTER; setPadding(px(24), px(40), px(24), 0) }, at(MATCH_PARENT, WRAP_CONTENT))
         column.addView(grid, at(MATCH_PARENT, WRAP_CONTENT, top = 10))
         column.addView(View(this).apply { setOnLongClickListener { screenMenu(); true }; setOnDragListener { _, e -> drag(e, Pos(0, 9999), null) } }, at(MATCH_PARENT, px(60), 1f))
-        island(); showTime(); showSky(); dots()
+        island(); showTabs(); showTime(); showSky(); dots()
     }
 
     private fun ico(c: Cell, p: Pos, label: Boolean): Ico {
@@ -604,6 +619,9 @@ class PhoneActivity : Base() {
         row(b, getString(R.string.glass), "${prefs.glass}%") { menu(getString(R.string.glass), (0..10).map { i -> "${i * 10}%" to { prefs.glass = i * 10; build(); showSettings() } }) }
         row(b, getString(R.string.frost), onOff(prefs.frost)) { prefs.frost = !prefs.frost; walls.again(); showSettings() }
         row(b, getString(R.string.weather), when (val w = sky.weather) { null, "off" -> getString(R.string.off); "here" -> getString(R.string.on); else -> w.split(';').getOrElse(2) { "" } }) { closeAll(); weatherMenu() }
+        section(b, R.string.tabs)
+        row(b, getString(R.string.tabs), onOff(Tabs.on(this))) { Tabs.turn(this, !Tabs.on(this)); showTabs(); showSettings() }
+        if (Tabs.on(this)) row(b, getString(R.string.t_over), onOff(Tabs.allowed(this))) { Tabs.permit(this) }
         section(b, R.string.app_list)
         row(b, getString(R.string.p_widget)) { pickWidget() }
         val dots = Dots.on(this) && prefs.sp.getBoolean("dots", true)

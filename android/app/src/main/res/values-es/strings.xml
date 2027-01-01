@@ -238,4 +238,13 @@
     <string name="p_empty">Mantén pulsada una app en el menú Inicio para añadirla aquí</string>
     <string name="p_menu">Menú Inicio</string>
     <string name="p_look">Aspecto</string>
+    <string name="tabs">Pestañas</string>
+    <string name="t_desk">Escritorio</string>
+    <string name="t_add">Nueva pestaña</string>
+    <string name="t_first">Aplicación de la pestaña</string>
+    <string name="t_second">Segunda aplicación al lado</string>
+    <string name="t_one">Solo una aplicación</string>
+    <string name="t_color">Color siguiente</string>
+    <string name="t_over">Pestañas sobre las aplicaciones</string>
+    <string name="t_ask">Para cambiar de pestaña sin volver al launcher, permite «Mostrar sobre otras aplicaciones» en la siguiente pantalla. Aparecerá un tirador fino en el borde: tócalo para ver las pestañas y arrástralo para moverlo. El launcher no ve lo que hay en la pantalla.</string>
 </resources>

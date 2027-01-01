@@ -238,4 +238,13 @@
     <string name="p_empty">Maintenez une appli dans le menu Démarrer pour l’ajouter ici</string>
     <string name="p_menu">Menu Démarrer</string>
     <string name="p_look">Apparence</string>
+    <string name="tabs">Onglets</string>
+    <string name="t_desk">Bureau</string>
+    <string name="t_add">Nouvel onglet</string>
+    <string name="t_first">Application de l’onglet</string>
+    <string name="t_second">Deuxième application à côté</string>
+    <string name="t_one">Une seule application</string>
+    <string name="t_color">Couleur suivante</string>
+    <string name="t_over">Onglets par-dessus les applications</string>
+    <string name="t_ask">Pour changer d’onglet sans revenir au launcher, autorisez « Superposition aux autres applications » sur l’écran suivant. Une fine poignée apparaîtra au bord de l’écran : touchez-la pour voir les onglets, faites-la glisser pour la déplacer. Le launcher ne voit pas ce qui est à l’écran.</string>
 </resources>

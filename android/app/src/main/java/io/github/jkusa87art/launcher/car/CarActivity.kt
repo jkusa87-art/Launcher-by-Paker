@@ -50,6 +50,8 @@ import io.github.jkusa87art.launcher.Update
 import io.github.jkusa87art.launcher.WallView
 import io.github.jkusa87art.launcher.Wallpapers
 import io.github.jkusa87art.launcher.Win
+import io.github.jkusa87art.launcher.tabs.Strip
+import io.github.jkusa87art.launcher.tabs.Tabs
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -102,14 +104,15 @@ class CarActivity : Base() {
         if (BuildConfig.DEBUG) test(intent)
     }
 
-    override fun onStart() { super.onStart(); walls.start() }
-    override fun onStop() { walls.stop(); super.onStop() }
+    override fun onStart() { super.onStart(); Strip.hide(); if (Tabs.now != 0) { Tabs.now = 0; if (apps.isNotEmpty()) build() }; walls.start() }
+    override fun onStop() { walls.stop(); if (Tabs.now == 0) Tabs.now = -1; if (!isChangingConfigurations) Strip.show(this); super.onStop() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
 
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (BuildConfig.DEBUG) test(i) }
     /** Tylko wersja debug, do prób na emulatorze. */
     private fun test(i: Intent) { Pair2.of(i.getStringExtra("set"))?.let { p -> ui.postDelayed({ open(p, i.getIntExtra("way", 1)) }, 500) }
+        i.getIntExtra("tab", -1).let { n -> if (n >= 0) ui.postDelayed({ Tabs.open(this, n) }, 500) }
         i.getStringExtra("boot")?.let { k -> ui.postDelayed({ car.auto = true; car.before = k; car.dev.edit().remove("carBoot").apply(); boot(true) }, 2000) }
     }
 
@@ -154,7 +157,7 @@ class CarActivity : Base() {
                 apps = l; byKey.clear(); l.forEach { byKey[it.key] = it }
                 if (!car.seeded && l.isNotEmpty()) car.sets = Known.starter(l.asReversed().associate { it.pkg to it.key })
                 if (car.before == null && !car.dev.getBoolean("guessed", false)) { car.dev.edit().putBoolean("guessed", true).apply(); car.before = l.firstOrNull { it.pkg.startsWith("pl.neptis.yanosik") }?.key }
-                build(); boot()
+                Tabs.forget(); Tabs.seed(this, l.map { it.key }); build(); boot()
             }
         }
     }
@@ -183,6 +186,7 @@ class CarActivity : Base() {
             addView(text(getString(R.string.c_settings), 19))
             setOnClickListener { settings() }
         }, box(MATCH_PARENT, u(60), top = 12))
+        if (Tabs.on(this)) root.addView(Tabs.bar(this, true, pick = { Tabs.tap(this, it) }, hold = { Tabs.edit(this, it) { build() } }, add = { Tabs.add(this, apps.map { it.key to it.label }) { build() } }), box(WRAP_CONTENT, MATCH_PARENT, end = 16))
         root.addView(side, box(u(250), MATCH_PARENT, end = 22))
 
         val main = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -377,6 +381,8 @@ class CarActivity : Base() {
         val on = getString(R.string.c_on); val off = getString(R.string.c_off)
         val l = ArrayList<Pair<String, () -> Unit>>()
         l += getString(R.string.c_guard, if (car.guard) on else off) to { car.guard = !car.guard; build(); settings() }
+        l += "${getString(R.string.tabs)}: ${if (Tabs.on(this)) on else off}" to { Tabs.turn(this, !Tabs.on(this)); build(); settings() }
+        if (Tabs.on(this)) l += "${getString(R.string.t_over)}: ${if (Tabs.allowed(this)) on else off}" to { Tabs.permit(this) }
         l += getString(R.string.c_auto, if (car.auto) on else off) to { car.auto = !car.auto; if (car.auto && car.before != null && !Settings.canDrawOverlays(this)) overlay() else settings() }
         l += getString(R.string.c_before, car.before?.let { byKey[it]?.label } ?: off) to { ask(getString(R.string.c_before, ""), listOf(off) + apps.map { it.label }) { i -> car.before = if (i == 0) null else apps[i - 1].key; if (car.auto && i > 0 && !Settings.canDrawOverlays(this)) overlay() else settings() } }
         l += getString(R.string.c_way, car.way) to { car.way = car.way % 3 + 1; settings() }
