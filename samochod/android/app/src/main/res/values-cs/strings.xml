@@ -63,4 +63,9 @@
     <string name="pharmacy">Lékárny</string>
     <string name="shops">Potraviny</string>
     <string name="maps_row">Lišta Map: %1$s</string>
+    <string name="one_title">Jeden launcher pro telefon, TV a auto</string>
+    <string name="one_text">Launcher do auta je nyní součástí programu Launcher by Paker. Nainstalovat ho? Dvojice a nastavení se přenesou samy.</string>
+    <string name="one_ready">Launcher by Paker už je nainstalovaný. Otevřete ho a nastavte jako domovskou obrazovku.</string>
+    <string name="one_open">Otevřít</string>
+    <string name="one_later">Později</string>
 </resources>

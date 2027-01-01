@@ -1,7 +1,5 @@
 package io.github.jkusa87art.launcher
 
-import android.app.Activity
-import android.app.UiModeManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -36,10 +34,9 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
-class HomeActivity : Activity() {
-    lateinit var prefs: Prefs
+/** Ekran główny na telewizor. Na telefonie i w samochodzie [Factory] otwiera zamiast niego inny ekran. */
+class HomeActivity : Base() {
     lateinit var walls: Wallpapers
-    lateinit var update: Update
     lateinit var weather: Weather
     private lateinit var hello: LinearLayout
     private lateinit var skies: List<TextView>
@@ -91,8 +88,8 @@ class HomeActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        prefs = Prefs(this)
-        if (!isTv() && !prefs.dev.getBoolean("tv", false) || BuildConfig.DEBUG && intent.getBooleanExtra("phone", false) && !prefs.dev.getBoolean("tv", false)) return phone()
+        prefs = Prefs(this); Look.load(prefs, true)
+        if (!Device.all && !Device.isTv(this) && !prefs.dev.getBoolean("tv", false)) return phone()
         val root = FrameLayout(this).apply { clipChildren = false }
         val wall = WallView(this)
         root.addView(wall, MATCH_PARENT, MATCH_PARENT)
@@ -187,10 +184,6 @@ class HomeActivity : Activity() {
         return SystemClock.elapsedRealtime() < 300_000
     }
 
-    fun online(): Boolean {
-        @Suppress("DEPRECATION") return (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).activeNetworkInfo?.isConnected == true
-    }
-
     /** Aplikacja albo wejście wybrane przez użytkownika. Aplikacji dajemy do 10 s na połączenie z siecią; dowolny przycisk przerywa. */
     private val runAuto = object : Runnable {
         override fun run() {
@@ -203,13 +196,7 @@ class HomeActivity : Activity() {
 
     fun tap(i: Item) { if (i.locked) Pin.guard(this) { i.open() } else i.open() }
 
-    private fun isTv(): Boolean {
-        val p = packageManager
-        return (getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
-            p.hasSystemFeature(PackageManager.FEATURE_LEANBACK) || !p.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
-    }
-
-    /** Telefon albo tablet: mówimy wprost, że to program na telewizor, i przestajemy zgłaszać się jako ekran główny. */
+    /** Telefon albo tablet z Androidem 8 lub starszym: mówimy wprost, że tu nie zadziała, i przestajemy zgłaszać się jako ekran główny. */
     private fun phone() {
         val home = ComponentName(this, "io.github.jkusa87art.launcher.Home")
         packageManager.setComponentEnabledSetting(home, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
@@ -230,8 +217,7 @@ class HomeActivity : Activity() {
 
     override fun onResume() { super.onResume(); seen = SystemClock.elapsedRealtime(); if (ready) awake() }
     override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on && ready) wake(); if (on && ready) ui.postDelayed({ if (hasWindowFocus()) update.back() }, 500) }
-    /** Nic innego się nie dzieje, więc można o coś zapytać. */
-    fun calm() = hasWindowFocus() && !idle && !greeting && !auto && !asking && question?.isShowing != true
+    override fun calm() = hasWindowFocus() && !idle && !greeting && !auto && !asking && question?.isShowing != true
     private var asking = false // zaraz pojawi się pytanie o przycisk Home
     private var question: android.app.Dialog? = null
     /** Nowa przezroczystość ramek bez przeładowania listy. */
@@ -271,7 +257,6 @@ class HomeActivity : Activity() {
     override fun dispatchTouchEvent(e: MotionEvent): Boolean { if (ready) { auto = false; awake() }; return super.dispatchTouchEvent(e) }
 
     private fun load(u: Uri) = Pin.guard(this) { Backup.ask(this, prefs, u) { restart() } }
-    fun restart() { intent = Intent(this, HomeActivity::class.java); recreate() }
 
     fun ask(permission: String, code: Int) = requestPermissions(arrayOf(permission), code)
     override fun onRequestPermissionsResult(code: Int, names: Array<out String>, r: IntArray) {
@@ -286,13 +271,6 @@ class HomeActivity : Activity() {
         if (code == 1 && !isHome(this)) Dialogs.homeButton(this, true) // telewizor nie pozwolił: proponujemy drugi sposób
         val u = data?.data ?: return
         if (code == Backup.SAVE) Backup.write(this, prefs, u) else if (code == Backup.LOAD) Backup.ask(this, prefs, u) { restart() }
-    }
-
-    /** Język wybrany w ustawieniach albo język systemu. */
-    override fun attachBaseContext(c: Context) {
-        val l = Prefs(c).lang?.let { Locale(it) }
-        @Suppress("DEPRECATION") Locale.setDefault(l ?: android.content.res.Resources.getSystem().configuration.locale)
-        super.attachBaseContext(if (l == null) c else c.createConfigurationContext(Configuration(c.resources.configuration).apply { setLocale(l) }))
     }
 
     override fun onStart() {

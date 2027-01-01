@@ -1,19 +1,20 @@
-## Launcher do samochodu: `Car-Launcher-Android.apk`
+## Jeden launcher na telefon, telewizor i do samochodu: `Launcher-Android.apk`
 
-Nowe w 0.4.1:
+Program sam rozpoznaje urządzenie i pokazuje właściwy ekran.
 
-- Pogoda pod zegarem: teraz i na trzy następne dni, według położenia auta albo dla wpisanego miasta (domyślnie wyłączona)
-- Pasek Map: szukanie tekstem i głosem, „Dom” z nawigacją oraz stacje paliw, parkingi, restauracje, hotele, bankomaty, apteki i sklepy
-- Pewniejsza zamiana stron w zestawach
+Nowe w 0.5.0:
 
-Do radia samochodowego albo przystawki z Androidem 12L lub nowszym.
+- **Telefon i tablet** (Android 9 lub nowszy): ekran główny w stylu Menu Start by Paker z Windows. Dolna wyspa ze znakiem Start, menu z listą programów, skrótami i wyszukiwarką, karta dnia z pogodą, foldery, widżety, kropki powiadomień, ukrywanie i blokada PIN
+- **Sześć motywów** takich samych jak na komputerze: Klasyczny, Wróżka, Paker, Ocean, Las i Zachód słońca. Działają też na telewizorze i w aucie
+- **Samochód** w tym samym programie. Kto ma osobny Launcher do samochodu, dostanie propozycję przejścia, a zestawy i ustawienia przeniosą się same
+- **Telewizor**: dotychczasowy układ zostaje, dochodzą motywy
 
-## Launcher na telewizor: `Launcher-Android.apk`
+Wersja testowa: sprawdzona na emulatorach telefonu, telewizora i radia samochodowego, jeszcze nie na prawdziwych telefonach.
 
-Bez zmian od 0.4.0. Tylko na telewizor i przystawki, nie na telefon ani tablet.
+Plik `Car-Launcher-Android.apk` jest tylko dla osób, które mają już osobny Launcher do samochodu: przeprowadza je do nowego programu.
 
 Dane pogodowe: MET Norway.
 
 ---
 
-**Car launcher** (`Car-Launcher-Android.apk`, Android 12L or newer): weather under the clock for the car’s location or a city (off until you choose), and a Maps bar with text and voice search, Home navigation and shortcuts to fuel, parking, food and more. **TV launcher** (`Launcher-Android.apk`): no changes since 0.4.0. Weather data: MET Norway.
+**One launcher for phone, TV and car** (`Launcher-Android.apk`). New in 0.5.0: a phone and tablet home screen (Android 9 or newer) in the style of Start Menu by Paker on Windows, with a Start menu, folders, widgets, search, notification dots and a PIN lock; six themes shared with the PC programs; the car screen is now part of the same program and takes over your pairs from the old Car Launcher. Test version, checked on emulators only. `Car-Launcher-Android.apk` is only for people who already have the separate Car Launcher: it moves them to the new program. Weather data: MET Norway.

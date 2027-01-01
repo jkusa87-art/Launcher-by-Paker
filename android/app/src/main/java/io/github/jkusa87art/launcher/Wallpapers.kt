@@ -27,6 +27,9 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
     private val ui = Handler(Looper.getMainLooper())
     private val work = Executors.newSingleThreadExecutor { Thread(it, "tapety").apply { priority = Thread.MIN_PRIORITY } }
     private val low = (c.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).isLowRamDevice
+    private val phone = Device.kind(c) == Kind.PHONE
+    /** ile zdjęć trzymamy; na telefonie są większe, więc mniej */
+    private val KEEP = if (phone) 8 else 12
     private var running = false
     private var shown = false
     private val tick = Runnable { next() }
@@ -68,19 +71,30 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
                 val p = list[at.mod(list.size)]
                 b = decode(File(dir, p.file)); if (b != null) text = p.credit
             }
-            if (mode == 3) b = runCatching { Photos.pick(c, at, if (low) 1280 else 1920) }.getOrNull()
-            if (b == null && mode != 2) b = drawn(at) // brak internetu: własny rysunek
             val m = c.resources.displayMetrics
+            if (mode == 3) b = runCatching { if (phone) Photos.own(c).let { l -> if (l.isEmpty()) null else decode(l[at.mod(l.size)]) } else Photos.pick(c, at, if (low) 1280 else 1920) }.getOrNull()
+            if (b == null && (mode == 4 || phone && mode != 2)) b = Look.wall(m.widthPixels / 2, m.heightPixels / 2)
+            if (b == null && mode != 2) b = drawn(at) // brak internetu: własny rysunek
             val soft = if (b != null && prefs.frost) runCatching { Glass.soft(b, view.width.takeIf { it > 0 } ?: m.widthPixels, view.height.takeIf { it > 0 } ?: m.heightPixels) }.onFailure { Log.w("Launcher", "szkło: $it") }.getOrNull() else null
             ui.post { if (shown) { view.show(b, soft, animate); credit(text) }; plan() }
         }
     }
 
-    private fun decode(f: File): Bitmap? = runCatching {
+    private fun decode(f: File): Bitmap? = if (phone) fit(f) else runCatching {
         BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply {
             inPreferredConfig = if (low || Build.VERSION.SDK_INT < 26) Bitmap.Config.RGB_565 else Bitmap.Config.HARDWARE
         })
     }.getOrNull()
+
+    /** Telefon: od razu w rozmiarze ekranu i przycięte do środka, żeby duże zdjęcie nie zajmowało pamięci. */
+    @android.annotation.TargetApi(28)
+    private fun fit(f: File): Bitmap? = runCatching {
+        val m = c.resources.displayMetrics; val w = view.width.takeIf { it > 0 } ?: m.widthPixels; val h = view.height.takeIf { it > 0 } ?: m.heightPixels
+        android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(f)) { d, i, _ ->
+            val k = maxOf(w / i.size.width.toFloat(), h / i.size.height.toFloat()); val ww = maxOf(w, (i.size.width * k).toInt()); val hh = maxOf(h, (i.size.height * k).toInt())
+            d.setTargetSize(ww, hh); val x = (ww - w) / 2; val y = (hh - h) / 2; d.crop = android.graphics.Rect(x, y, x + w, y + h)
+        }
+    }.onFailure { Log.w("Launcher", "zdjęcie: $it") }.getOrNull()
 
     private fun read(): List<Photo> = runCatching {
         val a = JSONArray(index.readText())
@@ -100,16 +114,17 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
         val now = System.currentTimeMillis()
         val daily = now - prefs.dev.getLong("fresh", 0) > 86_400_000L
         if (have.size >= KEEP && !daily) return
+        if (phone && (c.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager).isActiveNetworkMetered) return // zdjęcia tylko przez Wi-Fi
         if (now - prefs.dev.getLong("tried", 0) in 0..600_000L && have.isNotEmpty()) return
         prefs.dev.edit().putLong("tried", now).apply()
         val names = Commons.CATEGORIES.flatMap { Commons.titles(get("${Commons.API}&list=categorymembers&cmtype=file&cmlimit=500&cmtitle=" + Uri.encode("Category:$it"))) }.distinct().shuffled().take(24)
         Log.i("Launcher", "tapety: ${names.size} propozycji")
         if (names.isEmpty()) return
-        val width = if (low) 1280 else 1920
+        val width = if (phone) 3840 else if (low) 1280 else 1920
         val had = have.map { it.file }.toSet()
-        val fresh = Commons.photos(get("${Commons.API}&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&iiurlwidth=$width&titles=" + Uri.encode(names.joinToString("|")))).filter { it.file !in had }
+        val fresh = Commons.photos(get("${Commons.API}&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&iiurlwidth=$width&titles=" + Uri.encode(names.joinToString("|"))), phone).filter { it.file !in had }
         Log.i("Launcher", "tapety: ${fresh.size} pasuje")
-        var need = if (have.size < KEEP) KEEP - have.size else 4
+        var need = if (have.size < KEEP) KEEP - have.size else if (phone) 2 else 4
         for (p in fresh) {
             if (need <= 0) break
             val t = File(dir, "nowe.tmp")
@@ -154,7 +169,6 @@ class Wallpapers(private val c: Context, private val prefs: Prefs, private val v
     }
 
     companion object {
-        private const val KEEP = 12
         private val SKIES = arrayOf(
             intArrayOf(0xFF10203F.toInt(), 0xFF2B4C86.toInt(), 0xFF5A4B8C.toInt(), 0xFFB9605A.toInt(), 0xFF14264A.toInt()),
             intArrayOf(0xFF2A1733.toInt(), 0xFFB4553C.toInt(), 0xFFF08A24.toInt(), 0xFF8C3B4A.toInt(), 0xFF25152F.toInt()),

@@ -1,3 +1,5 @@
+> **Ten program jest teraz częścią [Launcher by Paker](../README.md)**, jednego launchera na telefon, telewizor i do samochodu. Ta wersja tylko przenosi ustawienia.
+
 <!-- PAKER:START -->
 <p align="center"><a href="https://pakersoft.com/?app=car-launcher"><img src=".github/readme/baner-pl.png" width="100%" alt="Launcher do samochodu by Paker"></a></p>
 

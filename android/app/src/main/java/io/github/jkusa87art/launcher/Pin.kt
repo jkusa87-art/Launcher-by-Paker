@@ -1,7 +1,6 @@
 package io.github.jkusa87art.launcher
 
 import android.app.Dialog
-import android.graphics.Color
 import android.os.SystemClock
 import android.util.Base64
 import android.view.Gravity
@@ -33,7 +32,7 @@ object Pin {
     }
 
     /** Wykonuje czynność od razu, gdy PIN nie jest ustawiony, a w przeciwnym razie dopiero po podaniu PIN-u. */
-    fun guard(a: HomeActivity, then: () -> Unit) {
+    fun guard(a: Base, then: () -> Unit) {
         val saved = a.prefs.pin ?: return then()
         pad(a, a.getString(R.string.pin_enter)) { p ->
             val now = SystemClock.elapsedRealtime()
@@ -45,18 +44,18 @@ object Pin {
         }
     }
 
-    fun setNew(a: HomeActivity, done: () -> Unit) = pad(a, a.getString(R.string.pin_new)) { p ->
+    fun setNew(a: Base, done: () -> Unit) = pad(a, a.getString(R.string.pin_new)) { p ->
         pad(a, a.getString(R.string.pin_repeat)) { q -> if (p == q) { a.prefs.pin = make(p); done(); null } else a.getString(R.string.pin_wrong) }
         null
     }
 
     /** Klawiatura cyfr na pilota; przyciski z cyframi na pilocie też działają. check zwraca komunikat błędu albo null. */
-    private fun pad(a: HomeActivity, title: String, check: (String) -> String?) {
-        val dialog = Dialog(a, R.style.Box)
+    private fun pad(a: Base, title: String, check: (String) -> String?) {
+        val dialog = Dialog(a, if (Look.dark) R.style.Box else R.style.BoxLight)
         var typed = ""
         val d = a.resources.displayMetrics.density
         fun px(v: Int) = (v * d).toInt()
-        val head = TextView(a).apply { text = title; textSize = 18f; setTextColor(Color.WHITE); gravity = Gravity.CENTER }
+        val head = TextView(a).apply { text = title; textSize = 18f; setTextColor(Look.ink); gravity = Gravity.CENTER }
         val dots = TextView(a).apply { textSize = 26f; setTextColor(ORANGE); gravity = Gravity.CENTER; letterSpacing = .4f }
         fun paint() { dots.text = "●".repeat(typed.length) + "○".repeat(4 - typed.length) }
         fun digit(c: Char) {
@@ -70,7 +69,7 @@ object Pin {
         fun back() { typed = typed.dropLast(1); paint() }
         val grid = GridLayout(a).apply { columnCount = 3 }
         for (k in listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "✕", "0", "⌫")) grid.addView(Button(a).apply {
-            text = k; textSize = 18f; setTextColor(Color.WHITE); isAllCaps = false; minWidth = 0; minimumWidth = 0
+            text = k; textSize = 18f; setTextColor(Look.ink); isAllCaps = false; minWidth = 0; minimumWidth = 0
             if (k == "✕") contentDescription = a.getString(android.R.string.cancel)
             setOnClickListener { when (k) { "✕" -> dialog.dismiss(); "⌫" -> back(); else -> digit(k[0]) } }
             if (k == "5") tag = "start"

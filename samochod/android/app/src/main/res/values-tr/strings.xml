@@ -63,4 +63,9 @@
     <string name="pharmacy">Eczaneler</string>
     <string name="shops">Marketler</string>
     <string name="maps_row">Haritalar çubuğu: %1$s</string>
+    <string name="one_title">Telefon, TV ve araç için tek launcher</string>
+    <string name="one_text">Araç Launcher artık Launcher by Paker’ın bir parçası. Yüklensin mi? İkilileriniz ve ayarlarınız kendiliğinden taşınır.</string>
+    <string name="one_ready">Launcher by Paker zaten yüklü. Açıp ana ekran olarak ayarlayın.</string>
+    <string name="one_open">Aç</string>
+    <string name="one_later">Sonra</string>
 </resources>

@@ -63,4 +63,9 @@
     <string name="pharmacy">Apteki</string>
     <string name="shops">Sklepy spożywcze</string>
     <string name="maps_row">Pasek Map: %1$s</string>
+    <string name="one_title">Jeden launcher na telefon, telewizor i do auta</string>
+    <string name="one_text">Launcher do samochodu jest teraz częścią programu Launcher by Paker. Zainstalować go? Twoje zestawy i ustawienia przeniosą się same.</string>
+    <string name="one_ready">Launcher by Paker jest już zainstalowany. Otwórz go i ustaw jako ekran główny.</string>
+    <string name="one_open">Otwórz</string>
+    <string name="one_later">Później</string>
 </resources>

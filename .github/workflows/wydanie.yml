@@ -63,6 +63,6 @@ jobs:
           git clone -q --depth 1 -b podpisane-auto-launcher "$u" auto; [ "$(cat auto/commit.txt)" = "$GITHUB_SHA" ] || { echo "::error::launcher do samochodu: podpisany jest inny commit"; exit 1; }
           [ "$(cert auto/Car-Launcher-Android.apk)" = "$(cert radio.apk)" ]; "$bt/aapt2" dump badging auto/Car-Launcher-Android.apk | grep "^package: name='io.github.jkusa87art.carlauncher'.*versionName='$v'"
           mkdir out; cp podpisane/Launcher-Android.apk auto/Car-Launcher-Android.apk out/; cd out; sha256sum * > ../SHA256SUMS.txt
-          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Launcher na telewizor i do samochodu $v (wersja testowa)" --notes-file ../ZMIANY.md * ../SHA256SUMS.txt
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Launcher by Paker $v (wersja testowa)" --notes-file ../ZMIANY.md * ../SHA256SUMS.txt
           gh release download "$tag" -D ../check && (cd ../check && sha256sum -c SHA256SUMS.txt)
           gh release edit "$tag" --draft=false --latest

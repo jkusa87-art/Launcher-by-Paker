@@ -63,4 +63,9 @@
     <string name="pharmacy">Apotheken</string>
     <string name="shops">Supermarkten</string>
     <string name="maps_row">Maps-balk: %1$s</string>
+    <string name="one_title">Eén launcher voor telefoon, tv en auto</string>
+    <string name="one_text">De Auto-launcher is nu onderdeel van Launcher by Paker. Nu installeren? Uw paren en instellingen worden vanzelf overgezet.</string>
+    <string name="one_ready">Launcher by Paker is al geïnstalleerd. Open hem en stel hem in als startscherm.</string>
+    <string name="one_open">Openen</string>
+    <string name="one_later">Later</string>
 </resources>

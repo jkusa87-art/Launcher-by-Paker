@@ -28,8 +28,21 @@ class Prefs(c: Context) {
     val locked: Set<String> get() = if (pin == null) emptySet() else set("locked")
     fun lock(key: String, on: Boolean) = sp.edit().putStringSet("locked", if (on) set("locked") + key else set("locked") - key).apply()
 
-    /** 0 zdjęcia z internetu, 1 rysunki Paker, 2 ciemne tło, 3 własne zdjęcia */
-    var wall: Int get() = sp.getInt("wall", 0); set(v) = sp.edit().putInt("wall", v).apply()
+    /** motyw i kolor wspólne z Menu Start by Paker; kolor działa w motywie klasycznym */
+    var skin: Int get() = sp.getInt("skin", 0).coerceIn(0, 5); set(v) = sp.edit().putInt("skin", v).apply()
+    var color: Int get() = sp.getInt("color", 0).coerceIn(0, 4); set(v) = sp.edit().putInt("color", v).apply()
+    /** tylko telefon: 0 jak w systemie, 1 jasny, 2 ciemny */
+    var mode: Int get() = sp.getInt("mode", 0); set(v) = sp.edit().putInt("mode", v).apply()
+    /** ekran główny telefonu i pasek na dole, zapis z phone.Layout */
+    var home: String? get() = sp.getString("home", null); set(v) = sp.edit().putString("home", v).apply()
+    var dock: String? get() = sp.getString("dock", null); set(v) = sp.edit().putString("dock", v).apply()
+    /** widżety tego telefonu, od góry: „numer;wysokość w dp” */
+    var widgets: List<Pair<Int, Int>>
+        get() = dev.getString("widgets", "")!!.lines().mapNotNull { l -> l.split(';').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 }?.let { it[0] to it[1] } }
+        set(v) = dev.edit().putString("widgets", v.joinToString("\n") { "${it.first};${it.second}" }).apply()
+
+    /** 0 zdjęcia z internetu, 1 rysunki Paker, 2 ciemne tło, 3 własne zdjęcia, 4 tapeta motywu. W aucie domyślnie 4, żeby nie zużywać internetu. */
+    var wall: Int get() = sp.getInt("wall", if (Device.kind(app) == Kind.CAR) 4 else 0); set(v) = sp.edit().putInt("wall", v).apply()
     var minutes: Int get() = sp.getInt("minutes", 15); set(v) = sp.edit().putInt("minutes", v).apply()
     /** szerokość kafelka w dp */
     var tile: Int get() = sp.getInt("tile", 144); set(v) = sp.edit().putInt("tile", v).apply()
@@ -77,10 +90,10 @@ class Prefs(c: Context) {
 
 /** Plik kopii ustawień: tylko znane pola i typy, bez PIN-u. Testy w CopyTest. */
 object Copy {
-    private val INTS = mapOf("wall" to 0..3, "minutes" to 1..1440, "tile" to 100..220, "glass" to 0..100, "idle" to 0..60)
+    private val INTS = mapOf("wall" to 0..4, "skin" to 0..5, "color" to 0..4, "mode" to 0..2, "minutes" to 1..1440, "tile" to 100..220, "glass" to 0..100, "idle" to 0..60)
     private val BOOLS = setOf("next", "frost", "icons", "hello")
     private val SETS = setOf("hidden", "locked")
-    private val TEXTS = setOf("auto", "autoName", "lang", "place", "placeName")
+    private val TEXTS = setOf("home", "dock", "auto", "autoName", "lang", "place", "placeName")
     private val PREFIX = listOf("order.", "row.", "name.", "label.")
 
     fun mine(k: String) = k in INTS || k in BOOLS || k in SETS || k in TEXTS || PREFIX.any { k.startsWith(it) }

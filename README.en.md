@@ -1,36 +1,33 @@
 <!-- PAKER:START -->
-<p align="center"><a href="https://pakersoft.com/"><img src=".github/readme/baner-en.png" width="100%" alt="TV Launcher by Paker – a light home screen for your TV (test version)"></a></p>
+<p align="center"><a href="https://pakersoft.com/?app=launcher"><img src=".github/readme/baner-en.png" width="100%" alt="Launcher by Paker – a home screen for your phone, TV and car (test version)"></a></p>
 
 <p align="center"><a href="README.md">🇵🇱 Polski</a> &nbsp;|&nbsp; <b>🇬🇧 English</b></p>
 
 <p align="center">
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/Launcher-by-Paker?label=download&style=for-the-badge&color=f08a24" alt="Latest version"></a>
   <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/Launcher-by-Paker/total?label=downloads&style=for-the-badge" alt="Downloads"></a>
-  <img src="https://img.shields.io/badge/platform-Android%20TV%20%7C%20Google%20TV-blue?style=for-the-badge" alt="Android TV | Google TV">
+  <img src="https://img.shields.io/badge/platform-Android-blue?style=for-the-badge" alt="Android">
   <a href="https://pakersoft.com/pomoc/?app=launcher&lang=en"><img src="https://img.shields.io/badge/guide-how%20it%20works-7c3aed?style=for-the-badge" alt="Guide: how it works"></a>
-  <a href="https://pakersoft.com/"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
+  <a href="https://pakersoft.com/?app=launcher"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
-# TV Launcher by Paker
+# Launcher by Paker
 
-**A light home screen, for TVs and TV boxes only (test version).**
+**A home screen for your phone, TV and car (test version).**
 
-> **Do not install it on a phone or tablet.** It is made for a remote and a big screen.
-
-A home screen for Android TV and Google TV sets and boxes: HDMI inputs at the top, then apps for watching, tools and settings, with changing landscape photos showing through frosted glass tiles. Free, no account needed. The file is about 200 KB.
-
-<p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Home screen in Polish: HDMI inputs, watching, tools, settings"></p>
-<p align="center"><sub>Wallpaper: Isiwal, CC BY-SA 4.0, Wikimedia Commons. The HDMI inputs shown are examples.</sub></p>
+One program that recognises a phone, a TV and a car radio by itself. On the phone it has a Start menu like in Windows, folders, widgets and search. On the TV: HDMI inputs and apps for the remote, in the car: two apps side by side. Six themes shared with Start Menu by Paker.
 
 ## 📥 Download
 
+Always the latest version. Free, no account needed.
+
 | System | File |
 |---|---|
-| **Android TV / Google TV** (Android 6 or newer) | [`Launcher-Android.apk`](https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest/download/Launcher-Android.apk) |
+| **Android: phone, tablet, TV, car radio** | [`Launcher-Android.apk`](https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest/download/Launcher-Android.apk) |
 
-The checksum is in `SHA256SUMS.txt` next to the release.
+Android (Google Play Protect) may also show a warning, because this file does not come from the Google Play store. If the message clearly says it is a virus, do not install the program and write to us. **[Got a warning or a problem? Look here](https://pakersoft.com/ostrzezenie/?lang=en)**.
 
-Android (Google Play Protect) may show a warning, because this file does not come from the Google Play store. If the message clearly says it is a virus, do not install the program and write to us. **[Got a warning or a problem? Look here](https://pakersoft.com/ostrzezenie/?lang=en)**.
+Install and update every program with one click in **[Paker App Manager](https://github.com/jkusa87-art/Paker-Menedzer)**.
 
 ## 🎬 How it works
 
@@ -46,7 +43,7 @@ Short animated step-by-step guides to watch or read: **[see them all](https://pa
 
 ## 💬 Feedback and ideas
 
-Tell us which TV you use and what does not work: **[message](https://pakersoft.com/feedback/index.html#app=launcher&lang=en)** or pakersoft@gmail.com.
+Something not working or missing? **[Write or record a voice message](https://pakersoft.com/feedback/index.html#app=launcher&lang=en)**, or email pakersoft@gmail.com.
 
 [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [License](LICENSE.txt) · [Components](NOTICE.md)
 
@@ -72,19 +69,46 @@ Tell us which TV you use and what does not work: **[message](https://pakersoft.c
 
 <!-- PAKER:KONIEC -->
 
-> Have an Android car radio? See **[Car Launcher by Paker](samochod/README.en.md)**, in the same release.
-
-
 ---
 
-## Home button
+## One launcher, three screens
+
+<p align="center"><img src=".github/readme/ekran.jpg" width="100%" alt="Phone, Start menu, TV and car"></p>
+<p align="center"><sub>Wallpapers: Rbrechko, CC BY-SA 4.0, and Ximonic (Simo Räsänen), CC BY-SA 3.0, Wikimedia Commons.</sub></p>
+
+The program recognises the device by itself. If it gets it wrong, change it in the launcher settings under **This device is**.
+
+| Device | What you get |
+|---|---|
+| **Phone and tablet** (Android 9 or newer) | a day card with clock and weather, folders, widgets, a bottom island with the Start mark and a Start menu laid out like in Windows |
+| **TV and TV box** (Android 6 or newer) | HDMI inputs, rows of tiles for the remote, starting an app when the TV turns on |
+| **Car radio** (Android 9, split screen from 12L) | two apps side by side with one tap, a Maps bar, start with the car |
+
+The colours and six themes are shared with **Start Menu and Taskbar by Paker** on Windows and with pakersoft.com.
+
+## Phone
+
+- The **Start mark** at the bottom, or a swipe up, opens the menu: all apps on the left, shortcuts on the right, search for apps, contacts and the web at the bottom.
+- **Hold an icon** for its menu, or drag it: onto the edge of another icon to reorder, onto the middle to make a folder, to the bottom to pin it to the island.
+- **Hold an empty place** to add a widget or change the wallpaper. Hold a widget to resize, move or remove it.
+- **Notification dots** show how many notifications an app has. The launcher only counts them and does not read them.
+- **Light, dark or system** mode.
+- Landscape photos are downloaded only over Wi-Fi.
+
+## Car
+
+Have the separate *Car Launcher by Paker*? It will offer this program and hand over your pairs and settings. You can uninstall it afterwards.
+
+## TV
+
+### Home button
 
 On first start the launcher asks how the Home button should work:
 
 1. **Set as default**: the simplest way, but many TVs do not allow it.
-2. **Accessibility**: turn on *TV Launcher by Paker* there. The service reacts only to the Home button and to the TV's own home screen opening. It does not read the screen, store or send anything.
+2. **Accessibility**: turn on *Launcher by Paker* there. The service reacts only to the Home button and to the TV's own home screen opening. It does not read the screen, store or send anything.
 
-From Android 13 the system may block this setting for apps from outside the store. Go to *Settings → Apps → TV Launcher by Paker* and allow restricted settings, or, if the TV lacks that option, use a computer with ADB (this replaces the list of enabled accessibility services):
+From Android 13 the system may block this setting for apps from outside the store. Go to *Settings → Apps → Launcher by Paker* and allow restricted settings, or, if the TV lacks that option, use a computer with ADB (this replaces the list of enabled accessibility services):
 
 ```
 adb shell settings put secure enabled_accessibility_services io.github.jkusa87art.launcher/io.github.jkusa87art.launcher.HomeKey

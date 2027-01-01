@@ -16,6 +16,9 @@ object Photos {
     val permission: String get() = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE
     fun allowed(c: Context) = c.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
+    /** Telefon: zdjęcia wybrane w oknie Androida, skopiowane do programu. */
+    fun own(c: Context): List<java.io.File> = java.io.File(c.filesDir, "own").listFiles()?.sortedBy { it.name }.orEmpty()
+
     fun list(c: Context): List<Uri> {
         if (!allowed(c)) return emptyList()
         val base = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
