@@ -177,7 +177,7 @@ class CarActivity : Base() {
         }, box(MATCH_PARENT, u(92)))
         side.addView(LinearLayout(this).apply {
             gravity = Gravity.CENTER; background = plate(plateColor(0x90), 18)
-            addView(ImageView(this@HomeActivity).apply { setImageResource(R.drawable.i_gear); imageTintList = ColorStateList.valueOf(Color.WHITE) }, box(u(26), u(26), end = 10))
+            addView(ImageView(this@CarActivity).apply { setImageResource(R.drawable.i_gear); imageTintList = ColorStateList.valueOf(Color.WHITE) }, box(u(26), u(26), end = 10))
             addView(text(getString(R.string.c_settings), 19))
             setOnClickListener { settings() }
         }, box(MATCH_PARENT, u(60), top = 12))
@@ -283,7 +283,7 @@ class CarActivity : Base() {
 
     private fun strip(fill: (LinearLayout) -> Unit) = HorizontalScrollView(this).apply {
         isHorizontalScrollBarEnabled = false; isFillViewport = true
-        addView(LinearLayout(this@HomeActivity).also(fill), FrameLayout.LayoutParams(WRAP_CONTENT, MATCH_PARENT))
+        addView(LinearLayout(this@CarActivity).also(fill), FrameLayout.LayoutParams(WRAP_CONTENT, MATCH_PARENT))
     }
 
     private fun pairTile(p: Pair2, a: Prog, b: Prog) = LinearLayout(this).apply {
