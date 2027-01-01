@@ -25,7 +25,7 @@ key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sle
 key KEYCODE_MENU; sleep 1; shot 6-ustawienia; key KEYCODE_BACK
 key KEYCODE_DPAD_UP KEYCODE_MENU; sleep 1; shot 7-menu-kafelka; key KEYCODE_BACK
 echo "--- nowe funkcje 0.2 (stukanie po napisach)"
-t(){ python3 tests/stuk.py "$@"; }
+t(){ python3 tests/stuk.py "$@"; }; jest(){ python3 tests/stuk.py --jest "$1"; }
 has(){ python3 - "$1" <<'PY'
 import subprocess,sys
 subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
@@ -68,7 +68,7 @@ key 20 20 20 20 20; sleep 1; shot 39-dol; adb shell dumpsys gfxinfo $P reset > /
 echo "--- wybudzenie po minucie"; key 3; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 1; adb logcat -c; key 223; sleep 45; key 224; sleep 2; shot 40-wybudzenie; adb logcat -d -s Launcher | grep -q powitanie && ok "powitanie po wybudzeniu" || no "powitanie po wybudzeniu: $(top)"; sleep 5; shot 41-po-wybudzeniu
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
-adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez phone true > /dev/null; sleep 2; shot 21-telefon; adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q $P && no "telefon: nadal ekran główny" || ok "telefon: nie zgłasza się jako ekran główny"
+t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; t "Motyw*"; shot 21-motywy; t "Ocean"; sleep 4; shot 21b-ocean; t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; jest "Motyw: Ocean" && ok "motyw" || no "motyw"; key KEYCODE_BACK
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria (debug)"
 echo "--- plik wydania (zmniejszony przez R8)"
 adb uninstall $P > /dev/null

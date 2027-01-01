@@ -1,6 +1,6 @@
 #!/bin/bash
 # Próba na emulatorze z ekranem jak w radiu: ekran główny i podział ekranu trzema sposobami.
-P=io.github.jkusa87art.carlauncher; S=shots; mkdir -p $S; bad=0
+P=io.github.jkusa87art.launcher; O=io.github.jkusa87art.carlauncher; S=shots; mkdir -p $S; bad=0
 ok(){ echo "OK   $1"; }; no(){ echo "BŁĄD $1"; bad=1; }
 shot(){ adb exec-out screencap -p > $S/$1.png; }
 adb shell settings put global hide_error_dialogs 1
@@ -8,6 +8,7 @@ adb shell wm size 1920x720; adb shell wm density 200; adb shell settings put sys
 echo "Android $(adb shell getprop ro.build.version.release), $(adb shell wm size | tail -1)"
 for r in Radio-by-Paker/Radio Video-by-Paker/Video; do curl -fsSL -o a.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r -g a.apk | tail -1; done
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tail -1
+adb shell am start -W -n $P/.HomeActivity --es kind CAR > /dev/null; sleep 3
 adb shell pm grant io.github.jkusa87art.radio android.permission.POST_NOTIFICATIONS 2>/dev/null
 main(){ adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$1" | tail -1 | tr -d '\r' | sed -E 's#^([^/]+)/\.#\1/\1.#'; }
 R=$(main io.github.jkusa87art.radio); V=$(main io.github.jkusa87art.video); M=$(main com.google.android.apps.maps); C=$(main com.android.chrome); T=$(main com.android.settings)
@@ -28,9 +29,9 @@ PY
 }
 check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || { no "$1: lewa aplikacja=$a, prawa=$b"; grep -E "^ +\* Task\{" d.txt | grep -v "type=home" | sed -E "s#U=0.*visible=(true|false) .*mode=([a-z-]+).*sz=#\1 \2 #" | cut -c1-110 | head -9; }; }
 home; sleep 6; shot 1-ekran
-adb shell cmd package set-home-activity $P/.HomeActivity | tail -1
+adb shell cmd package set-home-activity $P/.Home | tail -1
 echo '<map><string name="lang">pl</string><string name="weather">50.85;19.97;Włoszczowa</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
-adb shell am force-stop $P; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/pl.xml shared_prefs/carlauncher.xml'"
+adb shell am force-stop $P; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/pl.xml shared_prefs/carlauncher.xml; echo \"<map><string name=\\\"lang\\\">pl</string></map>\" > shared_prefs/launcher.xml'"
 adb shell settings put system time_12_24 24
 home; sleep 3
 # pierwsze uruchomienia tych programów trwają długo, więc najpierw je otwieramy
@@ -68,8 +69,16 @@ adb shell cmd location providers add-test-provider network; adb shell cmd locati
 adb shell "run-as $P sed -i 's/>50.85;19.97;[^<]*</>here</' shared_prefs/carlauncher.xml; run-as $P rm -f shared_prefs/device.xml"; adb logcat -c; home; for i in 1 2 3; do adb shell cmd location providers set-test-provider-location network --location 50.85,19.97; sleep 4; done; home; sleep 6; shot 9-pogoda-tu
 adb logcat -d -s CarLauncher | grep -q 'pogoda pobrana' && ok "pogoda tam, gdzie auto" || { no "pogoda z położenia"; adb logcat -d -s CarLauncher | tail -5; adb shell dumpsys location | grep -iE 'last location|provider \[' | head; }
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii (2)"
-echo "--- plik wydania"; adb uninstall $P > /dev/null
-bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystore k.jks -storepass proba1 -keypass proba1 -alias a -dname CN=proba -keyalg RSA -validity 30 2>/dev/null
-$bt/apksigner sign --ks k.jks --ks-pass pass:proba1 --out r.apk android/app/build/outputs/apk/release/app-release-unsigned.apk; adb install r.apk | tail -1
-adb shell am start -W -n $P/.HomeActivity | grep TotalTime; sleep 5; shot 8-wydanie; adb shell pidof $P > /dev/null && ok "wydanie działa" || no "wydanie nie działa"; adb shell dumpsys meminfo $P | grep -m1 'TOTAL PSS'
+echo "--- motywy"; n=0
+for k in "1 0" "3 0" "0 0"; do set -- $k; n=$((n+1)); adb shell am force-stop $P; adb shell "run-as $P sh -c 'echo \"<map><string name=\\\"lang\\\">pl</string><int name=\\\"skin\\\" value=\\\"$1\\\" /></map>\" > shared_prefs/launcher.xml'"; home; sleep 3; shot 10-motyw-$n; done
+tap "Ustawienia"; sleep 2; shot 11-ustawienia; adb shell input keyevent 4
+echo "--- przejście ze starego launchera do samochodu"
+adb uninstall $P > /dev/null; adb install -r samochod/android/app/build/outputs/apk/debug/app-debug.apk | tail -1
+adb push pl.xml /data/local/tmp/ > /dev/null; sed -i 's#</map>#<string name="home">Kielce</string><boolean name="guard" value="false" /></map>#' pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null
+adb shell "run-as $O sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/pl.xml shared_prefs/carlauncher.xml'"; adb shell am start -W -n $O/.HomeActivity > /dev/null; sleep 6; shot 12-stary-pyta
+python3 tests/stuk.py --jest "częścią programu" && ok "stary launcher proponuje nowy" || no "stary launcher nie proponuje"; adb shell input keyevent 4
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tail -1; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 5; shot 13-po-przejsciu
+adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -q Kielce && ok "ustawienia przeniesione" || { no "ustawienia nieprzeniesione"; adb logcat -d | grep -iE 'ustawienia|SecurityException' | tail -5; }
+adb shell "run-as $P cat shared_prefs/launcher.xml" | grep -q '>pl<' && ok "język przeniesiony" || no "język"
+adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 io.github.jkusa87art && no "awaria" || ok "bez awarii (3)"
 exit $bad

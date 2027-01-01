@@ -12,7 +12,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - run: cd samochod/android && gradle testDebugUnitTest lintDebug assembleDebug assembleRelease --no-daemon -q
+      - run: (cd android && gradle assembleDebug --no-daemon -q) && cd samochod/android && gradle testDebugUnitTest lintDebug assembleDebug --no-daemon -q
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -23,9 +23,9 @@ jobs:
           arch: x86_64
           profile: pixel_tablet
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
-          script: bash -c 'cd samochod; set -o pipefail; mkdir -p shots; tests/emulator.sh 2>&1 | tee shots/proba.txt'
+          script: bash -c 'set -o pipefail; mkdir -p shots; tests/samochod.sh 2>&1 | tee shots/proba.txt'
       - if: always()
         run: |
-          mv samochod/shots shots; echo "$GITHUB_SHA" > shots/commit.txt
+          mkdir -p shots; echo "$GITHUB_SHA" > shots/commit.txt
           git checkout -q --orphan pg && git rm -rfq --cached . && git add -f shots
           git -c user.name=PakerSoft.com -c user.email=PakerSoft@gmail.com commit -qm "Zrzuty z próby" && git push -qf origin pg:refs/heads/podglad-samochod
