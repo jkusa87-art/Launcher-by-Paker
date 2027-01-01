@@ -42,7 +42,10 @@ object Strip : DisplayManager.DisplayListener {
     private var home = 0
     /** Launcher na ekranie. true: trzeba odświeżyć pasek, bo otwarta była inna zakładka. */
     fun enter(): Boolean { home++; hide(); return (Tabs.now != 0).also { Tabs.now = 0 } }
-    fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1; show(a.applicationContext) }
+    fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1
+        k = Tabs.unit(a); base = Point().also { @Suppress("DEPRECATION") a.windowManager.defaultDisplay.getRealSize(it) }; turn = rotation(a)
+        show(a.applicationContext)
+    }
 
     private fun show(app: Context) {
         val x = Prefs(app).lang?.let { l -> app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale(l)) }) } ?: app
@@ -52,8 +55,12 @@ object Strip : DisplayManager.DisplayListener {
     fun hide() { val x = c ?: return; c = null; screens(x).unregisterDisplayListener(this); ui.removeCallbacksAndMessages(null); drop() }
 
     private fun screens(x: Context) = x.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
-    /** Prawdziwy rozmiar ekranu po obrocie: program w tle dostaje w zasobach stary. */
-    private fun size(x: Context) = Point().also { @Suppress("DEPRECATION") screens(x).getDisplay(Display.DEFAULT_DISPLAY)?.getRealSize(it) }
+    /** Miara i rozmiar ekranu z widocznego launchera: program w tle dostaje nieaktualne, a po obrocie wie tylko, w którą stronę. */
+    private var k = 1f
+    private var base = Point()
+    private var turn = 0
+    private fun rotation(x: Context) = screens(x).getDisplay(Display.DEFAULT_DISPLAY)?.rotation ?: 0
+    private fun size(x: Context) = if ((rotation(x) - turn) % 2 == 0) base else Point(base.y, base.x)
     private var last = Point()
     private fun wm(x: Context) = x.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private fun drop() { val x = c ?: Device.app; for (v in listOfNotNull(grip, bar)) runCatching { wm(x).removeViewImmediate(v) }; grip = null; bar = null }
@@ -66,7 +73,7 @@ object Strip : DisplayManager.DisplayListener {
     @SuppressLint("ClickableViewAccessibility")
     private fun hold() {
         val x = c ?: return; drop()
-        val k = Tabs.unit(x); last = size(x); val up = last.x > last.y
+        last = size(x); val up = last.x > last.y
         val long = (96 * k).toInt(); val thin = (16 * k).toInt(); val space = (if (up) last.y else last.x) - long
         val sp = Prefs(x).dev; val key = if (up) "gripY" else "gripX"; var part = sp.getFloat(key, if (up) .8f else .5f)
         val color = Tabs.list(x).getOrNull(Tabs.now - 1)?.let { Tab.TINTS[it.tint] } ?: Look.accent
@@ -97,11 +104,11 @@ object Strip : DisplayManager.DisplayListener {
     @SuppressLint("ClickableViewAccessibility")
     private fun open() {
         val x = c ?: return; drop()
-        val k = Tabs.unit(x); val up = size(x).let { it.x > it.y }; val m = (8 * k).toInt()
+        val up = size(x).let { it.x > it.y }; val m = (8 * k).toInt()
         val back = Runnable { hold() }
         val v = FrameLayout(x).apply {
             background = GradientDrawable().apply { setColor(Look.alpha(Look.back, 0xF0)); cornerRadius = 20 * k; setStroke(maxOf(1, k.toInt()), 0x40808080) }; setPadding(m, m, m, m)
-            addView(Tabs.bar(x, up, pick = { n -> if (n != Tabs.now) { Log.i("CarLauncher", "pasek: $n"); Tabs.open(x, n) }; if (c != null) hold() }), FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            addView(Tabs.bar(x, up, k, pick = { n -> if (n != Tabs.now) { Log.i("CarLauncher", "pasek: $n"); Tabs.open(x, n) }; if (c != null) hold() }), FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
             setOnTouchListener { _, e -> if (e.actionMasked == MotionEvent.ACTION_OUTSIDE) { ui.removeCallbacks(back); ui.post(back) }; false }
         }
         if (put(x, v, WRAP_CONTENT, WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, if (up) Gravity.LEFT or Gravity.CENTER_VERTICAL else Gravity.TOP or Gravity.CENTER_HORIZONTAL) { if (up) it.x = m / 2 else it.y = m / 2 }) bar = v

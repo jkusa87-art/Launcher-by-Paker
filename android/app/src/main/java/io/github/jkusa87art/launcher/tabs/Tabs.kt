@@ -135,8 +135,8 @@ object Tabs {
     }
 
     /** Pasek zakładek: w pionie ekranu rząd u góry, w poziomie kolumna po lewej. */
-    fun bar(c: Context, upright: Boolean, pick: (Int) -> Unit, hold: ((Int) -> Unit)? = null, add: (() -> Unit)? = null): View {
-        val k = unit(c); fun u(n: Int) = (n * k).toInt()
+    fun bar(c: Context, upright: Boolean, k: Float = unit(c), pick: (Int) -> Unit, hold: ((Int) -> Unit)? = null, add: (() -> Unit)? = null): View {
+        fun u(n: Int) = (n * k).toInt()
         val tabs = list(c)
         val box = LinearLayout(c).apply { orientation = if (upright) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL }
         fun cell(color: Int, ink: Int, label: String?, about: String, icons: List<Drawable>, here: Boolean) = LinearLayout(c).apply {
