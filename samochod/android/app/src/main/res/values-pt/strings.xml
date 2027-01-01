@@ -63,4 +63,9 @@
     <string name="pharmacy">Farmácias</string>
     <string name="shops">Supermercados</string>
     <string name="maps_row">Barra do Maps: %1$s</string>
+    <string name="one_title">Um launcher para celular, TV e carro</string>
+    <string name="one_text">O Launcher para carro agora faz parte do Launcher by Paker. Instalar? Seus pares e ajustes serão transferidos sozinhos.</string>
+    <string name="one_ready">O Launcher by Paker já está instalado. Abra-o e defina-o como tela inicial.</string>
+    <string name="one_open">Abrir</string>
+    <string name="one_later">Mais tarde</string>
 </resources>

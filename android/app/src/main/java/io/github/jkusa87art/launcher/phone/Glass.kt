@@ -23,6 +23,7 @@ import io.github.jkusa87art.launcher.R
 import io.github.jkusa87art.launcher.WallView
 
 /** Matowe szkło pod widokiem: rozmyty fragment tapety z miejsca, w którym widok stoi, i kolor motywu. */
+@android.annotation.TargetApi(28)
 class Frost(private val wall: WallView, private val host: View, private val r: Float, private val tint: Int) : Drawable() {
     private val at = IntArray(2); private val base = IntArray(2)
     private val path = Path(); private val box = RectF()
@@ -41,10 +42,12 @@ class Frost(private val wall: WallView, private val host: View, private val r: F
 }
 
 /** Tło z efektem dotknięcia. */
+@android.annotation.TargetApi(28)
 fun touch(back: Drawable?, r: Float): RippleDrawable = RippleDrawable(ColorStateList.valueOf(if (Look.dark) 0x40FFFFFF else 0x24000000), back, GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = r })
 fun plate(color: Int, r: Float, line: Int = 0, width: Int = 0) = GradientDrawable().apply { setColor(color); cornerRadius = r; if (width > 0) setStroke(width, line) }
 
 /** Znak Start: trzy kwadraty w kolorze wyróżnienia i jeden w kolorze tekstu, jak na pasku zadań w Windows. */
+@android.annotation.TargetApi(28)
 class StartMark : Drawable() {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     override fun draw(c: Canvas) {
@@ -57,6 +60,7 @@ class StartMark : Drawable() {
 }
 
 /** Równa siatka o stałej liczbie kolumn. */
+@android.annotation.TargetApi(28)
 class Grid(c: Context, private val cols: Int, private val gap: Int, private val ratio: Float) : ViewGroup(c) {
     override fun onMeasure(ws: Int, hs: Int) {
         val w = MeasureSpec.getSize(ws); val cw = (w - gap * (cols - 1)) / cols; val ch = (cw * ratio).toInt()
@@ -70,6 +74,7 @@ class Grid(c: Context, private val cols: Int, private val gap: Int, private val 
 }
 
 /** Aplikacja albo folder na ekranie głównym i na dolnym pasku, rysowane jednym widokiem. */
+@android.annotation.TargetApi(28)
 @SuppressLint("ViewConstructor")
 class Ico(c: Context, val cell: Cell, val title: String, private val pics: List<Bitmap>, private val label: Boolean) : View(c) {
     private val d = resources.displayMetrics.density

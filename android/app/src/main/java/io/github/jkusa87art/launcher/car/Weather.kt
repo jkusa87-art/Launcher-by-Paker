@@ -22,6 +22,7 @@ import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.roundToInt
 
+@android.annotation.TargetApi(28)
 object Net {
     /** head dostaje połączenie z nagłówkami odpowiedzi. */
     fun get(u: String, head: (HttpURLConnection) -> Unit = {}): String {
@@ -33,12 +34,16 @@ object Net {
     }
 }
 
+@android.annotation.TargetApi(28)
 class Place(val name: String, val about: String, val lat: Double, val lon: Double)
+@android.annotation.TargetApi(28)
 class Day(val at: Long, val low: Double, val high: Double, val code: String)
 /** Pogoda teraz i najbliższe dni; pierwszy dzień to dzisiaj. */
+@android.annotation.TargetApi(28)
 class Forecast(val temp: Double, val code: String, val days: List<Day>)
 
 /** Odpowiedzi serwisów; testy w WeatherTest. */
+@android.annotation.TargetApi(28)
 object Sky {
     fun read(json: String, at: Long, zone: TimeZone = TimeZone.getDefault()): Forecast? = runCatching {
         val t = JSONObject(json).getJSONObject("properties").getJSONArray("timeseries")
@@ -88,6 +93,7 @@ object Sky {
 }
 
 /** Pogoda pod zegarem: tam, gdzie jest auto, albo dla wpisanego miasta. Pobierana tylko, gdy ekran główny jest widoczny. */
+@android.annotation.TargetApi(28)
 class Weather(private val c: Context, private val prefs: Prefs, private val show: () -> Unit) {
     private val ui = Handler(Looper.getMainLooper())
     @Volatile private var busy = false

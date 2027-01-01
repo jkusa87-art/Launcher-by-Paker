@@ -83,11 +83,15 @@ import kotlin.math.abs
 import io.github.jkusa87art.launcher.car.Prefs as SkyPrefs
 
 /** Aplikacja z listy Androida. fold: nazwa do szukania. */
+@android.annotation.TargetApi(28)
 class Prog(val key: String, val title: String, val icon: Bitmap) { val pkg get() = key.substringBefore('/'); val fold = Find.fold(title) }
+@android.annotation.TargetApi(28)
 private class Person(val name: String, val id: Long, val look: String, val phone: Boolean)
+@android.annotation.TargetApi(28)
 private class Drag(val from: Pos, val view: Ico)
 
 /** Ekran główny na telefon i tablet: karta dnia, widżety, ulubione, dolna wyspa ze znakiem Start i menu Start w układzie z Windows. */
+@android.annotation.TargetApi(28)
 class PhoneActivity : Base() {
     private lateinit var sky: SkyPrefs
     private lateinit var weather: Weather

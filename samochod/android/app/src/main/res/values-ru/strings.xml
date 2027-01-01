@@ -63,4 +63,9 @@
     <string name="pharmacy">Аптеки</string>
     <string name="shops">Супермаркеты</string>
     <string name="maps_row">Панель Карт: %1$s</string>
+    <string name="one_title">Один лаунчер для телефона, ТВ и авто</string>
+    <string name="one_text">Лаунчер для авто теперь часть Launcher by Paker. Установить его? Пары и настройки перенесутся сами.</string>
+    <string name="one_ready">Launcher by Paker уже установлен. Откройте его и сделайте главным экраном.</string>
+    <string name="one_open">Открыть</string>
+    <string name="one_later">Позже</string>
 </resources>

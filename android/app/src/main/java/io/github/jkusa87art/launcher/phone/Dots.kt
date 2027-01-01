@@ -9,6 +9,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 
 /** Kropki powiadomień: tylko liczba powiadomień każdej aplikacji. Treści nie czyta, niczego nie zapisuje ani nie wysyła. */
+@android.annotation.TargetApi(28)
 class Dots : NotificationListenerService() {
     override fun onListenerConnected() = count()
     override fun onListenerDisconnected() { now = emptyMap(); changed?.invoke() }

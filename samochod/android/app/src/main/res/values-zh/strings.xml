@@ -63,4 +63,9 @@
     <string name="pharmacy">药店</string>
     <string name="shops">超市</string>
     <string name="maps_row">地图栏：%1$s</string>
+    <string name="one_title">手机、电视和汽车共用一个桌面</string>
+    <string name="one_text">车载桌面现已并入 Launcher by Paker。要安装吗？您的组合和设置会自动迁移。</string>
+    <string name="one_ready">Launcher by Paker 已安装。请打开并设为主屏幕。</string>
+    <string name="one_open">打开</string>
+    <string name="one_later">以后</string>
 </resources>

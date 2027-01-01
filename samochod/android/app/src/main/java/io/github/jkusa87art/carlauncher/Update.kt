@@ -34,47 +34,29 @@ object Versions {
 class Update(private val a: HomeActivity) {
     private val dev = a.prefs.dev
     private val work = Executors.newSingleThreadExecutor()
-    private var found: String? = null
     private var box: AlertDialog? = null
     private var busy = false
 
     fun close() { box?.dismiss(); work.shutdown() }
 
-    /** Wołane co minutę i przy każdym pokazaniu ekranu: sprawdza po uruchomieniu, a potem co 6 godzin. */
+    private var asked = false
+
+    /** Osobny program do samochodu nie będzie dalej rozwijany: proponuje wspólny launcher, a gdy ten już jest, otwiera go. Najwyżej raz na uruchomienie i raz na dobę. */
     fun tick() {
-        if (busy) return
-        if (found != null) return show()
+        if (busy || asked || box != null || a.isFinishing || !a.calm()) return
         val now = System.currentTimeMillis()
-        if (now - dev.getLong(AT, 0) in 0..6 * HOUR || now - dev.getLong(TRIED, 0) in 0..HOUR / 6 || !a.online()) return
-        check(false)
+        if (now - dev.getLong(LATER, 0) in 0..24 * HOUR) return
+        asked = true; check(true)
     }
 
     fun check(hand: Boolean) {
-        if (busy || work.isShutdown) return
-        busy = true
-        dev.edit().putLong(TRIED, System.currentTimeMillis()).apply()
-        work.execute {
-            val v = runCatching { latest() }.onFailure { Log.w(TAG, "aktualizacja: $it") }.getOrNull()
-            Log.i(TAG, "aktualizacja: najnowsza $v, jest ${BuildConfig.VERSION_NAME}")
-            a.runOnUiThread {
-                busy = false
-                if (v != null) dev.edit().putLong(AT, System.currentTimeMillis()).apply()
-                if (Versions.newer(v, BuildConfig.VERSION_NAME) && (hand || dev.getString(SKIP, null) != v)) { found = v; if (hand) show() else a.window.decorView.postDelayed({ show() }, 2000) } // najpierw pytanie o przycisk Home
-                else if (hand) say(if (v == null) a.getString(R.string.up_fail) else a.getString(R.string.up_none, BuildConfig.VERSION_NAME))
-            }
-        }
-    }
-
-    /** Okno pojawia się tylko nad spokojnym ekranem głównym, nigdy na innym oknie ani w trakcie uruchamiania aplikacji. */
-    fun show() {
-        val v = found ?: return
-        if (box != null || a.isFinishing || !a.calm()) return
-        box = AlertDialog.Builder(a).setTitle(R.string.up_title).setMessage(a.getString(R.string.up_text, v, BuildConfig.VERSION_NAME))
-            .setPositiveButton(R.string.up_yes) { _, _ -> start(v) }
-            .setNegativeButton(R.string.up_skip) { _, _ -> dev.edit().putString(SKIP, v).apply() }
-            .setOnDismissListener { box = null; found = null }.show()
+        if (busy || box != null || a.isFinishing) return
+        val there = there(a)
+        box = AlertDialog.Builder(a).setTitle(R.string.one_title).setMessage(if (there) R.string.one_ready else R.string.one_text)
+            .setPositiveButton(if (there) R.string.one_open else R.string.up_yes) { _, _ -> if (there) open(a) else start(BuildConfig.VERSION_NAME) }
+            .setNegativeButton(R.string.one_later) { _, _ -> dev.edit().putLong(LATER, System.currentTimeMillis()).apply() }
+            .setOnDismissListener { box = null }.show()
         box?.setCanceledOnTouchOutside(false)
-        box?.getButton(AlertDialog.BUTTON_POSITIVE)?.requestFocus()
     }
 
     private fun allowed() = Build.VERSION.SDK_INT < 26 || a.packageManager.canRequestPackageInstalls()
@@ -96,9 +78,8 @@ class Update(private val a: HomeActivity) {
         if (v != null) {
             val fresh = System.currentTimeMillis() - dev.getLong(GO_AT, 0) in 0..HOUR / 6
             if (!fresh || allowed()) dev.edit().remove(GO).apply()
-            if (fresh && allowed() && Versions.newer(v, BuildConfig.VERSION_NAME)) return load(v)
+            if (fresh && allowed()) return load(v)
         }
-        show()
     }
 
     private fun say(s: String) = Toast.makeText(a, s, Toast.LENGTH_LONG).show()
@@ -109,7 +90,7 @@ class Update(private val a: HomeActivity) {
         work.execute {
             val f = File(a.cacheDir, "update.apk")
             val r = runCatching {
-                val from = "$SITE/releases/download/v$v"
+                val from = "$SITE/releases/download/v${latest() ?: v}"
                 val want = Versions.sum(open("$from/SHA256SUMS.txt").run { try { inputStream.use { it.readBytes().toString(Charsets.UTF_8) } } finally { disconnect() } }, APK) ?: error("brak sumy")
                 val md = MessageDigest.getInstance("SHA-256"); var size = 0L
                 val h = open("$from/$APK")
@@ -120,7 +101,7 @@ class Update(private val a: HomeActivity) {
                 if (md.digest().joinToString("") { "%02x".format(it) } != want) error("zła suma kontrolna")
                 Log.i(TAG, "aktualizacja: suma zgodna, $size B")
                 @Suppress("DEPRECATION") val p = a.packageManager.getPackageArchiveInfo(f.path, 0)
-                if (p?.packageName != a.packageName || !Versions.newer(p?.versionName, BuildConfig.VERSION_NAME)) error("nie ten program")
+                if (p?.packageName != NEW) error("nie ten program")
                 install(f)
             }
             f.delete()
@@ -134,7 +115,7 @@ class Update(private val a: HomeActivity) {
         val pi = a.packageManager.packageInstaller
         pi.mySessions.forEach { s -> runCatching { pi.abandonSession(s.sessionId) } }
         val id = pi.createSession(PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-            setAppPackageName(a.packageName); setSize(f.length())
+            setAppPackageName(NEW); setSize(f.length())
             if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED) // użytkownik już wybrał „Aktualizuj”
         })
         pi.openSession(id).use { s ->
@@ -173,8 +154,11 @@ class Update(private val a: HomeActivity) {
     companion object {
         private const val TAG = "Launcher"
         private const val SITE = BuildConfig.UPDATE
-        private const val APK = "Car-Launcher-Android.apk"
+        private const val APK = "Launcher-Android.apk"
         private const val HOUR = 3_600_000L
+        private const val LATER = "oneLater"; const val NEW = "io.github.jkusa87art.launcher"
+        fun there(c: Context) = runCatching { c.packageManager.getPackageInfo(NEW, 0) }.isSuccess
+        fun open(c: Context) { c.packageManager.getLaunchIntentForPackage(NEW)?.let { i -> runCatching { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } }
         const val AT = "upAt"; const val TRIED = "upTried"
         private const val SKIP = "upSkip"; private const val GO = "upGo"; private const val GO_AT = "upGoAt"; private const val BACK = "upBack"; private const val FROM = "upFrom"
 
@@ -193,7 +177,8 @@ class UpdateDone : BroadcastReceiver() {
         when (val s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             // CLEAR_TASK: bez tego Android 6–11 pokazuje porzucone okno poprzedniej próby, które już nic nie instaluje
             PackageInstaller.STATUS_PENDING_USER_ACTION -> @Suppress("DEPRECATION") i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)?.let { n -> runCatching { c.startActivity(n.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) }.onFailure { fail(c) } }
-            PackageInstaller.STATUS_SUCCESS, PackageInstaller.STATUS_FAILURE_ABORTED -> {}
+            PackageInstaller.STATUS_SUCCESS -> Update.open(c)
+            PackageInstaller.STATUS_FAILURE_ABORTED -> {}
             else -> { Log.w("Launcher", "instalator: $s ${i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}"); fail(c) }
         }
     }

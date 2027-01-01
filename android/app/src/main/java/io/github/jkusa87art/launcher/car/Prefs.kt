@@ -3,6 +3,7 @@ package io.github.jkusa87art.launcher.car
 import android.content.Context
 import android.content.SharedPreferences
 
+@android.annotation.TargetApi(28)
 class Prefs(c: Context) {
     val sp: SharedPreferences = (c.applicationContext ?: c).getSharedPreferences("carlauncher", Context.MODE_PRIVATE)
     /** stan aktualizacji i uruchomień tego urządzenia */

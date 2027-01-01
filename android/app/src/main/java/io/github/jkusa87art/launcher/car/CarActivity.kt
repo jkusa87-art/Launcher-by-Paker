@@ -55,8 +55,10 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 /** Aplikacja z menu: „pakiet/aktywność”, nazwa i ikona. */
+@android.annotation.TargetApi(28)
 class Prog(val key: String, val label: String, val icon: Drawable) { val pkg get() = key.substringBefore('/') }
 
+@android.annotation.TargetApi(28)
 class CarActivity : Base() {
     private lateinit var car: Prefs
     private lateinit var wall: WallView

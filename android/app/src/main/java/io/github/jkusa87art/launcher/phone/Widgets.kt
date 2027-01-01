@@ -14,6 +14,7 @@ import android.view.ViewConfiguration
 import kotlin.math.abs
 
 /** Widżety innych aplikacji na ekranie głównym telefonu. */
+@android.annotation.TargetApi(28)
 class Widgets(private val a: PhoneActivity) {
     private class Host(c: Context) : AppWidgetHost(c, 7120) { override fun onCreateView(c: Context, id: Int, i: AppWidgetProviderInfo?): AppWidgetHostView = HostView(c) }
     private val host = Host(a.applicationContext)
@@ -59,6 +60,7 @@ class Widgets(private val a: PhoneActivity) {
 }
 
 /** Widżet sam obsługuje dotyk, więc przytrzymanie wykrywamy, zanim do niego trafi. */
+@android.annotation.TargetApi(28)
 class HostView(c: Context) : AppWidgetHostView(c) {
     private var x = 0f; private var y = 0f; private var held = false
     private val slop = ViewConfiguration.get(c).scaledTouchSlop

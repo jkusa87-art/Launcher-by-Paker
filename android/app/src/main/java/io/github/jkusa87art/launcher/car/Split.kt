@@ -12,6 +12,7 @@ import android.util.Log
 import java.lang.ref.WeakReference
 
 /** Systemowy podział ekranu. Od Androida 12L flaga LAUNCH_ADJACENT sama go włącza. */
+@android.annotation.TargetApi(28)
 object Split {
     private val ui = Handler(Looper.getMainLooper())
     val works: Boolean get() = Build.VERSION.SDK_INT >= 32
@@ -35,6 +36,7 @@ object Split {
 }
 
 /** Puste okno na cały ekran: obok niego system może otworzyć podział. Resztą zajmuje się [SideActivity]. */
+@android.annotation.TargetApi(28)
 class SplitActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -52,6 +54,7 @@ class SplitActivity : Activity() {
  * Puste okno w prawej połowie. Android z prawej połowy otwiera „obok” zawsze w lewej, a z okna spoza niej zawsze w prawej,
  * więc obie aplikacje trafiają na swoje miejsca także wtedy, gdy były już w innym układzie. Bez okna jako źródła Android pomija „obok”.
  */
+@android.annotation.TargetApi(28)
 class SideActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private var step = 0
