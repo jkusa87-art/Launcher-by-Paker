@@ -127,7 +127,7 @@ class PhoneActivity : Base() {
         Look.load(prefs, when (prefs.mode) { 1 -> false; 2 -> true; else -> resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES })
         setTheme(if (Look.dark) R.style.Phone else R.style.PhoneLight)
         super.onCreate(b)
-        if (resources.configuration.smallestScreenWidthDp < 600) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        if (resources.configuration.smallestScreenWidthDp < 600 && !Device.wide(this)) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         sky = SkyPrefs(this); update = Update(this); weather = Weather(this, sky) { showSky() }; widgets = Widgets(this)
         root = FrameLayout(this); wall = WallView(this); root.addView(wall, MATCH_PARENT, MATCH_PARENT)
         column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

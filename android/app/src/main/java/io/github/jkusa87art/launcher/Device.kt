@@ -10,8 +10,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Point
+import android.hardware.display.DisplayManager
 import android.os.BatteryManager
 import android.os.Build
+import android.view.Display
+import android.view.Surface
 import io.github.jkusa87art.launcher.car.CarActivity
 import io.github.jkusa87art.launcher.phone.PhoneActivity
 
@@ -42,8 +46,16 @@ object Device {
         if (isTv(c)) return Kind.TV
         if (p.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) || oldCar(c) || (c.getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_CAR) return Kind.CAR
         if (p.hasSystemFeature("org.chromium.arc")) return Kind.PHONE
+        if (wide(c) && c.resources.configuration.smallestScreenWidthDp < 600) return Kind.CAR // niski ekran ułożony na stałe poziomo ma radio, nie telefon
         val battery = runCatching { c.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true) }.getOrNull() ?: true
         return if (battery && p.hasSystemFeature(PackageManager.FEATURE_SENSOR_ACCELEROMETER)) Kind.PHONE else Kind.CAR
+    }
+
+    /** Czy ekran tego urządzenia jest z natury poziomy (bez względu na to, jak teraz jest obrócony). */
+    fun wide(c: Context): Boolean {
+        val v = (c.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager).getDisplay(Display.DEFAULT_DISPLAY) ?: return false
+        @Suppress("DEPRECATION") val p = Point().also(v::getRealSize)
+        return (p.x > p.y) == (v.rotation == Surface.ROTATION_0 || v.rotation == Surface.ROTATION_180)
     }
 
     /** Poprzedni, osobny Launcher do samochodu. */
