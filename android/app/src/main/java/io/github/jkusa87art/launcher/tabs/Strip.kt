@@ -9,11 +9,9 @@ import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.drawable.GradientDrawable
-import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.Display
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -32,7 +30,7 @@ import kotlin.math.abs
  * Działa tylko za zgodą użytkownika na wyświetlanie nad innymi aplikacjami. Nie widzi ani nie zapisuje tego, co jest pod spodem.
  */
 @android.annotation.TargetApi(28)
-object Strip : DisplayManager.DisplayListener {
+object Strip {
     private val ui = Handler(Looper.getMainLooper())
     private var c: Context? = null
     private var grip: View? = null
@@ -43,25 +41,33 @@ object Strip : DisplayManager.DisplayListener {
     /** Launcher na ekranie. true: trzeba odświeżyć pasek, bo otwarta była inna zakładka. */
     fun enter(): Boolean { home++; hide(); return (Tabs.now != 0).also { Tabs.now = 0 } }
     fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1
-        k = Tabs.unit(a); base = Point().also { @Suppress("DEPRECATION") a.windowManager.defaultDisplay.getRealSize(it) }; turn = rotation(a)
+        k = Tabs.unit(a); base = Point().also { @Suppress("DEPRECATION") a.windowManager.defaultDisplay.getRealSize(it) }; wide = base.x > base.y
         show(a.applicationContext)
     }
 
     private fun show(app: Context) {
         val x = Prefs(app).lang?.let { l -> app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale(l)) }) } ?: app
         if (c != null || !Tabs.on(x) || !Tabs.allowed(x) || Tabs.list(x).isEmpty()) return
-        c = x; screens(x).registerDisplayListener(this, ui); hold()
+        c = x; sense(x); hold()
     }
-    fun hide() { val x = c ?: return; c = null; screens(x).unregisterDisplayListener(this); ui.removeCallbacksAndMessages(null); drop() }
+    fun hide() { val x = c ?: return; c = null; ui.removeCallbacksAndMessages(null); drop(); line?.let { runCatching { wm(x).removeViewImmediate(it) } }; line = null }
 
-    private fun screens(x: Context) = x.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
     /** Miara i rozmiar ekranu z widocznego launchera: program w tle dostaje nieaktualne, a po obrocie wie tylko, w którą stronę. */
     private var k = 1f
     private var base = Point()
-    private var turn = 0
-    private fun rotation(x: Context) = screens(x).getDisplay(Display.DEFAULT_DISPLAY)?.rotation ?: 0
-    private fun size(x: Context) = if ((rotation(x) - turn) % 2 == 0) base else Point(base.y, base.x)
-    private var last = Point()
+    private var wide = false
+    private fun size() = if (wide == base.x > base.y) base else Point(base.y, base.x)
+    /** Niewidoczna linia na całą szerokość, przez którą przechodzi dotyk: po jej długości widać, że ekran się obrócił. */
+    private var line: View? = null
+    private fun sense(x: Context) {
+        val v = object : View(x) {
+            override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+                val now = abs(w - maxOf(base.x, base.y)) < abs(w - minOf(base.x, base.y))
+                if (now != wide) { wide = now; ui.removeCallbacksAndMessages(null); ui.postDelayed({ hold() }, 200) }
+            }
+        }
+        if (put(x, v, WindowManager.LayoutParams.MATCH_PARENT, 1, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, Gravity.TOP or Gravity.LEFT) { it.alpha = 0f; it.title = "Linia" }) line = v
+    }
     private fun wm(x: Context) = x.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private fun drop() { val x = c ?: Device.app; for (v in listOfNotNull(grip, bar)) runCatching { wm(x).removeViewImmediate(v) }; grip = null; bar = null }
     private fun put(x: Context, v: View, w: Int, h: Int, flags: Int, g: Int, f: (WindowManager.LayoutParams) -> Unit = {}): Boolean {
@@ -73,7 +79,7 @@ object Strip : DisplayManager.DisplayListener {
     @SuppressLint("ClickableViewAccessibility")
     private fun hold() {
         val x = c ?: return; drop()
-        last = size(x); val up = last.x > last.y
+        val last = size(); val up = wide
         val long = (96 * k).toInt(); val thin = (16 * k).toInt(); val space = (if (up) last.y else last.x) - long
         val sp = Prefs(x).dev; val key = if (up) "gripY" else "gripX"; var part = sp.getFloat(key, if (up) .8f else .5f)
         val color = Tabs.list(x).getOrNull(Tabs.now - 1)?.let { Tab.TINTS[it.tint] } ?: Look.accent
@@ -104,7 +110,7 @@ object Strip : DisplayManager.DisplayListener {
     @SuppressLint("ClickableViewAccessibility")
     private fun open() {
         val x = c ?: return; drop()
-        val up = size(x).let { it.x > it.y }; val m = (8 * k).toInt()
+        val up = wide; val m = (8 * k).toInt()
         val back = Runnable { hold() }
         val v = FrameLayout(x).apply {
             background = GradientDrawable().apply { setColor(Look.alpha(Look.back, 0xF0)); cornerRadius = 20 * k; setStroke(maxOf(1, k.toInt()), 0x40808080) }; setPadding(m, m, m, m)
@@ -114,8 +120,4 @@ object Strip : DisplayManager.DisplayListener {
         if (put(x, v, WRAP_CONTENT, WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, if (up) Gravity.LEFT or Gravity.CENTER_VERTICAL else Gravity.TOP or Gravity.CENTER_HORIZONTAL) { if (up) it.x = m / 2 else it.y = m / 2 }) bar = v
         ui.removeCallbacksAndMessages(null); ui.postDelayed(back, 6000)
     }
-
-    override fun onDisplayChanged(id: Int) { val x = c ?: return; if (size(x) != last) { last = size(x); ui.removeCallbacksAndMessages(null); ui.postDelayed({ hold() }, 300) } }
-    override fun onDisplayAdded(id: Int) {}
-    override fun onDisplayRemoved(id: Int) {}
 }

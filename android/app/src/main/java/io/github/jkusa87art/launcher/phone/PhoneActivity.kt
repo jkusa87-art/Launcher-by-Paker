@@ -619,9 +619,6 @@ class PhoneActivity : Base() {
         row(b, getString(R.string.glass), "${prefs.glass}%") { menu(getString(R.string.glass), (0..10).map { i -> "${i * 10}%" to { prefs.glass = i * 10; build(); showSettings() } }) }
         row(b, getString(R.string.frost), onOff(prefs.frost)) { prefs.frost = !prefs.frost; walls.again(); showSettings() }
         row(b, getString(R.string.weather), when (val w = sky.weather) { null, "off" -> getString(R.string.off); "here" -> getString(R.string.on); else -> w.split(';').getOrElse(2) { "" } }) { closeAll(); weatherMenu() }
-        section(b, R.string.tabs)
-        row(b, getString(R.string.tabs), onOff(Tabs.on(this))) { Tabs.turn(this, !Tabs.on(this)); showTabs(); showSettings() }
-        if (Tabs.on(this)) row(b, getString(R.string.t_over), onOff(Tabs.allowed(this))) { Tabs.permit(this) }
         section(b, R.string.app_list)
         row(b, getString(R.string.p_widget)) { pickWidget() }
         val dots = Dots.on(this) && prefs.sp.getBoolean("dots", true)
@@ -629,6 +626,9 @@ class PhoneActivity : Base() {
         row(b, getString(R.string.pin_lock), onOff(prefs.pin != null)) { pinMenu {} }
         val hidden = prefs.hiddenNames()
         row(b, getString(R.string.hidden), "${hidden.size}") { if (hidden.isNotEmpty()) menu(getString(R.string.hidden_pick), hidden.map { (k, n) -> n to { prefs.show(k); build(); showSettings() } }) }
+        section(b, R.string.tabs)
+        row(b, getString(R.string.tabs), onOff(Tabs.on(this))) { Tabs.turn(this, !Tabs.on(this)); showTabs(); showSettings() }
+        if (Tabs.on(this)) row(b, getString(R.string.t_over), onOff(Tabs.allowed(this))) { Tabs.permit(this) }
         section(b, R.string.launcher_settings)
         if (!HomeActivity.isHome(this)) row(b, getString(R.string.p_home_set)) { if (!askHome(1)) say(getString(R.string.c_fail)) }
         row(b, getString(R.string.kind), getString(R.string.k_phone)) { kindMenu() }
