@@ -1,7 +1,6 @@
 package io.github.jkusa87art.launcher
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -16,7 +15,9 @@ import android.widget.Toast
 object Backup {
     const val SAVE = 11
     const val LOAD = 12
-    private const val NAME = "Launcher-TV-kopia.json"
+    /** Układ telewizora i telefonu to różne rzeczy, więc każdy ma swój plik. */
+    private val phone get() = Device.kind(Device.app) == Kind.PHONE
+    private val NAME get() = if (phone) "Launcher-telefon-kopia.json" else "Launcher-TV-kopia.json"
 
     /** Okno wyboru plików, o ile jest prawdziwe (Android TV miewa atrapę). */
     private fun picker(c: Context, action: String): Intent? {
@@ -28,7 +29,7 @@ object Backup {
     fun save(a: Activity, prefs: Prefs) {
         if (Build.VERSION.SDK_INT >= 29) {
             val ok = runCatching {
-                val dir = "Download/Paker/Launcher TV"
+                val dir = if (phone) "Download/Paker/Launcher" else "Download/Paker/Launcher TV"
                 own(a).forEach { a.contentResolver.delete(it, null, null) }
                 val v = ContentValues().apply { put(MediaStore.Downloads.DISPLAY_NAME, NAME); put(MediaStore.Downloads.MIME_TYPE, "application/json"); put(MediaStore.Downloads.RELATIVE_PATH, dir) }
                 val u = a.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
@@ -50,7 +51,7 @@ object Backup {
     private fun own(c: Context): List<Uri> {
         if (Build.VERSION.SDK_INT < 29) return emptyList()
         return runCatching {
-            c.contentResolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Downloads._ID), "${MediaStore.Downloads.DISPLAY_NAME} LIKE 'Launcher-TV-kopia%'", null, "${MediaStore.Downloads.DATE_MODIFIED} DESC")!!.use { q ->
+            c.contentResolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Downloads._ID), "${MediaStore.Downloads.DISPLAY_NAME} LIKE '${NAME.removeSuffix(".json")}%'", null, "${MediaStore.Downloads.DATE_MODIFIED} DESC")!!.use { q ->
                 ArrayList<Uri>().apply { while (q.moveToNext()) add(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, q.getLong(0))) }
             }
         }.getOrDefault(emptyList())
@@ -68,7 +69,7 @@ object Backup {
             String(b, 0, n)
         } }.getOrDefault("")
         if (Copy.read(text) == null) { Toast.makeText(a, R.string.backup_bad, Toast.LENGTH_LONG).show(); return done() }
-        AlertDialog.Builder(a).setMessage(R.string.backup_ask).setPositiveButton(R.string.load) { _, _ -> prefs.import(text) }.setNegativeButton(android.R.string.cancel, null)
+        Win(a).setMessage(R.string.backup_ask).setPositiveButton(R.string.load) { _, _ -> prefs.import(text) }.setNegativeButton(android.R.string.cancel, null)
             .setOnDismissListener { done() }.show()
     }
 }

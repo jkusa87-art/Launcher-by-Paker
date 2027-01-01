@@ -1,10 +1,8 @@
 package io.github.jkusa87art.launcher
 
 import android.app.AlertDialog
-import android.app.role.RoleManager
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
@@ -19,11 +17,11 @@ import android.widget.Toast
 /** Wszystkie okienka obsługuje się pilotem: góra, dół, OK, Wstecz. */
 object Dialogs {
     private fun menu(a: HomeActivity, title: CharSequence, items: List<Pair<String, () -> Unit>>) {
-        AlertDialog.Builder(a).setTitle(title).setItems(items.map { it.first }.toTypedArray()) { _, i -> items[i].second() }.show()
+        Win(a).setTitle(title).setItems(items.map { it.first }.toTypedArray()) { _, i -> items[i].second() }.show()
     }
 
     private fun choose(a: HomeActivity, title: Int, names: List<String>, now: Int, done: (Int) -> Unit) {
-        AlertDialog.Builder(a).setTitle(title).setSingleChoiceItems(names.toTypedArray(), now) { w, i -> w.dismiss(); done(i) }.show()
+        Win(a).setTitle(title).setSingleChoiceItems(names.toTypedArray(), now) { w, i -> w.dismiss(); done(i) }.show()
     }
 
     fun tile(a: HomeActivity, row: Row, item: Item) {
@@ -56,7 +54,7 @@ object Dialogs {
     }
 
     private fun pin(a: HomeActivity) {
-        val b = AlertDialog.Builder(a).setTitle(R.string.pin_lock).setMessage(R.string.pin_note).setNegativeButton(android.R.string.cancel, null)
+        val b = Win(a).setTitle(R.string.pin_lock).setMessage(R.string.pin_note).setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.pin_set) { _, _ -> Pin.setNew(a) { a.reload() } }
         if (a.prefs.pin != null) b.setNeutralButton(R.string.pin_off) { _, _ -> a.prefs.pin = null; a.prefs.sp.edit().remove("locked").apply(); a.reload() }
         b.show()
@@ -80,7 +78,7 @@ object Dialogs {
         fun title() = "${a.getString(R.string.glass)}: ${a.prefs.glass}%"
         val m = a.px(24)
         val bar = SeekBar(a).apply { max = 10; keyProgressIncrement = 1; progress = a.prefs.glass / 10; contentDescription = a.getString(R.string.glass); setPadding(m, m / 2, m, m / 2) }
-        val w = AlertDialog.Builder(a).setTitle(title()).setView(bar).setPositiveButton(android.R.string.ok, null).create()
+        val w = Win(a).setTitle(title()).setView(bar).setPositiveButton(android.R.string.ok, null).create()
         bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(s: SeekBar, v: Int, user: Boolean) { a.prefs.glass = v * 10; a.glass(); w.setTitle(title()) }
             override fun onStartTrackingTouch(s: SeekBar) {}
@@ -113,7 +111,7 @@ object Dialogs {
                 }
             }.start()
         }
-        val w = AlertDialog.Builder(a).setTitle(R.string.city).setView(box).setPositiveButton(R.string.search) { _, _ -> find() }.setNegativeButton(android.R.string.cancel, null).create()
+        val w = Win(a).setTitle(R.string.city).setView(box).setPositiveButton(R.string.search) { _, _ -> find() }.setNegativeButton(android.R.string.cancel, null).create()
         edit.setOnEditorActionListener { _, _, e -> if (e == null || e.action == KeyEvent.ACTION_DOWN) { w.dismiss(); find() }; true }
         w.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
         w.show(); edit.requestFocus()
@@ -121,7 +119,7 @@ object Dialogs {
 
     fun settings(a: HomeActivity) {
         val p = a.prefs
-        val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black), a.getString(R.string.wall_own))
+        val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black), a.getString(R.string.wall_own), a.getString(R.string.wall_theme))
         val sizes = listOf(120, 144, 176)
         val sizeNames = listOf(a.getString(R.string.small), a.getString(R.string.medium), a.getString(R.string.large))
         val times = listOf(5, 15, 60, 1440)
@@ -132,13 +130,14 @@ object Dialogs {
             l += "${a.getString(R.string.wall_every)}: ${timeNames.getOrElse(times.indexOf(p.minutes)) { "" }}" to { choose(a, R.string.wall_every, timeNames, times.indexOf(p.minutes)) { p.minutes = times[it]; a.walls.changed() } }
             l += a.getString(R.string.wall_next) to { a.walls.next() }
         }
+        l += a.lookRows()
         l += "${a.getString(R.string.tile_size)}: ${sizeNames.getOrElse(sizes.indexOf(p.tile)) { "" }}" to { choose(a, R.string.tile_size, sizeNames, sizes.indexOf(p.tile)) { p.tile = sizes[it]; a.reload() } }
         val looks = listOf(a.getString(R.string.look_banner), a.getString(R.string.look_icon))
         l += "${a.getString(R.string.look)}: ${looks[if (p.icons) 1 else 0]}" to { choose(a, R.string.look, looks, if (p.icons) 1 else 0) { p.icons = it == 1; a.reload() } }
         l += "${a.getString(R.string.glass)}: ${p.glass}%" to { glass(a) }
         l += "${a.getString(R.string.frost)}: ${a.getString(if (p.frost) R.string.on else R.string.off)}" to { p.frost = !p.frost; a.walls.again() }
         l += "${a.getString(R.string.auto_is)}: ${if (p.auto == null) a.getString(R.string.auto_none) else p.autoName}" to {
-            val b = AlertDialog.Builder(a).setTitle(R.string.auto_is).setMessage(R.string.auto_how).setPositiveButton(android.R.string.ok, null)
+            val b = Win(a).setTitle(R.string.auto_is).setMessage(R.string.auto_how).setPositiveButton(android.R.string.ok, null)
             if (p.auto != null) b.setNeutralButton(R.string.auto_off) { _, _ -> p.auto = null }
             b.show()
         }
@@ -163,11 +162,11 @@ object Dialogs {
             try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) } catch (e: Exception) { android.widget.Toast.makeText(a, "pakersoft@gmail.com", android.widget.Toast.LENGTH_LONG).show() }
         }
         l += a.getString(R.string.reset) to {
-            AlertDialog.Builder(a).setMessage(R.string.reset_ask).setPositiveButton(R.string.reset) { _, _ -> p.resetLayout(); a.reload() }.setNegativeButton(android.R.string.cancel, null).show()
+            Win(a).setMessage(R.string.reset_ask).setPositiveButton(R.string.reset) { _, _ -> p.resetLayout(); a.reload() }.setNegativeButton(android.R.string.cancel, null).show()
         }
         l += a.getString(R.string.up_check) to { a.update.check(true) }
         l += a.getString(R.string.about) to {
-            AlertDialog.Builder(a).setTitle("${a.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}").setMessage(a.getString(R.string.about_text) + "\n\n${a.getString(R.string.weather)}: MET Norway (CC BY 4.0), Wikipedia").setPositiveButton(android.R.string.ok, null).show()
+            Win(a).setTitle("${a.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}").setMessage(a.getString(R.string.about_text) + "\n\n${a.getString(R.string.weather)}: MET Norway (CC BY 4.0), Wikipedia").setPositiveButton(android.R.string.ok, null).show()
         }
         menu(a, a.getString(R.string.launcher_settings), l)
     }
@@ -175,7 +174,7 @@ object Dialogs {
     /** Dwa sposoby na przycisk Home: zwykły (ekran główny Androida) i przez usługę ułatwień dostępu, gdy telewizor nie pozwala na pierwszy. */
     fun homeButton(a: HomeActivity, refused: Boolean = false): AlertDialog {
         val home = HomeActivity.isHome(a); val key = HomeKey.enabled(a)
-        val b = AlertDialog.Builder(a).setTitle(R.string.home_button)
+        val b = Win(a).setTitle(R.string.home_button)
         if (home || key) b.setMessage(R.string.home_ok).setPositiveButton(android.R.string.ok, null)
         else if (refused) {
             return b.setMessage(R.string.home_refused).setPositiveButton(R.string.home_access) { _, _ -> a.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }.setNegativeButton(R.string.later, null).show()
@@ -184,15 +183,5 @@ object Dialogs {
         return b.show()
     }
 
-    @Suppress("DEPRECATION")
-    private fun askDefault(a: HomeActivity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            val r = a.getSystemService(RoleManager::class.java)
-            if (r != null && r.isRoleAvailable(RoleManager.ROLE_HOME)) {
-                val i = r.createRequestRoleIntent(RoleManager.ROLE_HOME)
-                if (runCatching { a.startActivityForResult(i, 1) }.isSuccess) return
-            }
-        }
-        if (runCatching { a.startActivityForResult(Intent(Settings.ACTION_HOME_SETTINGS), 1) }.isFailure) homeButton(a, true)
-    }
+    private fun askDefault(a: HomeActivity) { if (!a.askHome(1)) homeButton(a, true) }
 }

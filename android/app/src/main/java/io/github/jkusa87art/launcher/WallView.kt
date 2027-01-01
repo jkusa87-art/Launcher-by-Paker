@@ -60,7 +60,7 @@ class WallView(c: Context) : View(c) {
     }
 
     override fun onDraw(c: Canvas) {
-        c.drawColor(0xFF0E1626.toInt())
+        c.drawColor(Look.back)
         old?.let { put(c, it, 1f) }
         now?.let { put(c, it, fade); c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), shade) }
     }
@@ -69,6 +69,7 @@ class WallView(c: Context) : View(c) {
 
     companion object {
         /** góra (zegar) i dół (napisy rzędów) ciemniejsze, środek zdjęcia prawie bez zmian */
-        fun shade(h: Int) = LinearGradient(0f, 0f, 0f, h.toFloat(), intArrayOf(Color.argb(150, 6, 12, 24), Color.argb(66, 6, 12, 24), Color.argb(96, 6, 12, 24), Color.argb(185, 6, 12, 24)), floatArrayOf(0f, .28f, .6f, 1f), Shader.TileMode.CLAMP)
+        fun shade(h: Int) = (if (Look.dark) intArrayOf(Color.argb(150, 6, 12, 24), Color.argb(66, 6, 12, 24), Color.argb(96, 6, 12, 24), Color.argb(185, 6, 12, 24)) else intArrayOf(Color.argb(150, 255, 255, 255), Color.argb(96, 255, 255, 255), Color.argb(96, 255, 255, 255), Color.argb(150, 255, 255, 255)))
+            .let { LinearGradient(0f, 0f, 0f, h.toFloat(), it, floatArrayOf(0f, .28f, .6f, 1f), Shader.TileMode.CLAMP) }
     }
 }

@@ -52,7 +52,7 @@ object OldTls {
 }
 
 /** Nowa wersja z GitHuba: pytanie „Aktualizuj” albo „Pomiń”, pobranie, suma kontrolna i systemowy instalator. */
-class Update(private val a: HomeActivity) {
+class Update(private val a: Base) {
     private val dev = a.prefs.dev
     private val work = Executors.newSingleThreadExecutor()
     private var found: String? = null
@@ -90,7 +90,7 @@ class Update(private val a: HomeActivity) {
     fun show() {
         val v = found ?: return
         if (box != null || a.isFinishing || !a.calm()) return
-        box = AlertDialog.Builder(a).setTitle(R.string.up_title).setMessage(a.getString(R.string.up_text, v, BuildConfig.VERSION_NAME))
+        box = Win(a).setTitle(R.string.up_title).setMessage(a.getString(R.string.up_text, v, BuildConfig.VERSION_NAME))
             .setPositiveButton(R.string.up_yes) { _, _ -> start(v) }
             .setNegativeButton(R.string.up_skip) { _, _ -> dev.edit().putString(SKIP, v).apply() }
             .setOnDismissListener { box = null; found = null }.show()
@@ -102,7 +102,7 @@ class Update(private val a: HomeActivity) {
 
     private fun start(v: String) {
         if (allowed()) return load(v)
-        AlertDialog.Builder(a).setTitle(R.string.up_yes).setMessage(R.string.up_allow).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
+        Win(a).setTitle(R.string.up_yes).setMessage(if (a is HomeActivity) R.string.up_allow else R.string.c_up_allow).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
             dev.edit().putString(GO, v).putLong(GO_AT, System.currentTimeMillis()).commit() // po zgodzie Android potrafi zamknąć program
             val own = Uri.parse("package:${a.packageName}")
             // telewizory często nie mają ekranu zgody dla jednego programu, wtedy otwieramy najbliższy istniejący

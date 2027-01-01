@@ -19,7 +19,8 @@ import android.view.ViewOutlineProvider
 import android.widget.HorizontalScrollView
 import android.widget.ScrollView
 
-const val ORANGE = 0xFFF08A24.toInt()
+/** kolor wyróżnienia z motywu */
+val ORANGE: Int get() = Look.accent
 
 /** Kafelek rysowany w całości jednym widokiem: na słabym telewizorze to dużo taniej niż kilka widoków na kafelek. */
 @Suppress("DEPRECATION")
@@ -82,10 +83,10 @@ class Tile(c: Context, val item: Item, private val small: Boolean, private val w
         val a = 255 * (100 - glass) / 100 // wybrany kafelek zawsze jest wyraźniejszy
         place()
         if (wall?.glass(c, at[0], at[1]) == true) {
-            c.drawColor(if (isFocused) (maxOf(a * 6 / 10, 120) shl 24) or 0x34496F else (a * 6 / 10 shl 24) or 0x17233B)
+            c.drawColor(if (isFocused) Look.alpha(Look.focus, maxOf(a * 6 / 10, 120)) else Look.alpha(Look.tile, a * 6 / 10))
             c.drawColor(0x12FFFFFF)
             val i = edge.strokeWidth / 2; c.drawRoundRect(i, i, width - i, h - i, r - i, r - i, edge)
-        } else c.drawColor(if (isFocused) (maxOf(a, 200) shl 24) or 0x283A5E else (a shl 24) or 0x17233B)
+        } else c.drawColor(if (isFocused) Look.alpha(Look.focus, maxOf(a, 200)) else Look.alpha(Look.tile, a))
         if (art != null && item.wide) {
             // plakat pionowy przycinamy do kafelka zamiast rozciągać
             val k = maxOf(width / art.width.toFloat(), h / art.height); val w = art.width * k; val hh = art.height * k

@@ -15,13 +15,14 @@ object Commons {
         return (0 until a.length()).map { a.getJSONObject(it).getString("title") }.filter { it.endsWith(".jpg", true) || it.endsWith(".jpeg", true) }
     }
 
-    fun photos(json: String): List<Photo> {
+    /** tall: telefon w pionie przycina zdjęcie do środka, więc bierzemy wyższe i większe */
+    fun photos(json: String, tall: Boolean = false): List<Photo> {
         val pages = JSONObject(json).optJSONObject("query")?.optJSONObject("pages") ?: return emptyList()
         val out = ArrayList<Photo>()
         for (k in pages.keys()) {
             val i = pages.getJSONObject(k).optJSONArray("imageinfo")?.optJSONObject(0) ?: continue
             val w = i.optInt("width"); val h = i.optInt("height")
-            if (w < 1920 || h < 1 || w.toDouble() / h !in 1.4..2.4) continue // tylko zdjęcia, które wypełnią ekran 16:9
+            if (w < 1920 || h < 1 || if (tall) h < 2400 || w < 3840 || w.toDouble() / h !in .5..1.6 else w.toDouble() / h !in 1.4..2.4) continue // tylko zdjęcia, które wypełnią ekran 16:9
             val url = i.optString("thumburl")
             if (!Regex("https://[a-z]+\\.wikimedia\\.org/.*").matches(url)) continue
             val m = i.optJSONObject("extmetadata") ?: continue
