@@ -29,7 +29,7 @@ PY
 check(){ local a b; a=$(side ${2%%/*}); b=$(side ${3%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || { no "$1: lewa aplikacja=$a, prawa=$b"; grep -E "^ +\* Task\{" d.txt | grep -v "type=home" | sed -E "s#U=0.*visible=(true|false) .*mode=([a-z-]+).*sz=#\1 \2 #" | cut -c1-110 | head -9; }; }
 home; sleep 6; shot 1-ekran
 adb shell cmd package set-home-activity $P/.HomeActivity | tail -1
-echo '<map><string name="lang">pl</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
+echo '<map><string name="lang">pl</string><string name="weather">50.85;19.97;Włoszczowa</string></map>' > pl.xml; adb push pl.xml /data/local/tmp/ > /dev/null; adb shell chmod 644 /data/local/tmp/pl.xml
 adb shell am force-stop $P; adb shell "run-as $P sh -c 'mkdir -p shared_prefs; cp /data/local/tmp/pl.xml shared_prefs/carlauncher.xml'"
 adb shell settings put system time_12_24 24
 home; sleep 3
@@ -47,6 +47,27 @@ adb shell input keyevent 3; sleep 3; shot 6-wznow
 adb shell input tap 170 640; sleep 2; shot 7-ustawienia; adb shell input keyevent 4
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii"
 adb logcat -d -s CarLauncher | tail -30; adb logcat -d | grep -i 'Background activity start' | tail -5
+echo "--- pogoda i pasek Map"
+adb logcat -d -s CarLauncher | grep -q 'pogoda pobrana' && ok "pogoda dla miasta" || no "pogoda dla miasta"
+tap(){ adb shell uiautomator dump /sdcard/u.xml > /dev/null; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1; local p; p=$(python3 - "$1" <<'PY'
+import re,sys
+for n in re.findall(r'<node [^>]*>',open('u.xml',encoding='utf8').read()):
+    if re.search(r'(text|content-desc)="%s"'%re.escape(sys.argv[1]),n):
+        a=list(map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())); print((a[0]+a[2])//2,(a[1]+a[3])//2); break
+PY
+); [ -n "$p" ] && adb shell input tap $p || no "nie widać „$1”"; }
+front(){ adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$1"; }
+adb shell am force-stop com.google.android.apps.maps; home; sleep 3
+tap "Stacje paliw"; sleep 12; front apps.maps && ok "skrót do stacji otwiera Mapy" || no "skrót do stacji"; shot 9-stacje; adb shell input keyevent 3; sleep 3
+tap "Dom"; sleep 3; shot 9-dom-adres; adb shell input text "Warszawa"; adb shell input keyevent 66; sleep 3; adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -q Warszawa && ok "adres domu zapisany" || no "adres domu"
+tap "Dom"; sleep 12; front apps.maps && ok "Dom otwiera nawigację" || no "Dom"; shot 9-nawigacja; adb shell input keyevent 3; sleep 3
+tap "Szukaj w Mapach"; sleep 3; adb shell input text "apteka"; shot 9-szukaj; adb shell input keyevent 66; sleep 8; front apps.maps && ok "szukanie otwiera Mapy" || no "szukanie"; adb shell input keyevent 3; sleep 3
+tap "Szukaj głosem"; sleep 4; shot 9-glos; adb shell input keyevent 4; home; sleep 2
+adb shell am force-stop $P; adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION; adb shell settings put secure location_mode 3; adb shell appops set com.android.shell android:mock_location allow
+adb shell cmd location providers add-test-provider network; adb shell cmd location providers set-test-provider-enabled network true; adb shell cmd location providers set-test-provider-location network --location 50.85,19.97
+adb shell "run-as $P sed -i 's/>50.85;19.97;[^<]*</>here</' shared_prefs/carlauncher.xml; run-as $P rm -f shared_prefs/device.xml"; adb logcat -c; home; for i in 1 2 3; do adb shell cmd location providers set-test-provider-location network --location 50.85,19.97; sleep 4; done; home; sleep 6; shot 9-pogoda-tu
+adb logcat -d -s CarLauncher | grep -q 'pogoda pobrana' && ok "pogoda tam, gdzie auto" || { no "pogoda z położenia"; adb logcat -d -s CarLauncher | tail -5; adb shell dumpsys location | grep -iE 'last location|provider \[' | head; }
+adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii (2)"
 echo "--- plik wydania"; adb uninstall $P > /dev/null
 bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystore k.jks -storepass proba1 -keypass proba1 -alias a -dname CN=proba -keyalg RSA -validity 30 2>/dev/null
 $bt/apksigner sign --ks k.jks --ks-pass pass:proba1 --out r.apk android/app/build/outputs/apk/release/app-release-unsigned.apk; adb install r.apk | tail -1

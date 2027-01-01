@@ -1,5 +1,6 @@
 package io.github.jkusa87art.carlauncher
 
+import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.BroadcastReceiver
@@ -12,6 +13,7 @@ import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
@@ -21,6 +23,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
+import android.speech.RecognizerIntent
+import android.text.InputType
 import android.text.TextUtils
 import android.text.format.DateFormat
 import android.util.Log
@@ -29,6 +33,9 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
@@ -45,6 +52,8 @@ class App(val key: String, val label: String, val icon: Drawable) { val pkg get(
 class HomeActivity : Activity() {
     lateinit var prefs: Prefs
     private lateinit var update: Update
+    private lateinit var weather: Weather
+    private lateinit var sky: LinearLayout
     private lateinit var root: LinearLayout
     private lateinit var clock: TextView
     private lateinit var date: TextView
@@ -56,7 +65,7 @@ class HomeActivity : Activity() {
     private var box: AlertDialog? = null
     private var starting = false
 
-    private val time = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { showTime(); if (front) update.tick() } }
+    private val time = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { showTime(); if (front) { update.tick(); weather.tick() } } }
     private val packages = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { ui.removeCallbacks(again); ui.postDelayed(again, 700) } }
     private val again = Runnable { load() }
 
@@ -67,7 +76,7 @@ class HomeActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        prefs = Prefs(this); update = Update(this)
+        prefs = Prefs(this); update = Update(this); sky = LinearLayout(this); weather = Weather(this, prefs) { showSky() }
         root = LinearLayout(this)
         root.setBackgroundColor(0x99060C14.toInt()) // przyciemnienie tapety, żeby napisy były czytelne w słońcu
         root.setOnApplyWindowInsetsListener { v, i ->
@@ -89,7 +98,7 @@ class HomeActivity : Activity() {
         i.getStringExtra("boot")?.let { k -> ui.postDelayed({ prefs.auto = true; prefs.before = k; prefs.dev.edit().remove("boot").apply(); boot(true) }, 2000) }
     }
 
-    override fun onResume() { super.onResume(); front = true; showTime(); update.back(); update.tick() }
+    override fun onResume() { super.onResume(); front = true; showTime(); update.back(); update.tick(); weather.tick() }
     override fun onPause() { front = false; super.onPause() }
     override fun onDestroy() { box?.dismiss(); update.close(); work.shutdown(); ui.removeCallbacksAndMessages(null); unregisterReceiver(time); unregisterReceiver(packages); super.onDestroy() }
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); build() }
@@ -132,6 +141,8 @@ class HomeActivity : Activity() {
         clock = text("", 78).apply { typeface = android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL) }
         date = text("", 20, 0xFFD5DEE8.toInt(), 2)
         side.addView(clock); side.addView(date, box(MATCH_PARENT, WRAP_CONTENT, top = 6))
+        sky = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        side.addView(sky, box(MATCH_PARENT, WRAP_CONTENT, top = 12))
         side.addView(View(this), box(1, 0, 1f))
         val last = prefs.last?.takeIf { it.left in byKey && it.right in byKey }
         if (last != null) side.addView(LinearLayout(this).apply {
@@ -149,6 +160,7 @@ class HomeActivity : Activity() {
         root.addView(side, box(u(250), MATCH_PARENT, end = 22))
 
         val main = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        if (prefs.maps && apps.any { it.pkg == Known.MAPS }) main.addView(mapsRow(), box(MATCH_PARENT, u(54), end = 0).apply { bottomMargin = u(12) })
         main.addView(text(getString(R.string.two), 20, 0xFFD5DEE8.toInt()), box(WRAP_CONTENT, WRAP_CONTENT))
         main.addView(strip { row ->
             for (p in prefs.sets) { val a = byKey[p.left] ?: continue; val b = byKey[p.right] ?: continue; row.addView(pairTile(p, a, b), box(u(210), MATCH_PARENT, end = 14)) }
@@ -161,7 +173,88 @@ class HomeActivity : Activity() {
         main.addView(text(getString(R.string.one), 20, 0xFFD5DEE8.toInt()), box(WRAP_CONTENT, WRAP_CONTENT, top = 14))
         main.addView(strip { row -> for (a in apps) row.addView(appTile(a), box(u(118), MATCH_PARENT, end = 8)) }, box(MATCH_PARENT, 0, 0.8f, top = 10))
         root.addView(main, box(0, MATCH_PARENT, 1f))
-        showTime()
+        showTime(); showSky()
+    }
+
+    /** Wyszukiwanie w Mapach Google: wpisane, powiedziane albo jednym dotknięciem. */
+    private fun mapsRow() = LinearLayout(this).apply {
+        fun chip(icon: Int, label: String?, color: Int, f: () -> Unit) = LinearLayout(context).apply {
+            gravity = Gravity.CENTER; background = plate(color, 27); setPadding(u(16), 0, u(16), 0)
+            if (icon != 0) addView(ImageView(context).apply { setImageResource(icon); imageTintList = ColorStateList.valueOf(Color.WHITE) }, box(u(24), u(24), end = if (label == null) 0 else 10))
+            if (label != null) addView(text(label, 17))
+            setOnClickListener { f() }
+        }
+        addView(chip(R.drawable.i_search, getString(R.string.search), 0xB3283C50.toInt()) { input(getString(R.string.search), "", false) { find(it) } }.apply { gravity = Gravity.CENTER_VERTICAL }, box(u(270), MATCH_PARENT, end = 8))
+        addView(chip(R.drawable.i_mic, null, 0xB3283C50.toInt()) { voice() }.apply { contentDescription = getString(R.string.speak) }, box(u(58), MATCH_PARENT, end = 8))
+        addView(strip { row ->
+            row.addView(chip(R.drawable.i_home, getString(R.string.home_place), 0xB3283C50.toInt()) { prefs.home?.let(::drive) ?: homeAddress() }.apply { setOnLongClickListener { homeAddress(); true } }, box(WRAP_CONTENT, MATCH_PARENT, end = 8))
+            for (s in listOf(R.string.fuel, R.string.parking, R.string.food, R.string.hotels, R.string.atm, R.string.pharmacy, R.string.shops)) { val n = getString(s); row.addView(chip(0, n, 0x73223344) { find(n) }, box(WRAP_CONTENT, MATCH_PARENT, end = 8)) }
+        }, box(0, MATCH_PARENT, 1f))
+    }
+    private fun maps(u: String) = go { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u)).setPackage(Known.MAPS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    private fun find(q: String) = maps("geo:0,0?q=" + Uri.encode(q))
+    private fun drive(q: String) = maps("google.navigation:q=" + Uri.encode(q))
+    private fun homeAddress() = input(getString(R.string.home_ask), prefs.home.orEmpty(), true) { prefs.home = it.ifEmpty { null }; if (it.isNotEmpty()) say(getString(R.string.home_saved)) }
+    private fun voice() {
+        val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, resources.configuration.locales[0].toLanguageTag()).putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.search))
+        @Suppress("DEPRECATION") runCatching { startActivityForResult(i, 7) }.onFailure { say(getString(R.string.no_voice)) }
+    }
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(code, result, data)
+        if (code == 7 && result == RESULT_OK) data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.takeIf { it.isNotBlank() }?.let(::find)
+    }
+
+    /** Pogoda pod zegarem: teraz i trzy następne dni. Zanim użytkownik wybierze miejsce, jest tu tylko przycisk. */
+    private fun showSky() {
+        sky.removeAllViews(); sky.setOnClickListener(null); sky.isClickable = false
+        val w = prefs.weather; if (w == "off") return
+        fun icon(r: Int) = ImageView(this).apply { setImageResource(r) }
+        val f = weather.now
+        if (w == null) sky.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER; background = plate(0x66223344, 18); addView(icon(R.drawable.w_part), box(u(28), u(28), end = 10)); addView(text(getString(R.string.weather), 18))
+            setOnClickListener { weatherMenu() }
+        }, box(MATCH_PARENT, u(52)))
+        if (f == null) return
+        sky.setOnClickListener { weatherMenu() }
+        sky.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(icon(Sky.icon(f.code)), box(u(46), u(46), end = 10)); addView(text(Sky.degrees(f.temp, weather.fahrenheit), 38), box(WRAP_CONTENT, WRAP_CONTENT, end = 12))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL; addView(text(getString(Sky.text(f.code)), 15, Color.WHITE, 2))
+                w!!.split(';').getOrNull(2)?.let { addView(text(it, 14, 0xFFB9C6D3.toInt())) }
+            }, box(0, WRAP_CONTENT, 1f))
+        })
+        val l = resources.configuration.locales[0]; val day = java.text.SimpleDateFormat("EEE", l)
+        sky.addView(LinearLayout(this).apply {
+            for (d in f.days.drop(1)) addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+                addView(text(day.format(Date(d.at)), 13, 0xFFB9C6D3.toInt()), box(WRAP_CONTENT, WRAP_CONTENT)); addView(icon(Sky.icon(d.code)), box(u(26), u(26), top = 3))
+                addView(text("${Sky.degrees(d.high, weather.fahrenheit)} / ${Sky.degrees(d.low, weather.fahrenheit)}", 14), box(WRAP_CONTENT, WRAP_CONTENT, top = 3))
+            }, box(0, WRAP_CONTENT, 1f))
+        }, box(MATCH_PARENT, WRAP_CONTENT, top = 8))
+    }
+
+    private fun weatherMenu() = ask(getString(R.string.weather), listOf(R.string.weather_here, R.string.city, R.string.weather_off).map(::getString)) { i ->
+        when (i) {
+            0 -> if (weather.allowed()) setWeather("here") else requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), 8)
+            1 -> input(getString(R.string.city), "", false) { city(it) }
+            else -> setWeather("off")
+        }
+    }
+    private fun setWeather(w: String) { prefs.weather = w; weather.changed() }
+    override fun onRequestPermissionsResult(code: Int, names: Array<String>, r: IntArray) { super.onRequestPermissionsResult(code, names, r); if (code == 8 && r.firstOrNull() == PackageManager.PERMISSION_GRANTED) setWeather("here") }
+    private fun city(name: String) {
+        val l = resources.configuration.locales[0].language
+        if (!work.isShutdown) work.execute {
+            val p = Weather.find(l, name)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (p.isNullOrEmpty()) say(getString(R.string.city_none))
+                else ask(getString(R.string.city), p.map { if (it.about.isEmpty()) it.name else "${it.name} · ${it.about}" }) { i -> setWeather(String.format(Locale.ROOT, "%.2f;%.2f;%s", p[i].lat, p[i].lon, p[i].name.replace(';', ' '))) }
+            }
+        }
     }
 
     private fun strip(fill: (LinearLayout) -> Unit) = HorizontalScrollView(this).apply {
@@ -235,6 +328,15 @@ class HomeActivity : Activity() {
         box?.dismiss()
         box = AlertDialog.Builder(this).setTitle(title).setItems(items.toTypedArray()) { _, i -> box = null; pick(i) }.setNegativeButton(android.R.string.cancel, null).setOnDismissListener { if (it === box) box = null }.show()
     }
+    private fun input(title: String, old: String, empty: Boolean, done: (String) -> Unit) {
+        box?.dismiss()
+        val e = EditText(this).apply { setText(old); setSelection(old.length); inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS; imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI }
+        val f = { val s = e.text.toString().trim(); box?.dismiss(); if (s.isNotEmpty() || empty) done(s) }
+        e.setOnEditorActionListener { _, _, _ -> f(); true }
+        box = AlertDialog.Builder(this).setTitle(title).setView(FrameLayout(this).apply { setPadding(u(20), u(6), u(20), 0); addView(e) }).setPositiveButton(android.R.string.ok) { _, _ -> f() }
+            .setNegativeButton(android.R.string.cancel, null).setOnDismissListener { if (it === box) box = null }.create()
+        box!!.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE); box!!.show(); e.requestFocus()
+    }
     private fun add() = ask(getString(R.string.pick_left), apps.map { it.label }) { l ->
         val rest = apps.filter { it.key != apps[l].key }; val left = apps[l].key
         ask(getString(R.string.pick_right), rest.map { it.label }) { r -> prefs.sets = prefs.sets + Pair2(left, rest[r].key); build() }
@@ -252,6 +354,9 @@ class HomeActivity : Activity() {
         l += getString(R.string.auto, if (prefs.auto) on else off) to { prefs.auto = !prefs.auto; if (prefs.auto && prefs.before != null && !Settings.canDrawOverlays(this)) overlay() else settings() }
         l += getString(R.string.before, prefs.before?.let { byKey[it]?.label } ?: off) to { ask(getString(R.string.before, ""), listOf(off) + apps.map { it.label }) { i -> prefs.before = if (i == 0) null else apps[i - 1].key; if (prefs.auto && i > 0 && !Settings.canDrawOverlays(this)) overlay() else settings() } }
         l += getString(R.string.way, prefs.way) to { prefs.way = prefs.way % 3 + 1; settings() }
+        l += getString(R.string.weather) to { weatherMenu() }
+        l += getString(R.string.maps_row, if (prefs.maps) on else off) to { prefs.maps = !prefs.maps; build(); settings() }
+        l += getString(R.string.home_ask) to { homeAddress() }
         l += getString(R.string.home) to { go { startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         l += getString(R.string.system) to { go { startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         l += getString(R.string.language) to { language() }

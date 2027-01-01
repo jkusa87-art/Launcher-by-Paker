@@ -22,6 +22,8 @@ Suma kontrolna jest w pliku `SHA256SUMS.txt` przy wydaniu. **[Masz ostrzeżenie 
 ## Jak używać
 
 - Zestaw dodajesz przyciskiem „Nowy zestaw”. Przytrzymaj zestaw, żeby zamienić strony, przesunąć go albo usunąć.
+- Pasek u góry szuka w Mapach Google: wpisz, powiedz albo dotknij „Dom”, „Stacje paliw” i innych skrótów.
+- Pogodę włączysz pod zegarem: według położenia auta albo dla wpisanego miasta.
 - Lewy brzeg zostaje wolny, np. na pasek Yanosika. Możesz to wyłączyć w ustawieniach.
 - W ustawieniach włączysz start razem z autem: najpierw aplikacja w tle, potem ostatni zestaw.
 - Gdy podział nie działa w Twoim radiu, zmień „Sposób podziału” w ustawieniach.

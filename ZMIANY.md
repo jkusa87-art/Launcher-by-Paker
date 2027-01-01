@@ -1,13 +1,19 @@
-**Tylko na telewizor i przystawki. Nie instaluj na telefonie ani tablecie.** Wersja testowa.
+## Launcher do samochodu: `Car-Launcher-Android.apk`
 
-Nowe w 0.4.0:
+Nowe w 0.4.1:
 
-- Matowe szkło: pod kafelkami widać rozmytą tapetę, a ich krawędzie są delikatnie podświetlone. Można je wyłączyć w ustawieniach launchera
-- Jednolite kafelki: ustaw „Kafelki aplikacji” na „ikona i nazwa”, a zniknie mieszanka białych i kolorowych banerów
-- Pogoda przy zegarze: wpisz miasto w ustawieniach launchera (domyślnie wyłączona)
-- Powitanie po włączeniu telewizora z godziną, datą i pogodą. Dowolny przycisk je skraca
-- Czytelniejszy zegar i napisy na jasnych tapetach, niższy rząd ustawień
+- Pogoda pod zegarem: teraz i na trzy następne dni, według położenia auta albo dla wpisanego miasta (domyślnie wyłączona)
+- Pasek Map: szukanie tekstem i głosem, „Dom” z nawigacją oraz stacje paliw, parkingi, restauracje, hotele, bankomaty, apteki i sklepy
+- Pewniejsza zamiana stron w zestawach
+
+Do radia samochodowego albo przystawki z Androidem 12L lub nowszym.
+
+## Launcher na telewizor: `Launcher-Android.apk`
+
+Bez zmian od 0.4.0. Tylko na telewizor i przystawki, nie na telefon ani tablet.
+
+Dane pogodowe: MET Norway.
 
 ---
 
-**For TVs and TV boxes only, not for phones or tablets.** Test version. New in 0.4.0: frosted glass tiles with the blurred wallpaper behind them, an “icon and name” look for all apps instead of mixed banners, weather next to the clock (off until you enter a city), a greeting when the TV turns on, and clearer text on bright wallpapers.
+**Car launcher** (`Car-Launcher-Android.apk`, Android 12L or newer): weather under the clock for the car’s location or a city (off until you choose), and a Maps bar with text and voice search, Home navigation and shortcuts to fuel, parking, food and more. **TV launcher** (`Launcher-Android.apk`): no changes since 0.4.0. Weather data: MET Norway.

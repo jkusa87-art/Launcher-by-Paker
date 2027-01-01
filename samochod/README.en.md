@@ -22,6 +22,8 @@ The checksum is in `SHA256SUMS.txt` next to the release. **[Got a warning or a p
 ## How to use
 
 - Add a pair with “New pair”. Hold a pair to swap sides, move or remove it.
+- The bar at the top searches Google Maps: type, speak or tap “Home”, “Fuel stations” and other shortcuts.
+- Turn on the weather under the clock: for the car’s location or a city you enter.
 - The left edge stays free for floating bars of other apps. You can turn this off in settings.
 - In settings you can turn on the start with the car: first a background app, then the last pair.
 - If the split does not work on your radio, change “Split method” in settings.

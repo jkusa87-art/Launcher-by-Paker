@@ -19,5 +19,15 @@ class Prefs(c: Context) {
     var before: String? get() = sp.getString("before", null); set(v) = sp.edit().putString("before", v).apply()
     /** 1 przez puste okno, 2 oba okna naraz, 3 jedno po drugim */
     var way: Int get() = sp.getInt("way", 1).coerceIn(1, 3); set(v) = sp.edit().putInt("way", v).apply()
+    /** pogoda: null = jeszcze nie wybrano, "off", "here" = tam, gdzie auto, albo „szerokość;długość;miasto” */
+    var weather: String? get() = sp.getString("weather", null); set(v) = sp.edit().putString("weather", v).apply()
+    /** adres pod przyciskiem „Dom”, zostaje na urządzeniu */
+    var home: String? get() = sp.getString("home", null); set(v) = sp.edit().putString("home", v).apply()
+    /** pasek wyszukiwania w Mapach */
+    var maps: Boolean get() = sp.getBoolean("maps", true); set(v) = sp.edit().putBoolean("maps", v).apply()
     var lang: String? get() = sp.getString("lang", null); set(v) = sp.edit().putString("lang", v).commit().let { }
+
+    companion object {
+        fun spot(s: String): Pair<Double, Double>? = s.split(';').let { p -> (p.getOrNull(0)?.toDoubleOrNull() ?: return null) to (p.getOrNull(1)?.toDoubleOrNull() ?: return null) }
+    }
 }

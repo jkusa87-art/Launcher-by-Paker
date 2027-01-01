@@ -3,6 +3,9 @@
     <!-- internet: tylko sprawdzanie i pobieranie nowych wersji launchera z GitHuba -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- przybliżone położenie: tylko pogoda „tam, gdzie jestem”, po wybraniu przez użytkownika -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- tylko gdy użytkownik włączy start razem z autem: bez tej zgody Android nie pozwala otworzyć zestawu po uruchomieniu Yanosika w tle -->

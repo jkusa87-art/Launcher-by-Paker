@@ -60,11 +60,12 @@ class SideActivity : Activity() {
         super.onResume()
         if (step > 0) return
         step = 1
-        ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 250 else 2000)
+        ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 450 else 2000)
     }
     @Deprecated("Deprecated in Java")
-    override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 250) }
+    override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 450) }
 
+    // krótka przerwa przed lewą stroną: zaraz po zmianie Android potrafi otworzyć ją jeszcze poza podziałem
     private fun left() {
         if (step != 1) return
         step = 2; ui.removeCallbacksAndMessages(null); Log.i("CarLauncher", "w podziale: $isInMultiWindowMode")
