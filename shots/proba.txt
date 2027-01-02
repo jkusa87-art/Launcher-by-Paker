@@ -1,0 +1,103 @@
+Android 13, Override size: 1920x720
+Success
+Success
+Success
+radio=io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity wideo=io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity mapy=com.google.android.apps.maps/com.google.android.maps.MapsActivity chrome=com.android.chrome/com.google.android.apps.chrome.Main
+Success
+pl.xml: 1 file pushed, 0 skipped. 1.4 MB/s (98 bytes in 0.000s)
+OK   1. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   2. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   3. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   4. io.github.jkusa87art.radio | com.google.android.apps.maps (sposób 1): lewa/prawa
+OK   5. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   6. io.github.jkusa87art.video | com.google.android.apps.maps (sposób 1): lewa/prawa
+OK   7. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   8. io.github.jkusa87art.radio | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   9. io.github.jkusa87art.video | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   10. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   11. com.android.chrome | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   12. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+Warning: Activity not started, its current task has been brought to the front
+OK   13. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+OK   14. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   15. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+--- losowa kolejność
+OK   16. io.github.jkusa87art.video | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   17. io.github.jkusa87art.radio | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   18. com.android.chrome | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   19. io.github.jkusa87art.radio | com.android.chrome (sposób 1): lewa/prawa
+OK   20. com.google.android.apps.maps | com.android.chrome (sposób 1): lewa/prawa
+OK   21. com.android.chrome | com.google.android.apps.maps (sposób 1): lewa/prawa
+OK   22. io.github.jkusa87art.video | com.android.chrome (sposób 1): lewa/prawa
+OK   23. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   24. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+OK   25. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+OK   26. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 1): lewa/prawa
+--- pozostałe sposoby (dla porównania)
+OK   27. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 3): lewa/prawa
+OK   28. com.google.android.apps.maps | io.github.jkusa87art.video (sposób 3): lewa/prawa
+BŁĄD 29. io.github.jkusa87art.radio | com.google.android.apps.maps (sposób 3): lewa aplikacja=pełny, prawa=brak
+  * Task{66e5ab3 #17 type=standard A=10174:io.github.jkusa87art.radio true fullscreen 1}
+  * Task{66c25d5 #15 type=recents false fullscreen 1}
+    * Task{75131ea #16 type=recents I=com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActiv
+  * Task{7fd9bbe #71 type=standard A=10125:com.android.chrome false fullscreen 1}
+  * Task{1568311 #80 type=standard A=10141:com.google.android.apps.maps false fullscreen 1}
+  * Task{7592a74 #51 type=standard A=10175:io.github.jkusa87art.video false fullscreen 1}
+  * Task{3fd3702 #10 type=undefined false fullscreen 2}
+    * Task{4df1c05 #12 type=undefined false multi-window 0}
+    * Task{cd34b7c #11 type=undefined false multi-window 0}
+--- jak po uruchomieniu auta: aplikacja w tle, potem ostatni zestaw
+OK   30. com.google.android.apps.maps | io.github.jkusa87art.radio (sposób 1): lewa/prawa
+w tle: brak
+OK   start auta: lewa/prawa
+OK   bez awarii
+01-02 16:50:16.527  4421  4421 I CarLauncher: pusta połowa: prawa, próba 1
+01-02 16:50:23.820  4421  4421 I CarLauncher: zestaw com.android.chrome/com.google.android.apps.chrome.Main|com.google.android.apps.maps/com.google.android.maps.MapsActivity, sposób 1
+01-02 16:50:24.656  4421  4421 I CarLauncher: w podziale: true
+01-02 16:50:26.626  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:50:36.222  4421  4421 I CarLauncher: zestaw io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity|com.android.chrome/com.google.android.apps.chrome.Main, sposób 1
+01-02 16:50:37.033  4421  4421 I CarLauncher: w podziale: true
+01-02 16:50:39.089  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:50:48.653  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 1
+01-02 16:50:49.679  4421  4421 I CarLauncher: w podziale: true
+01-02 16:50:52.178  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:50:53.980  4421  4421 I CarLauncher: pusta połowa: prawa, próba 1
+01-02 16:51:01.075  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity, sposób 1
+01-02 16:51:02.083  4421  4421 I CarLauncher: w podziale: true
+01-02 16:51:04.462  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:51:13.479  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 1
+01-02 16:51:14.206  4421  4421 I CarLauncher: w podziale: true
+01-02 16:51:16.075  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:51:30.404  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity, sposób 1
+01-02 16:51:31.112  4421  4421 I CarLauncher: w podziale: true
+01-02 16:51:32.926  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:51:34.733  4421  4421 I CarLauncher: pusta połowa: prawa, próba 1
+01-02 16:51:42.790  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 3
+01-02 16:51:55.182  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity, sposób 3
+01-02 16:52:07.591  4421  4421 I CarLauncher: zestaw io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity|com.google.android.apps.maps/com.google.android.maps.MapsActivity, sposób 3
+01-02 16:52:19.964  4421  4421 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 1
+01-02 16:52:20.817  4421  4421 I CarLauncher: w podziale: true
+01-02 16:52:22.697  4421  4421 I CarLauncher: próba 1, podział: true
+01-02 16:52:45.129 10392 10392 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 1
+01-02 16:52:46.291 10392 10392 I CarLauncher: w podziale: true
+01-02 16:52:48.564 10392 10392 I CarLauncher: próba 1, podział: true
+01-02 16:52:45.130   485   911 W ActivityTaskManager: Background activity start for io.github.jkusa87art.launcher allowed because SYSTEM_ALERT_WINDOW permission is granted.
+--- pogoda i pasek Map
+OK   pogoda dla miasta
+OK   skrót do stacji otwiera Mapy
+OK   adres domu zapisany
+OK   Dom otwiera nawigację
+OK   szukanie otwiera Mapy
+OK   pogoda tam, gdzie auto
+OK   bez awarii (2)
+--- motywy
+--- przejście ze starego launchera do samochodu
+Success
+pl.xml: 1 file pushed, 0 skipped. 1.4 MB/s (98 bytes in 0.000s)
+pl.xml: 1 file pushed, 0 skipped. 2.3 MB/s (171 bytes in 0.000s)
+OK   stary launcher proponuje nowy
+Success
+OK   ustawienia przeniesione
+OK   język przeniesiony
+OK   bez awarii (3)
