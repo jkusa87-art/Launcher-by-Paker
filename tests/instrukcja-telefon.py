@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Ekrany instrukcji „Jak to działa” z telefonu i samochodu: emulator telefonu (obraz google_apis, bo zmieniamy język Androida), wersja debug.
 Użycie: python3 tests/instrukcja-telefon.py pl,en…   Wynik: shots/<język>/p-*.webp i telefon.json (piksele ekranu)."""
-import html, io, json, pathlib, re, subprocess, sys, time, urllib.request
+import html, io, json, os, pathlib, re, subprocess, sys, time, urllib.request
 from PIL import Image
 P = "io.github.jkusa87art.launcher"; RES = pathlib.Path("android/app/src/main/res"); G = "https://github.com/jkusa87-art/"
 LOC = dict(pl="pl-PL", en="en-US", de="de-DE", fr="fr-FR", es="es-ES", it="it-IT", pt="pt-BR", nl="nl-NL", cs="cs-CZ", sk="sk-SK", uk="uk-UA", ru="ru-RU", tr="tr-TR", zh="zh-CN")
+OWN = dict(pl="Polski", en="English", de="Deutsch", fr="Français", es="Español", it="Italiano", pt="Português", nl="Nederlands", cs="Čeština", sk="Slovenčina", uk="Українська", ru="Русский", tr="Türkçe", zh="中文")
+ONLY = "pasek" in os.environ.get("GITHUB_REF_NAME", "")  # gałąź z „pasek” w nazwie: tylko mały pasek w samochodzie
 def adb(*a, raw=False, t=90):
     r = subprocess.run(["adb", *a], capture_output=True, timeout=t); return r.stdout if raw else r.stdout.decode("utf8", "replace")
 sh = lambda *a: adb("shell", *a)
@@ -50,10 +52,10 @@ class Lang:
                 if hit: return hit[-1 if tail else 0]
             N = None; time.sleep(1)
         raise AssertionError(f"{self.l}: nie widać {keys}: {[n['t'] or n['d'] for n in nodes() if n['t'] or n['d']][:30]}")
-    def shot(self, name, *at):
+    def shot(self, name, *at, over=False):
         time.sleep(.6); N = nodes(); im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p", raw=True))).convert("RGB")
         foreign = {n["p"] for n in N} - {P, "com.android.systemui"}
-        if P not in {n["p"] for n in N}: raise AssertionError(f"{self.l}/{name}: inny program na ekranie: {foreign}")
+        if not over and P not in {n["p"] for n in N}: raise AssertionError(f"{self.l}/{name}: inny program na ekranie: {foreign}")
         self.meta[name] = dict(size=im.size, box=next((n["b"] for n in N if n["id"] == "android:id/parentPanel"), None), tap=list(at))
         k = 540 / im.width if im.width < im.height else 1280 / im.width
         im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(self.dir / f"{name}.webp", "WEBP", quality=72, method=6); print(self.l, name, flush=True)
@@ -88,7 +90,37 @@ class Lang:
             self.shot("c-maps", self.find("c_fuel")); g = self.find("c_settings"); self.shot("c-auto1", g); tap(g); m = self.find("launcher_settings"); self.shot("c-menu-ust", m); tap(m); self.shot("c-auto2", self.find("c_auto"))
             self.start("CAR"); self.tabs("c-")
         finally: sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4)
-    def run(self): self.phone(); self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
+    def ready(self, pkg):
+        """Pierwsze uruchomienie programu, który stanie pod paskiem: wybór języka w programach Paker, pominięcie logowania w Mapach."""
+        sh("am", "force-stop", pkg); sh("monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(12)
+        for i in range(5):
+            N = [n for n in nodes() if n["p"] == pkg and (n["t"] or n["d"])]; own = [n["b"] for n in N if n["t"] == OWN[self.l]]; W = max([n["b"][2] for n in N] or [1])
+            print(self.l, pkg, i, [(n["t"] or n["d"])[:24] for n in N][:24], flush=True); adb("exec-out", "screencap", "-p", raw=True)
+            if "maps" in pkg: hit = [n["b"] for n in N if n["t"] and len(n["t"]) < 14 and n["b"][0] > W * .6 and n["b"][3] < 420][:1] if len(N) < 9 else []
+            elif own and any(n["t"] == "中文" for n in N):
+                tap(own[0]); time.sleep(2); low = next(n["b"][3] for n in N if n["t"] == "中文"); N = nodes(); hit = [n["b"] for n in N if n["t"] and n["b"][1] >= low - 4][:1] if any(n["t"] == "中文" for n in N) else []
+            else: hit = []
+            if not hit and not own: break
+            if hit: tap(hit[0])
+            time.sleep(4)
+        (pathlib.Path("shots") / f"gotowe-{self.l}-{pkg.split('.')[-1]}.png").write_bytes(adb("exec-out", "screencap", "-p", raw=True))
+    def strip(self):
+        """Mały pasek nad aplikacjami: druga zakładka, schowanie strzałką, powrót z kreski przy krawędzi."""
+        M, R, V = "com.google.android.apps.maps", "io.github.jkusa87art.radio", "io.github.jkusa87art.video"
+        for x in (M, R, V): self.ready(x)
+        sh("appops", "set", P, "SYSTEM_ALERT_WINDOW", "allow"); sh("cmd", "package", "set-home-activity", P + "/.Home"); sh("wm", "size", "1920x720"); sh("wm", "density", "200"); time.sleep(5)
+        def frame():
+            f = re.search(r"Zakładki[\s\S]{0,4000}?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", sh("dumpsys", "window", "windows")); assert f, self.l + ": nie ma paska"; return [int(v) for v in f.groups()]
+        def cell(y, h): f = frame(); return [f[0] + 6, f[1] + y - h // 2, f[2] - 6, f[1] + y + h // 2]
+        try:
+            self.start("CAR"); sh("am", "start", "-W", "-n", P + "/.HomeActivity", "--ei", "tab", "1"); time.sleep(14)
+            b = cell(178, 62); self.shot("c-pasek1", b, over=True); tap(b); time.sleep(7)
+            f = frame(); b = [f[0] + 6, f[3] - 46, f[2] - 6, f[3] - 8]; self.shot("c-pasek2", b, over=True); tap(b); time.sleep(2)
+            self.shot("c-pasek3", frame(), over=True)
+        finally: sh("run-as " + P + " sed -i '/stripOpen/d' shared_prefs/device.xml"); sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4)
+    def run(self):
+        if not ONLY: self.phone(); self.car()
+        self.strip(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
 
 adb("root"); time.sleep(3); adb("wait-for-device")
 for r, f in [("Radio", "Radio"), ("Video", "Video"), ("IPTV", "IPTV"), ("PDF-Reader", "PDFReader"), ("QR", "QR")]:
