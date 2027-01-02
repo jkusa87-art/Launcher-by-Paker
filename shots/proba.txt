@@ -1,0 +1,57 @@
+Success
+Success
+Success
+Success
+Success
+OK   powitanie
+pl.xml: 1 file pushed, 0 skipped. 0.6 MB/s (43 bytes in 0.000s)
+OK   Home otwiera launcher
+name="home">[{&quot;n&quot;:&quot;Paker&quot;,&quot;k&quot;:[&quot;io.github.jkusa87art.iptv\/io.github.jkusa87art.iptv.MainActivity&quot;,&quot;io.github.jkusa87art.pakerreader\/crc6489a14dd38fe3a4bb.MainActivity&quot;,&quot;io.github.jkusa87art.qr\/io.github.jkusa87art.qr.MainActivity&quot;,&quot;io.github.jkusa87art.radio\/io.github.jkusa87art.radio.MainActivity&quot;]},&quot;com.google.android
+OK   menu Start: skróty
+NIE MA: ['Aparat']
+OK   Wstecz zamyka menu
+OK   szukanie
+OK   propozycja kontaktów
+OK   kontakty
+--- folder i menu aplikacji
+OK   przytrzymanie otwiera menu
+OK   usuwanie z ekranu
+OK   przeciągnięcie tworzy folder
+--- motywy
+OK   zmiana motywu, ustawienia zostają
+--- menu ustawień
+OK   wygląd jednym przyciskiem
+OK   lista języków
+--- widżet
+NIE MA: ['Done', 'Save', 'Gotowe']
+OK   widżet na ekranie
+--- kropki
+01-02 12:45:47.460   499   565 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=io.github.jkusa87art.launcher/.phone.Dots (has extras) }
+01-02 12:45:47.465   499   499 V NotificationListeners: 0 notification listener service connected: ComponentInfo{io.github.jkusa87art.launcher/io.github.jkusa87art.launcher.phone.Dots}
+OK   usługa kropek działa
+--- PIN
+OK   PIN ustawiony
+OK   ustawienia za PIN-em
+--- zmiana rodzaju
+OK   ekran samochodu
+OK   ekran telewizora
+OK   powrót na ekran telefonu
+--------- beginning of main
+01-02 12:41:09.813  4336  4445 I Launcher: aktualizacja: najnowsza 0.7.0, jest 0.7.1
+01-02 12:41:11.114  4336  4443 I Launcher: tapety: 24 propozycji
+01-02 12:41:11.412  4336  4443 I Launcher: tapety: 15 pasuje
+01-02 12:46:38.919  8814  8844 I Launcher: aktualizacja: najnowsza 0.7.0, jest 0.7.1
+OK   bez awarii
+--- tapety z internetu
+OK   tapety: 8
+01-02 12:41:09.813  4336  4445 I Launcher: aktualizacja: najnowsza 0.7.0, jest 0.7.1
+01-02 12:41:11.114  4336  4443 I Launcher: tapety: 24 propozycji
+01-02 12:41:11.412  4336  4443 I Launcher: tapety: 15 pasuje
+01-02 12:46:38.919  8814  8844 I Launcher: aktualizacja: najnowsza 0.7.0, jest 0.7.1
+--- plik wydania
+All files should be loaded. Notifying the device.
+Install command complete in 1284 ms
+TotalTime: 1330
+OK   wydanie: menu Start
+OK   wydanie bez awarii
+           TOTAL PSS:    40552            TOTAL RSS:   168788      TOTAL SWAP (KB):        0
