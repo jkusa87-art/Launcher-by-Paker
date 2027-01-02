@@ -71,13 +71,19 @@ class Lang:
         W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm", "size"))[-1]); y = self.find("p_menu")[1] - 260; empty = [W // 2 - 90, y - 60, W // 2 + 90, y + 60]
         self.shot("p-wid1", empty); hold(empty); self.shot("p-wid2", self.find("p_widget"))
         self.start("PHONE"); g = self.find("launcher_settings"); self.shot("p-look1", g); tap(g); o = self.find("sk_3"); self.shot("p-look2", o); tap(o); time.sleep(3); self.shot("p-look3"); back(); time.sleep(1); self.shot("p-look4")
+        self.start("PHONE"); self.tabs("p-")
+    def tabs(self, p):
+        """Nowa zakładka: plus, pierwsza aplikacja, druga obok, gotowa."""
+        item = lambda i: [n["b"] for n in nodes() if n["id"] == "android:id/text1"][i]
+        b = self.find("t_add"); self.shot(p + "tab1", b); tap(b); a = item(0); self.shot(p + "tab2", a); tap(a); a = item(1); self.shot(p + "tab3", a); tap(a); time.sleep(2); self.shot(p + "tab4")
     def car(self):
         sh("wm", "size", "1920x720"); sh("wm", "density", "200"); time.sleep(5)
         try:
             self.start("CAR"); a = self.find("c_add"); self.shot("c-add1", a); tap(a); self.shot("c-add2", *[n["b"] for n in nodes() if n["id"] == "android:id/text1"][:1]); tap(next(n["b"] for n in nodes() if n["id"] == "android:id/text1")); self.shot("c-add3", *[n["b"] for n in nodes() if n["id"] == "android:id/text1"][1:2]); back()
-            s = next((n["b"] for n in nodes() if " + " in n["d"] and n["b"][1] > 150), None); assert s, self.l + ": nie ma zestawu"
+            s = next((n["b"] for n in nodes() if " + " in n["d"] and not n["d"].startswith(self.T["tabs"]) and n["b"][1] > 150), None); assert s, self.l + ": nie ma zestawu"
             self.shot("c-set1", s); hold(s); self.shot("c-set2", self.find("c_swap")); back()
             self.shot("c-maps", self.find("c_fuel")); g = self.find("c_settings"); self.shot("c-auto1", g); tap(g); self.shot("c-auto2", self.find("c_auto"))
+            self.start("CAR"); self.tabs("c-")
         finally: sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4)
     def run(self): self.phone(); self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
 
