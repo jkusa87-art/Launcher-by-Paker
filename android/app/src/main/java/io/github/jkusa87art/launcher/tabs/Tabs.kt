@@ -48,6 +48,14 @@ object Tabs {
     /** otwarta zakładka: 0 to pulpit, -1 to aplikacja spoza zakładek */
     var now = 0
     private var two = false
+    /** Zestaw otwarty z kafelka albo po uruchomieniu auta: pasek ma wiedzieć, że ekran jest podzielony i która to zakładka. */
+    fun mark(c: Context, p: Pair2) { now = list(c).indexOfFirst { it.apps == listOf(p.left, p.right) }.let { if (it < 0) -1 else it + 1 }; two = true }
+
+    private var after: (() -> Unit)? = null
+    /** Tylko próby: udaje radio, które wolno wraca na pulpit. */
+    var slow = 0L
+    /** Pulpit jest już na ekranie. Dopiero teraz wolno układać okna. */
+    fun arrived() { val f = after ?: return; after = null; ui.removeCallbacksAndMessages(null); ui.postDelayed({ f() }, 350) }
 
     private fun sp(c: Context) = Prefs(c).sp
     fun on(c: Context) = sp(c).getBoolean("tabsOn", true)
@@ -77,7 +85,7 @@ object Tabs {
     // ---------- otwieranie ----------
 
     fun home(c: Context) {
-        now = 0; two = false; ui.removeCallbacksAndMessages(null); Split.drop()
+        now = 0; two = false; after = null; ui.removeCallbacksAndMessages(null); Split.cancel()
         c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     }
 
@@ -87,20 +95,22 @@ object Tabs {
         val apps = t.apps.filter { app(c, it) != null }
         if (apps.isEmpty()) return fail(c)
         Log.i("CarLauncher", "zakładka $n: $t")
-        ui.removeCallbacksAndMessages(null)
-        val pair = apps.size == 2 && Split.works; val split = two; val seen = two && now > 0
+        ui.removeCallbacksAndMessages(null); after = null
+        val pair = apps.size == 2 && Split.works; val split = two || Split.kept || now < 1
         now = n; two = pair
         fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "zakładka: $it"); fail(c) } }
         // z pary na parę: wspólna aplikacja zostaje na miejscu; ponowne dotknięcie tej samej zakładki układa ją od nowa
-        fun desk(f: () -> Unit) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; ui.postDelayed({ now = n; two = pair; go(f) }, 700) }
+        fun desk(f: () -> Unit) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; val next = { now = n; two = pair; go(f) }; after = next
+            // stałe opóźnienie nie wystarczało na wolniejszych radiach: okna układały się na starym podziale i jedna połowa zostawała czarna
+            ui.postDelayed({ if (after === next) { Log.i("CarLauncher", "pulpit nie przyszedł"); after = null; next() } }, 5000) }
         if (pair) {
             val p = Pair2(apps[0], apps[1]); val way = Prefs(c).way
             // układanie od nowa zawsze przez pulpit: wprost z innego podziału jedna połowa potrafi zostać czarna
-            fun whole() { Split.drop(); if (split && c !is Activity) desk { Split.open(c, p, way) } else go { Split.open(c, p, way) } }
-            if (!seen || !Split.swap(c, p, way, ::whole)) whole()
+            fun whole() { Split.cancel(); if (c !is Activity) desk { Split.open(c, p, way) } else go { Split.open(c, p, way) } }
+            if (c is Activity || !Split.swap(c, p, way, ::whole)) whole()
         }
         else {
-            Split.drop()
+            Split.cancel()
             if (apps.size == 2) Toast.makeText(c, R.string.c_old, Toast.LENGTH_LONG).show()
             // z podzielonego ekranu najpierw na pulpit, inaczej aplikacja zajęłaby tylko jedną połowę
             if (split && c !is Activity) desk { c.startActivity(Split.app(apps[0])) }

@@ -40,7 +40,7 @@ object Strip {
     /** ile ekranów launchera jest widocznych; przez chwilę bywają dwa, a uchwyt na pulpicie jest niepotrzebny */
     private var home = 0
     /** Launcher na ekranie. true: trzeba odświeżyć pasek, bo otwarta była inna zakładka. */
-    fun enter(): Boolean { home++; hide(); io.github.jkusa87art.launcher.car.Split.drop(); return (Tabs.now != 0).also { Tabs.now = 0 } }
+    fun enter(): Boolean { home++; hide(); io.github.jkusa87art.launcher.car.Split.drop(); return (Tabs.now != 0).also { Tabs.now = 0; Tabs.arrived() } }
     fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1
         k = Tabs.unit(a); base = Point().also { @Suppress("DEPRECATION") a.windowManager.defaultDisplay.getRealSize(it) }; wide = base.x > base.y
         show(a.applicationContext)

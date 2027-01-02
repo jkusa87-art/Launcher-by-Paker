@@ -63,6 +63,12 @@ adb shell input keyevent 3; sleep 4; desk "Home z pary"
 home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 40 $(($(y0)+T1)) 40 80 600; sleep 1; shot 09-pasek-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep barY && ok "miejsce paska zapamiętane" || no "miejsce paska"
 adb shell input keyevent 3; sleep 3; python3 tests/stuk.py "Nowa zakładka"; sleep 1; shot 10-nowa; python3 tests/stuk.py "Radio by Paker"; sleep 1; shot 11-druga; python3 tests/stuk.py "Tylko jedna aplikacja"; sleep 2; shot 12-dodana
 adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '#10;1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }
+# droga z samochodu: mapa z radiem otwiera się z kafelka (albo po starcie auta), potem przełączanie z paska
+for w in 0 2500; do adb shell input keyevent 3; sleep 4; home --es set "'$L|$R'" --ei slow $w; sleep $((11+w/500)); pair "zestaw z kafelka (opóźnienie $w ms)"; [ $w = 0 ] && shot 14-z-kafelka
+for i in 1 2; do c $T3; sleep $((5+w/500)); pv "z kafelka na wideo ($w ms, $i)"; c $T1; sleep $((5+w/500)); pair "i znów radio ($w ms, $i)"; done
+c $T1; sleep $((9+w/500)); pair "układanie od nowa ($w ms)"; blank && no "czarna połowa ($w ms)" || ok "bez czarnej połowy ($w ms)"; c $T3; sleep 1; c $T1; sleep $((12+w/500)); pair "dwa szybkie dotknięcia ($w ms)"; adb shell input keyevent 3; sleep 5; done
+# przełączenie, zanim pierwszy zestaw zdąży się ułożyć
+home --es set "'$L|$R'"; sleep 2; c $T3; sleep 12; pv "przełączenie w trakcie układania"; blank && no "czarna połowa w trakcie" || ok "bez czarnej połowy w trakcie"
 for i in 1 2 3; do adb shell input keyevent 3; sleep 3; adb logcat -c; adb shell am force-stop ${L%%/*}; home --es set "'$L|$R'" --ei way 9; sleep 12; pair "pusta lewa połowa sama się wypełnia ($i)"; adb logcat -d -s CarLauncher | grep -q 'pusta połowa: lewa' && ok "pusta połowa zauważona ($i)" || no "pusta połowa niezauważona ($i)"; blank && no "puste okno na wierzchu" || true; [ $i = 1 ] && shot 13-wypelniona; done; adb logcat -d -s CarLauncher | tail -20
 echo "--- telefon"
 adb shell wm size 1080x2340; adb shell wm density 420; sleep 4; set_tabs; adb shell "run-as $P sed -i 's#>CAR<#>PHONE<#;s#</map>#<boolean name=\"welcome\" value=\"true\" /></map>#' shared_prefs/device.xml"; adb shell input keyevent 3; sleep 6; shot 20-telefon

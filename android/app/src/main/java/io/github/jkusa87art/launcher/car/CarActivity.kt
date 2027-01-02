@@ -104,14 +104,14 @@ class CarActivity : Base() {
         if (BuildConfig.DEBUG) test(intent)
     }
 
-    override fun onStart() { super.onStart(); if (Strip.enter() && apps.isNotEmpty()) build(); walls.start() }
+    override fun onStart() { if (BuildConfig.DEBUG && Tabs.slow > 0) Thread.sleep(Tabs.slow); super.onStart(); if (Strip.enter() && apps.isNotEmpty()) build(); walls.start() }
     override fun onStop() { walls.stop(); Strip.leave(this); super.onStop() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
 
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (BuildConfig.DEBUG) test(i) }
     /** Tylko wersja debug, do prób na emulatorze. */
-    private fun test(i: Intent) { Pair2.of(i.getStringExtra("set"))?.let { p -> ui.postDelayed({ open(p, i.getIntExtra("way", 1)) }, 500) }
+    private fun test(i: Intent) { Tabs.slow = i.getIntExtra("slow", 0).toLong(); Pair2.of(i.getStringExtra("set"))?.let { p -> ui.postDelayed({ open(p, i.getIntExtra("way", 1)) }, 500) }
         i.getIntExtra("tab", -1).let { n -> if (n >= 0) ui.postDelayed({ Tabs.open(this, n) }, 500) }
         i.getStringExtra("boot")?.let { k -> ui.postDelayed({ car.auto = true; car.before = k; car.dev.edit().remove("carBoot").apply(); boot(true) }, 2000) }
     }
@@ -329,6 +329,7 @@ class CarActivity : Base() {
     private fun open(p: Pair2, way: Int = car.way) {
         if (!Split.works) say(getString(R.string.c_old))
         car.last = p
+        Tabs.mark(this, p)
         go { Split.open(applicationContext.takeIf { !front } ?: this, p, way) }
         ui.postDelayed({ if (!isDestroyed) build() }, 1500) // przycisk „Wznów” z nowym zestawem
     }

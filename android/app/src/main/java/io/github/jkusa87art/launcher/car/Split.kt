@@ -33,6 +33,8 @@ object Split {
     /** Koniec podziału: puste okna nie mogą po nim zostać. */
     fun drop(): Boolean { val had = pair != null; pair = null; mending = false; if (had) { SideActivity.close(); SplitActivity.close() }; return had }
 
+    /** Przerywa też układanie, które jeszcze trwa. */
+    fun cancel() { if (!drop()) { SideActivity.close(); SplitActivity.close() }; ui.removeCallbacksAndMessages(null) }
     /** Trwa dokładanie aplikacji do pustej połowy: wyjście naszego okna na wierzch nie kończy wtedy podziału. */
     internal var mending = false; private set
     /** Próba: lewa aplikacja celowo nie jest otwierana (tylko wersja debug, sposób 9). */
