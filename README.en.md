@@ -86,6 +86,13 @@ The program recognises the device by itself. If it gets it wrong, change it in t
 
 The colours and six themes are shared with **Start Menu and Taskbar by Paker** on Windows and with pakersoft.com.
 
+## Tabs
+
+On the phone and in the car the launcher has tabs like a browser: the first is the desktop, each next one holds one app or two side by side.
+
+- **Tabs over apps** need one Android permission: “display over other apps”. A narrow handle then appears at the edge of the screen. The launcher does not see what is on the screen.
+- **Android will not let you turn it on?** Newer versions block it for apps from outside the store. The launcher then shows what to do: *App info → ⋮ → Allow restricted settings*, and opens the permission screen again.
+
 ## Phone
 
 - The **Start mark** at the bottom, or a swipe up, opens the menu: all apps on the left, shortcuts on the right, search for apps, contacts and the web at the bottom.
