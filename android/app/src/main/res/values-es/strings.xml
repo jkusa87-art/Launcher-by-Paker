@@ -247,6 +247,6 @@
     <string name="t_one">Solo una aplicación</string>
     <string name="t_color">Color siguiente</string>
     <string name="t_over">Pestañas sobre las aplicaciones</string>
-    <string name="t_ask">Para cambiar de pestaña sin volver al launcher, permite «Mostrar sobre otras aplicaciones» en la siguiente pantalla. Aparecerá un tirador fino en el borde: tócalo para ver las pestañas y arrástralo para moverlo. El launcher no ve lo que hay en la pantalla.</string>
+    <string name="t_ask">Para cambiar de pestaña sin volver al launcher, permite «Mostrar sobre otras aplicaciones» en la siguiente pantalla. En el borde aparecerá un pequeño menú de pestañas o un tirador fino que lo abre. Puedes arrastrarlo por el borde. El launcher no ve lo que hay en la pantalla.</string>
     <string name="t_blocked">El permiso sigue desactivado. Si el interruptor estaba gris o Android denegó el acceso, el sistema lo bloquea porque el launcher no viene de la tienda. Basta con desbloquearlo una vez:\n\n1. Toca «Información de la app» aquí abajo.\n2. Toca ⋮ arriba y elige «Permitir ajustes restringidos».\n3. Vuelve aquí: el launcher abrirá de nuevo la pantalla del permiso.\n\n¿No aparece la opción? Toca primero el interruptor gris en la pantalla del permiso.</string>
 </resources>

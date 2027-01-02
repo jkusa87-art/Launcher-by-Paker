@@ -14,7 +14,7 @@
   - Własne zdjęcia na tapetę wybierasz w oknie Androida, a launcher zachowuje ich kopię u siebie. Nie ma dostępu do reszty galerii.
   - „Szukaj w internecie” przekazuje wpisany tekst Twojej wyszukiwarce.
 - Na telefonie i w samochodzie pogoda może działać „Tam, gdzie jestem”. Launcher prosi wtedy o przybliżone położenie i sprawdza je tylko, gdy widać jego ekran. Serwis MET Norway dostaje współrzędne zaokrąglone do ok. 1 km, zwykle raz na godzinę, a po przejechaniu ponad 20 km najwyżej co kwadrans. Trasy launcher nie zapisuje.
-- W samochodzie to, czego szukasz w pasku Map, i adres domu trafiają tylko do aplikacji Mapy Google. Zgoda „Wyświetlanie nad innymi aplikacjami” jest dobrowolna. Służy do startu razem z autem i do uchwytu z zakładkami nad aplikacjami. Launcher nie widzi ani nie zapisuje tego, co jest pod spodem.
+- W samochodzie to, czego szukasz w pasku Map, i adres domu trafiają tylko do aplikacji Mapy Google. Zgoda „Wyświetlanie nad innymi aplikacjami” jest dobrowolna. Służy do startu razem z autem i do menu z zakładkami nad aplikacjami. Launcher nie widzi ani nie zapisuje tego, co jest pod spodem.
 - Kontakt: pakersoft@gmail.com
 
 **EN**

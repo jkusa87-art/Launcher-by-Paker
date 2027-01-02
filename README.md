@@ -91,7 +91,7 @@ Kolory i sześć motywów są wspólne z **Menu Start i Paskiem Zadań by Paker*
 Launcher ma zakładki jak przeglądarka: na telefonie w pionie u góry, w samochodzie, na tablecie w poziomie i na telewizorze po lewej. Pierwsza to zawsze pulpit, a w każdej następnej jest jedna aplikacja albo dwie obok siebie, na przykład mapa i radio. Każda ma swój kolor.
 
 - **Plus** dodaje zakładkę. **Przytrzymanie** zakładki zmienia kolor, kolejność i strony albo ją usuwa.
-- **Zakładki nad aplikacjami** wymagają jednej zgody Androida: „wyświetlanie nad innymi aplikacjami”. Przy krawędzi ekranu jest wtedy wąski uchwyt: dotknięcie pokazuje zakładki, przeciągnięcie przesuwa uchwyt. Launcher nie widzi tego, co jest na ekranie.
+- **Zakładki nad aplikacjami** wymagają jednej zgody Androida: „wyświetlanie nad innymi aplikacjami”. W samochodzie przy krawędzi ekranu jest wtedy stale małe menu: domek wraca na pulpit, pod nim są zakładki, a strzałka chowa menu do wąskiego uchwytu. Na telefonie jest sam uchwyt, który pokazuje zakładki po dotknięciu. Menu i uchwyt można przesuwać. Launcher nie widzi tego, co jest na ekranie.
 - **Android nie pozwala włączyć tej zgody?** Nowsze wersje blokują ją aplikacjom spoza sklepu. Launcher pokaże wtedy, co zrobić: *Informacje o aplikacji → ⋮ → Zezwól na ustawienia z ograniczeniami*. Potem sam otworzy ekran zgody jeszcze raz.
 - Aplikacja w nieaktywnej zakładce jest w tle, tak jak po zwykłym przełączeniu: film się zatrzymuje, a radio i nawigacja działają dalej.
 - **Na telewizorze** w zakładce jest jedna aplikacja. Pilotem: w lewo z pierwszego kafelka, przytrzymanie OK albo Menu zmienia zakładkę. Blokada PIN obowiązuje także tutaj.

@@ -247,6 +247,6 @@
     <string name="t_one">Jen jedna aplikace</string>
     <string name="t_color">Další barva</string>
     <string name="t_over">Karty nad aplikacemi</string>
-    <string name="t_ask">Chcete-li přepínat karty bez návratu do launcheru, povolte na další obrazovce „zobrazení přes ostatní aplikace“. U okraje se objeví úzký úchyt: klepnutím zobrazíte karty, tažením ho přesunete. Launcher nevidí, co je na obrazovce.</string>
+    <string name="t_ask">Chcete-li přepínat karty bez návratu do launcheru, povolte na další obrazovce „zobrazení přes ostatní aplikace“. U okraje se objeví malá nabídka karet nebo úzký úchyt, který ji otevře. Můžete ji posunout podél okraje. Launcher nevidí, co je na obrazovce.</string>
     <string name="t_blocked">Povolení je stále vypnuté. Pokud byl přepínač šedý nebo Android přístup zamítl, systém ho blokuje, protože launcher není z obchodu. Stačí ho odblokovat jednou:\n\n1. Klepněte níže na „Informace o aplikaci“.\n2. Klepněte nahoře na ⋮ a vyberte „Povolit omezená nastavení“.\n3. Vraťte se sem: launcher znovu otevře obrazovku povolení.\n\nMožnost chybí? Nejdřív klepněte na šedý přepínač na obrazovce povolení.</string>
 </resources>

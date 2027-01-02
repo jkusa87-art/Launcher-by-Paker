@@ -247,6 +247,6 @@
     <string name="t_one">Somente um app</string>
     <string name="t_color">Próxima cor</string>
     <string name="t_over">Abas sobre os apps</string>
-    <string name="t_ask">Para trocar de aba sem voltar ao launcher, permita “Sobrepor a outros apps” na próxima tela. Uma alça fina aparecerá na borda: toque para ver as abas e arraste para movê-la. O launcher não vê o que está na tela.</string>
+    <string name="t_ask">Para trocar de aba sem voltar ao launcher, permita “Sobrepor a outros apps” na próxima tela. Na borda aparecerá um pequeno menu de abas ou uma alça fina que o abre. Você pode arrastá-lo pela borda. O launcher não vê o que está na tela.</string>
     <string name="t_blocked">A permissão ainda está desativada. Se o botão estava cinza ou o Android negou o acesso, o sistema a bloqueia porque o launcher não vem da loja. Basta desbloquear uma vez:\n\n1. Toque em “Informações do app” abaixo.\n2. Toque em ⋮ no alto e escolha “Permitir configurações restritas”.\n3. Volte aqui: o launcher abrirá de novo a tela da permissão.\n\nA opção não aparece? Toque primeiro no botão cinza na tela da permissão.</string>
 </resources>
