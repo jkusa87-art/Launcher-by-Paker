@@ -116,7 +116,7 @@ class Lang:
         for name, dy in (("c-strip1", 160), ("c-strip2", 37)):  # odległości przycisków od góry menu przy gęstości 200
             x0, y0, x1, y1 = frame(); b = [x0 + 2, y0 + dy - 30, x1 - 2, y0 + dy + 30]; im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p", raw=True))).convert("RGB")
             self.meta[name] = dict(size=im.size, box=None, tap=[b]); k = 1280 / im.width; im.resize((1280, round(im.height * k)), Image.LANCZOS).save(self.dir / f"{name}.webp", "WEBP", quality=72, method=6); print(self.l, name, flush=True); tap(b); time.sleep(6)
-    def run(self): self.phone(); self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
+    def run(self): self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
 
 adb("root"); time.sleep(3); adb("wait-for-device")
 for r, f in [("Radio", "Radio"), ("Video", "Video"), ("IPTV", "IPTV"), ("PDF-Reader", "PDFReader"), ("QR", "QR")]:
