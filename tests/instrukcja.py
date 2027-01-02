@@ -69,6 +69,7 @@ class Lang:
         self.start(); self.settings("idle"); self.shot("wa3", "idle"); key("DPAD_CENTER"); time.sleep(.8); self.shot("wa4", "min_10")
         self.start(); self.settings("backup_save"); self.shot("ko1", "backup_save"); key("DPAD_CENTER"); time.sleep(6)
         self.start(); self.settings("backup_load"); self.shot("ko2", "backup_load"); key("DPAD_CENTER"); time.sleep(1.5); self.shot("ko3", "load"); key("BACK")
+        self.start(); key("DPAD_LEFT"); self.shot("tab1", "*"); key(*["DPAD_DOWN"] * 5); self.shot("tab2", "*"); key("DPAD_CENTER"); time.sleep(.8); self.shot("tab3"); key("BACK")
         (self.dir / "miejsca.json").write_text(json.dumps(self.meta))
 
 sh("install", "-r", "android/app/build/outputs/apk/debug/app-debug.apk"); sh("shell", "settings put global hide_error_dialogs 1; settings put system time_12_24 24"); bad = 0

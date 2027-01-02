@@ -382,7 +382,7 @@ class HomeActivity : Base() {
         val bar = Tabs.bar(this, true, d, pick = { n -> if (n == 0) focusTile() else Tabs.list(this).getOrNull(n - 1)?.apps?.firstOrNull()?.let { k -> all.firstOrNull { it.key == k }?.let(::tap) ?: Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_LONG).show() } },
             hold = ::edit, add = { Pin.guard(this) { Tabs.add(this, all.sortedBy { it.title.lowercase() }.map { it.key to it.title }) { showTabs(); cell(0) } } }) as android.view.ViewGroup
         bar.clipChildren = false; side.addView(bar, MATCH_PARENT, WRAP_CONTENT)
-        val box = bar.getChildAt(0) as LinearLayout; box.clipChildren = false; box.setPadding(px(3), px(3), px(3), px(3)); bar.clipToPadding = false
+        val box = bar.getChildAt(0) as LinearLayout; box.clipChildren = false; box.clipToPadding = false; box.setPadding(px(3), px(3), px(3), px(3)); bar.clipToPadding = false
         for (i in 0 until box.childCount) box.getChildAt(i).setOnKeyListener { _, code, e ->
             val down = e.action == KeyEvent.ACTION_DOWN
             when (code) {

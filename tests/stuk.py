@@ -9,6 +9,7 @@ for _ in range(6):
         t=re.search(r' text="([^"]*)"',n)[1]; d=re.search(r'content-desc="([^"]*)"',n)[1]
         if jest and any(w in t for w in wants): sys.exit(0)
         if not jest and any(w in (t,d) or (w.endswith('*') and (t.startswith(w[:-1]) or d.startswith(w[:-1]))) for w in wants):
+            if d.startswith("Zakładki: ") and not any(w.startswith("Zakładki") for w in wants): continue # kolumna zakładek na telewizorze powtarza nazwy kafelków
             a,b,c,e=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()); X,Y=(a+c)//2,(b+e)//2
             subprocess.run(f'adb shell input swipe {X} {Y} {X} {Y} 900' if long else f'adb shell input tap {X} {Y}',shell=True); time.sleep(1); sys.exit(0)
     time.sleep(1)
