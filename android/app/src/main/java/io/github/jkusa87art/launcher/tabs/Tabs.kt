@@ -40,7 +40,7 @@ import io.github.jkusa87art.launcher.car.Pair2
 import io.github.jkusa87art.launcher.car.Prefs
 import io.github.jkusa87art.launcher.car.Split
 
-/** Zakładki jak w przeglądarce: pulpit, aplikacja albo dwie aplikacje obok siebie. Wspólne dla telefonu i samochodu. */
+/** Zakładki jak w przeglądarce: pulpit, aplikacja albo dwie aplikacje obok siebie. Wspólne dla telefonu, samochodu i telewizora (tam po jednej aplikacji). */
 @android.annotation.TargetApi(28)
 object Tabs {
     private val ui = Handler(Looper.getMainLooper())
@@ -50,7 +50,7 @@ object Tabs {
     private var two = false
 
     private fun sp(c: Context) = Prefs(c).sp
-    fun on(c: Context) = Device.kind(c) != Kind.TV && sp(c).getBoolean("tabsOn", true)
+    fun on(c: Context) = sp(c).getBoolean("tabsOn", true)
     fun turn(c: Context, v: Boolean) = sp(c).edit().putBoolean("tabsOn", v).apply()
     fun list(c: Context): List<Tab> = Tab.read(sp(c).getString("tabs", null))
     fun save(c: Context, l: List<Tab>) = sp(c).edit().putString("tabs", Tab.text(l)).apply()
@@ -62,6 +62,9 @@ object Tabs {
         val sets = Prefs(c).sets.ifEmpty { Known.starter(apps.asReversed().associateBy { it.substringBefore('/') }) }
         save(c, sets.take(2).fold(emptyList()) { l, p -> Tab.add(l, listOf(p.left, p.right)) })
     }
+
+    /** Telewizor: kilka pierwszych aplikacji do oglądania. */
+    fun seedTv(c: Context, apps: List<String>) { if (!sp(c).contains("tabs") && apps.isNotEmpty()) save(c, apps.take(3).fold(emptyList()) { l, a -> Tab.add(l, listOf(a)) }) }
 
     /** Nazwa i ikona aplikacji; null, gdy jest odinstalowana. */
     fun app(c: Context, key: String): Pair<String, Drawable>? = seen.getOrPut(key) {
@@ -122,7 +125,9 @@ object Tabs {
 
     /** apps: aplikacja i nazwa, w kolejności z menu */
     fun add(a: Activity, apps: List<Pair<String, String>>, done: () -> Unit) = pick(a, R.string.t_first, apps.map { it.second }) { i ->
-        val one = apps[i].first; val rest = apps.filter { it.first != one }
+        val one = apps[i].first
+        if (Device.kind(a) == Kind.TV) { save(a, Tab.add(list(a), listOf(one))); done(); return@pick }
+        val rest = apps.filter { it.first != one }
         pick(a, R.string.t_second, listOf(a.getString(R.string.t_one)) + rest.map { it.second }) { k -> save(a, Tab.add(list(a), if (k == 0) listOf(one) else listOf(one, rest[k - 1].first))); done() }
     }
     private fun pick(a: Activity, title: Int, l: List<String>, f: (Int) -> Unit) { Win(a).setTitle(title).setItems(l.toTypedArray()) { _, i -> f(i) }.setNegativeButton(android.R.string.cancel, null).show() }
@@ -155,11 +160,13 @@ object Tabs {
             val r = u(14).toFloat(); val shape = GradientDrawable().apply { setColor(if (here) color else Look.alpha(color, 0xC0)); cornerRadius = r; setStroke(u(if (here) 3 else 1), if (here) Look.accent else 0x33808080) }
             background = RippleDrawable(ColorStateList.valueOf(0x55FFFFFF), shape, null)
             setPadding(u(if (upright) 4 else 10), u(4), u(if (upright) 4 else 10), u(4)); contentDescription = about; isFocusable = true
+            setOnFocusChangeListener { _, f -> shape.setStroke(u(if (f || here) 3 else 1), if (f) Color.WHITE else if (here) Look.accent else 0x33808080); animate().scaleX(if (f) 1.06f else 1f).scaleY(if (f) 1.06f else 1f).setDuration(120).start() }
             val s = u(if (icons.size == 2 && upright) 32 else if (upright) 38 else 28)
             addView(LinearLayout(c).apply { gravity = Gravity.CENTER; for ((i, d) in icons.withIndex()) addView(ImageView(c).apply { setImageDrawable(d.constantState?.newDrawable(c.resources) ?: d) }, LinearLayout.LayoutParams(s, s).apply { if (i > 0) marginStart = u(4) }) })
             if (label != null) addView(TextView(c).apply {
                 text = label; setTextColor(ink); setTextSize(TypedValue.COMPLEX_UNIT_PX, u(if (upright) 11 else 13).toFloat()); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false; gravity = Gravity.CENTER
-                maxWidth = u(if (upright) 80 else 96); if (here) typeface = Typeface.DEFAULT_BOLD
+                maxWidth = u(if (upright) 80 else 96); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // całość opisuje zakładka
+                if (here) typeface = Typeface.DEFAULT_BOLD
             }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { if (upright) topMargin = u(3) else marginStart = u(7) })
         }
         fun put(v: View) = box.addView(v, if (upright) LinearLayout.LayoutParams(u(86), u(66)).apply { bottomMargin = u(7) } else LinearLayout.LayoutParams(WRAP_CONTENT, u(42)).apply { marginEnd = u(6) })
@@ -173,7 +180,8 @@ object Tabs {
         }
         if (add != null && tabs.size < Tab.MAX) put(LinearLayout(c).apply {
             gravity = Gravity.CENTER; isFocusable = true; contentDescription = c.getString(R.string.t_add); setPadding(u(14), 0, u(14), 0)
-            background = RippleDrawable(ColorStateList.valueOf(0x55808080), GradientDrawable().apply { setColor(Look.alpha(Look.tile, 0x99)); cornerRadius = u(14).toFloat(); setStroke(u(1), 0x33808080) }, null)
+            val shape = GradientDrawable().apply { setColor(Look.alpha(Look.tile, 0x99)); cornerRadius = u(14).toFloat(); setStroke(u(1), 0x33808080) }
+            background = RippleDrawable(ColorStateList.valueOf(0x55808080), shape, null); setOnFocusChangeListener { _, f -> shape.setStroke(u(if (f) 3 else 1), if (f) Color.WHITE else 0x33808080) }
             addView(TextView(c).apply { text = "+"; setTextColor(Look.ink); setTextSize(TypedValue.COMPLEX_UNIT_PX, u(26).toFloat()); includeFontPadding = false })
             setOnClickListener { add() }
         })

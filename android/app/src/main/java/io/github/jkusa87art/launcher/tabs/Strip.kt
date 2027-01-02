@@ -47,7 +47,7 @@ object Strip {
 
     private fun show(app: Context) {
         val x = Prefs(app).lang?.let { l -> app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale(l)) }) } ?: app
-        if (c != null || !Tabs.on(x) || !Tabs.allowed(x) || Tabs.list(x).isEmpty()) return
+        if (c != null || Device.kind(app) == io.github.jkusa87art.launcher.Kind.TV || !Tabs.on(x) || !Tabs.allowed(x) || Tabs.list(x).isEmpty()) return
         c = x; sense(x); hold()
     }
     fun hide() { val x = c ?: return; c = null; ui.removeCallbacksAndMessages(null); drop(); line?.let { runCatching { wm(x).removeViewImmediate(it) } }; line = null }
