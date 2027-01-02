@@ -247,6 +247,7 @@
     <string name="t_one">Solo un’app</string>
     <string name="t_color">Colore successivo</string>
     <string name="t_over">Schede sopra le app</string>
+    <string name="t_tall">Menu sul bordo a tutta altezza</string>
     <string name="t_ask">Per cambiare scheda senza tornare al launcher, consenti «Mostra sopra altre app» nella schermata successiva. Sul bordo apparirà un piccolo menu di schede o una maniglia sottile che lo apre. Puoi trascinarlo lungo il bordo. Il launcher non vede cosa c’è sullo schermo.</string>
     <string name="t_blocked">Il permesso è ancora disattivato. Se l’interruttore era grigio o Android ha negato l’accesso, il sistema lo blocca perché il launcher non proviene dallo store. Basta sbloccarlo una volta:\n\n1. Tocca «Info app» qui sotto.\n2. Tocca ⋮ in alto e scegli «Consenti impostazioni con limitazioni».\n3. Torna qui: il launcher riaprirà la schermata del permesso.\n\nL’opzione non c’è? Tocca prima l’interruttore grigio nella schermata del permesso.</string>
 </resources>

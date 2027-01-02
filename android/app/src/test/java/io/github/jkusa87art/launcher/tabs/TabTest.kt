@@ -19,4 +19,9 @@ class TabTest {
     }
     @Test fun najwyzejDwanascie() { var l = emptyList<Tab>(); repeat(20) { l = Tab.add(l, listOf(a)) }; assertEquals(Tab.MAX, l.size); assertEquals(Tab.MAX, Tab.read(Tab.text(l + l)).size) }
     @Test fun odcienPozaZakresemWraca() = assertEquals(1, Tab.of("9;$a")!!.tint)
+    @Test fun paskoweBezWidocznych() {
+        assertEquals(listOf(b, c), Tab.more(listOf(a, b), listOf(b, c), listOf(a)))
+        assertEquals(listOf(a, b, c), Tab.more(listOf(a), listOf(b, c, "d/d"), emptyList())); assertEquals(emptyList<String>(), Tab.more(emptyList(), emptyList(), listOf(a)))
+    }
+    @Test fun ostatnioUzywane() { assertEquals(listOf(b, a, c), Tab.used(listOf(a, b, c), b)); assertEquals(6, (1..9).fold(emptyList<String>()) { l, i -> Tab.used(l, "p$i/p$i") }.size); assertEquals(listOf(a), Tab.used(listOf(a), "zło")) }
 }

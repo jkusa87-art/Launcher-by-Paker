@@ -247,6 +247,7 @@
     <string name="t_one">Slechts één app</string>
     <string name="t_color">Volgende kleur</string>
     <string name="t_over">Tabbladen boven apps</string>
+    <string name="t_tall">Menu aan de rand op volle hoogte</string>
     <string name="t_ask">Sta op het volgende scherm “Weergeven vóór andere apps” toe om van tabblad te wisselen zonder terug te gaan naar de launcher. Aan de rand verschijnt dan een klein tabbladmenu of een smalle greep die het opent. Je kunt het langs de rand slepen. De launcher ziet niet wat er op het scherm staat.</string>
     <string name="t_blocked">De toestemming staat nog uit. Was de schakelaar grijs of weigerde Android de toegang, dan blokkeert het systeem die omdat de launcher niet uit de store komt. Eén keer vrijgeven is genoeg:\n\n1. Tik hieronder op ‘App-info’.\n2. Tik bovenaan op ⋮ en kies ‘Beperkte instellingen toestaan’.\n3. Kom hier terug: de launcher opent het toestemmingsscherm opnieuw.\n\nGeen optie te zien? Tik eerst op de grijze schakelaar op het toestemmingsscherm.</string>
 </resources>

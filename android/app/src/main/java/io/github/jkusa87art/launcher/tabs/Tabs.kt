@@ -48,12 +48,52 @@ object Tabs {
     /** otwarta zakładka: 0 to pulpit, -1 to aplikacja spoza zakładek */
     var now = 0
     private var two = false
+    /** co widać poza zakładkami: aplikacja otwarta z pulpitu, zestaw albo para z aplikacją z paska */
+    private var loose = emptyList<String>()
+
+    /** Aplikacje, które są teraz na ekranie. */
+    private fun shown(c: Context) = if (now > 0) list(c).getOrNull(now - 1)?.apps.orEmpty() else if (now < 0) loose else emptyList()
+    private fun recent(c: Context) = sp(c).getString("used", null).orEmpty().lines().filter { it.isNotEmpty() }
+    private fun use(c: Context, keys: List<String>) { sp(c).edit().putString("used", keys.asReversed().fold(recent(c)) { l, k -> Tab.used(l, k) }.joinToString("\n")).apply() }
+    /** Ikony pod zakładkami w pasku: Yanosik, Radio i ostatnio używane, których nie ma na ekranie. */
+    private fun more(c: Context): List<String> {
+        val all = runCatching { c.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName + "/" + it.activityInfo.name } }.getOrDefault(emptyList())
+        return Tab.more(Known.SIDE.mapNotNull { p -> all.firstOrNull { it.startsWith(p) } }, recent(c).filter { it in all }, shown(c))
+    }
+    /** Launcher otworzył coś poza zakładkami. */
+    fun opened(c: Context, keys: List<String>) { use(c, keys); loose = keys; two = false; if (keys.size == 2) mark(c, Pair2(keys[0], keys[1])) }
+    /** Launcher znów jest na ekranie. */
+    fun desk() { now = 0; loose = emptyList() }
+
+    /** Aplikacja z paska: w podziale zastępuje prawą połowę, a lewa (mapa) zostaje na miejscu; bez podziału otwiera się na całym ekranie. */
+    fun beside(c: Context, key: String) {
+        if (app(c, key) == null) return fail(c)
+        Log.i("CarLauncher", "z paska: $key")
+        ui.removeCallbacksAndMessages(null); after = null
+        val cur = shown(c); val pair = two && cur.size == 2 && Split.works; val p = if (pair) Pair2(cur[0], key) else null
+        val next = if (p != null) listOf(p.left, p.right) else listOf(key)
+        fun mark() { now = -1; loose = next; two = p != null }
+        fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "z paska: $it"); fail(c) } }
+        use(c, listOf(key)); mark()
+        if (p == null) { val split = Split.kept; Split.cancel(); if (split) viaDesk(c) { mark(); go { c.startActivity(Split.app(key)) } } else go { c.startActivity(Split.app(key)) }; return }
+        val way = Prefs(c).way
+        fun whole() { Split.cancel(); viaDesk(c) { mark(); go { Split.open(c, p, way) } } }
+        if (!Split.swap(c, p, way, ::whole)) whole()
+    }
+
     /** Zestaw otwarty z kafelka albo po uruchomieniu auta: pasek ma wiedzieć, że ekran jest podzielony i która to zakładka. */
     fun mark(c: Context, p: Pair2) { now = list(c).indexOfFirst { it.apps == listOf(p.left, p.right) }.let { if (it < 0) -1 else it + 1 }; two = true }
 
     private var after: (() -> Unit)? = null
     /** Tylko próby: udaje radio, które wolno wraca na pulpit. */
     var slow = 0L
+    /** Najpierw pulpit, a [next] dopiero, gdy naprawdę się pokaże. */
+    private fun viaDesk(c: Context, next: () -> Unit) {
+        runCatching { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }.onFailure { Log.w("CarLauncher", "pulpit: $it"); fail(c) }
+        after = next
+        // stałe opóźnienie nie wystarczało na wolniejszych radiach: okna układały się na starym podziale i jedna połowa zostawała czarna
+        ui.postDelayed({ if (after === next) { Log.i("CarLauncher", "pulpit nie przyszedł"); after = null; next() } }, 5000)
+    }
     /** Pulpit jest już na ekranie. Dopiero teraz wolno układać okna. */
     fun arrived() { val f = after ?: return; after = null; ui.removeCallbacksAndMessages(null); ui.postDelayed({ f() }, 350) }
 
@@ -85,7 +125,7 @@ object Tabs {
     // ---------- otwieranie ----------
 
     fun home(c: Context) {
-        now = 0; two = false; after = null; ui.removeCallbacksAndMessages(null); Split.cancel()
+        desk(); two = false; after = null; ui.removeCallbacksAndMessages(null); Split.cancel()
         c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     }
 
@@ -97,12 +137,10 @@ object Tabs {
         Log.i("CarLauncher", "zakładka $n: $t")
         ui.removeCallbacksAndMessages(null); after = null
         val pair = apps.size == 2 && Split.works; val split = two || Split.kept || now < 1
-        now = n; two = pair
+        now = n; two = pair; loose = emptyList(); use(c, apps)
         fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "zakładka: $it"); fail(c) } }
         // z pary na parę: wspólna aplikacja zostaje na miejscu; ponowne dotknięcie tej samej zakładki układa ją od nowa
-        fun desk(f: () -> Unit) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; val next = { now = n; two = pair; go(f) }; after = next
-            // stałe opóźnienie nie wystarczało na wolniejszych radiach: okna układały się na starym podziale i jedna połowa zostawała czarna
-            ui.postDelayed({ if (after === next) { Log.i("CarLauncher", "pulpit nie przyszedł"); after = null; next() } }, 5000) }
+        fun desk(f: () -> Unit) = viaDesk(c) { now = n; two = pair; go(f) }
         if (pair) {
             val p = Pair2(apps[0], apps[1]); val way = Prefs(c).way
             // układanie od nowa zawsze przez pulpit: wprost z innego podziału jedna połowa potrafi zostać czarna
@@ -208,7 +246,7 @@ object Tabs {
     }
 
     /** Mały pasek nad aplikacjami: pulpit, zakładki i na końcu strzałka, która go chowa. */
-    fun mini(c: Context, upright: Boolean, k: Float, pick: (Int) -> Unit, hide: () -> Unit): View {
+    fun mini(c: Context, upright: Boolean, k: Float, pick: (Int) -> Unit, side: (String) -> Unit, hide: () -> Unit): View {
         fun u(n: Int) = (n * k).toInt()
         val box = LinearLayout(c).apply { orientation = if (upright) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL }
         fun put(v: View, about: String, color: Int, here: Boolean, long: Int, f: () -> Unit) {
@@ -225,6 +263,9 @@ object Tabs {
                 if (l.size == 1) FrameLayout.LayoutParams(u(30), u(30), Gravity.CENTER) else FrameLayout.LayoutParams(u(21), u(21), if (n == 0) Gravity.TOP or Gravity.LEFT else Gravity.BOTTOM or Gravity.RIGHT).apply { setMargins(u(4), u(4), u(4), u(4)) })
             put(v, c.getString(R.string.tabs) + ": " + l.joinToString(" + ") { it.first }, Look.alpha(Tab.TINTS[t.tint], 0xD0), now == i + 1, 42) { pick(i + 1) }
         }
+        val more = more(c).mapNotNull { key -> app(c, key)?.let { key to it } }
+        if (more.isNotEmpty()) box.addView(View(c).apply { setBackgroundColor(Look.alpha(Look.ink, 0x50)) }, if (upright) LinearLayout.LayoutParams(u(30), u(2)).apply { topMargin = u(5); gravity = Gravity.CENTER_HORIZONTAL } else LinearLayout.LayoutParams(u(2), u(30)).apply { marginStart = u(5); gravity = Gravity.CENTER_VERTICAL })
+        for ((key, a) in more) put(icon(a.second.constantState?.newDrawable(c.resources) ?: a.second, 6), a.first, Look.alpha(Look.tile, 0xC0), false, 42) { side(key) }
         put(TextView(c).apply { text = if (upright) "‹" else "⌃"; gravity = Gravity.CENTER; includeFontPadding = false; setTextColor(Look.ink); setTextSize(TypedValue.COMPLEX_UNIT_PX, u(22).toFloat()); typeface = Typeface.DEFAULT_BOLD }, c.getString(R.string.hide), Look.alpha(Look.tile, 0xC0), false, 26) { hide() }
         return if (upright) ScrollView(c).apply { isVerticalScrollBarEnabled = false; addView(box) } else HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false; addView(box) }
     }

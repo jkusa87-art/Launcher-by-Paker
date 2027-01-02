@@ -247,6 +247,7 @@
     <string name="t_one">Tylko jedna aplikacja</string>
     <string name="t_color">Następny kolor</string>
     <string name="t_over">Zakładki nad aplikacjami</string>
+    <string name="t_tall">Menu przy krawędzi na całą wysokość</string>
     <string name="t_ask">Żeby zmieniać zakładki bez wracania do launchera, pozwól na następnym ekranie na „wyświetlanie nad innymi aplikacjami”. Przy krawędzi ekranu pojawi się wtedy małe menu zakładek albo wąski uchwyt, który je otwiera. Możesz je przesunąć wzdłuż krawędzi. Launcher nie widzi tego, co jest na ekranie.</string>
     <string name="t_blocked">Zgoda jest nadal wyłączona. Jeśli przełącznik był szary albo Android napisał „Aplikacja nie otrzymała dostępu”, system ją blokuje, bo launcher nie pochodzi ze sklepu. Wystarczy odblokować to raz:\n\n1. Dotknij poniżej „Informacje o aplikacji”.\n2. Dotknij ⋮ w górnym rogu i wybierz „Zezwól na ustawienia z ograniczeniami”.\n3. Wróć tutaj: launcher sam otworzy ponownie ekran zgody.\n\nNie ma tej opcji? Najpierw dotknij szarego przełącznika na ekranie zgody.</string>
 </resources>

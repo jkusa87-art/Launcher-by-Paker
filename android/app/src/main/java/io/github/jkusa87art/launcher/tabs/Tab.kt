@@ -17,6 +17,10 @@ data class Tab(val tint: Int, val apps: List<String>) {
         }
         fun read(s: String?): List<Tab> = s.orEmpty().lines().mapNotNull(::of).take(MAX)
         fun text(l: List<Tab>) = l.joinToString("\n")
+        /** Aplikacje pod zakładkami w pasku: najpierw stałe (Yanosik, Radio), potem ostatnio używane, bez tych, które właśnie widać. */
+        fun more(fixed: List<String>, used: List<String>, shown: List<String>, max: Int = 3): List<String> = (fixed + used).distinct().filter { it !in shown }.take(max)
+        /** Ostatnio używane, od najnowszej. */
+        fun used(l: List<String>, key: String, max: Int = 6): List<String> = (listOf(key) + l).distinct().filter(APP::matches).take(max)
         /** Nowa zakładka dostaje pierwszy wolny odcień, więc każda wygląda inaczej. */
         fun add(l: List<Tab>, apps: List<String>): List<Tab> = if (l.size >= MAX) l else l + Tab((0 until TINTS.size).firstOrNull { n -> l.none { it.tint == n } } ?: l.size.mod(TINTS.size), apps)
     }

@@ -43,7 +43,8 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 3; s
 home --ei tab 1; sleep 11; pair "zakładka z parą"; grip && ok "pasek nad aplikacjami" || no "brak paska"; shot 04-para-i-uchwyt
 # mały pasek w poziomie 1920x720, jednostka 1,5 px: domek, trzy zakładki i strzałka, od góry
 y0(){ adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+\]' | tr -d ']'; }
-c(){ local y; y=$(y0); adb shell input tap 40 $((y+$1)); }; DESK=37; T1=108; T2=178; T3=249; HIDE=304
+c(){ local y; y=$(y0); adb shell input tap 40 $((y+$1)); }; DESK=37; T1=108; T2=178; T3=249; E1=331 # E1: pierwsza aplikacja pod zakładkami
+hide(){ local f; f=$(adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+\]$' | tr -d ']'); adb shell input tap 40 $((f-26)); }
 pv(){ local a b; a=$(side ${L%%/*}); b=$(side ${V%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || no "$1: $a/$b"; }
 maps(){ adb logcat -b events -d | grep -E 'wm_(on_(stop|destroy|restart|create)_called|relaunch)' | grep -c "${L##*/}"; }
 blank(){ adb shell dumpsys window windows | grep -A30 -E 'Window #.*(SideActivity|SplitActivity)' | grep -q 'isVisible=true'; }
@@ -51,15 +52,19 @@ adb logcat -b events -c; c $T3; sleep 5; pv "z pary na parę z tą samą mapą";
 adb logcat -d -s CarLauncher | grep -q podmiana && ok "podmiana zamiast układania" || no "podmiana zamiast układania"
 adb logcat -b events -c; c $T1; sleep 5; pair "i z powrotem"; [ "$(maps)" = 0 ] && ok "mapa nadal nietknięta" || no "mapa ruszona w drodze powrotnej"; shot 05b-z-powrotem
 for i in 1 2; do c $T3; sleep 4; pv "tam $i"; c $T1; sleep 4; pair "z powrotem $i"; done; [ "$(maps)" = 0 ] && ok "mapa nietknięta po sześciu przejściach" || no "mapa ruszona przy kolejnych przejściach"
+c $E1; sleep 6; pv "aplikacja z paska zastępuje prawą połowę"; shot 05d-aplikacja-z-paska; [ "$(maps)" = 0 ] && ok "mapa nietknięta po ikonie z paska" || no "mapa ruszona ikoną z paska"
+c $E1; sleep 6; pair "radio z paska wraca na prawą połowę"; shot 05e-radio-z-paska
+c $T3; sleep 6; pv "po ikonach z paska zakładka działa"; c $T1; sleep 6; pair "i pierwsza zakładka też"
 c $T1; sleep 11; pair "ta sama zakładka układa od nowa"
 c $T3; sleep 5; adb shell am force-stop ${V%%/*}; sleep 4; shot 05c-po-zamknieciu; blank && no "po zamknięciu aplikacji zostało puste okno" || ok "po zamknięciu aplikacji bez pustego okna"
-c $T2; sleep 9; one "z pary na jedną aplikację"; shot 06-jedna
+c $T2; sleep 9; one "z pary na jedną aplikację"; shot 06-jedna; c $E1; sleep 6; a=$(side ${R%%/*}); [ "$a" = pełny ] && ok "radio z paska na całym ekranie" || no "radio z paska na całym ekranie: $a"; shot 06b-radio-z-paska
 c $T1; sleep 11; pair "z jednej aplikacji na parę"; shot 07-znowu-para
-c $HIDE; sleep 2; shot 08-pasek-schowany; c $T3; sleep 3; adb shell "run-as $P cat shared_prefs/device.xml" | grep -q 'stripOpen" value="false"' && ok "pasek schowany" || no "pasek schowany"
-adb shell input tap 8 533; sleep 2; shot 08b-pasek-wrocil; adb shell "run-as $P cat shared_prefs/device.xml" | grep -q 'stripOpen" value="true"' && ok "pasek wrócił z uchwytu" || no "pasek wrócił z uchwytu"
+hide; sleep 2; shot 08-pasek-schowany; c $T3; sleep 3; adb shell "run-as $P cat shared_prefs/device.xml" | grep -q 'stripOpen" value="false"' && ok "pasek schowany" || no "pasek schowany"
+G=$(adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+' | tr '\n' ' '); set -- $G; adb shell input tap 8 $((($2+$4)/2)); sleep 2; shot 08b-pasek-wrocil; adb shell "run-as $P cat shared_prefs/device.xml" | grep -q 'stripOpen" value="true"' && ok "pasek wrócił z uchwytu" || no "pasek wrócił z uchwytu"
 c $DESK; sleep 4; desk "zakładka Pulpit"; grip && no "pasek został na pulpicie" || ok "pasek znika na pulpicie"; blank && no "puste okno na pulpicie" || ok "bez pustego okna na pulpicie"
 home --ei tab 3; sleep 11; pv "z pulpitu na drugą parę"; c $T1; sleep 5; pair "i na pierwszą"
 adb shell input keyevent 3; sleep 4; desk "Home z pary"
+adb shell am force-stop $P; adb shell "run-as $P sed -i 's#</map>#<boolean name=\"tall\" value=\"true\" /></map>#' shared_prefs/carlauncher.xml"; home --ei tab 1; sleep 14; shot 08c-cala-wysokosc; grip && ok "pasek na całą wysokość" || no "pasek na całą wysokość"; hide; sleep 2; adb shell "run-as $P cat shared_prefs/device.xml" | grep -q 'stripOpen" value="false"' && ok "strzałka widoczna na całej wysokości" || no "strzałka na całej wysokości"; adb shell "run-as $P sed -i '/stripOpen/d' shared_prefs/device.xml"; adb shell input keyevent 3; sleep 4; adb shell am force-stop $P; adb shell "run-as $P sed -i -E 's#<boolean name=.tall.[^>]*>##' shared_prefs/carlauncher.xml"; home; sleep 5
 home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 40 $(($(y0)+T1)) 40 80 600; sleep 1; shot 09-pasek-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep barY && ok "miejsce paska zapamiętane" || no "miejsce paska"
 adb shell input keyevent 3; sleep 3; python3 tests/stuk.py "Nowa zakładka"; sleep 1; shot 10-nowa; python3 tests/stuk.py "Radio by Paker"; sleep 1; shot 11-druga; python3 tests/stuk.py "Tylko jedna aplikacja"; sleep 2; shot 12-dodana
 adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '#10;1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }

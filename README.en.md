@@ -90,7 +90,7 @@ The colours and six themes are shared with **Start Menu and Taskbar by Paker** o
 
 On the phone and in the car the launcher has tabs like a browser: the first is the desktop, each next one holds one app or two side by side.
 
-- **Tabs over apps** need one Android permission: “display over other apps”. A narrow handle then appears at the edge of the screen. The launcher does not see what is on the screen.
+- **Tabs over apps** need one Android permission: “display over other apps”. In the car a small menu then stays at the edge of the screen: desktop, tabs and, below them, apps in use that are not on the screen. On the phone it is a narrow handle. The launcher does not see what is on the screen.
 - **Android will not let you turn it on?** Newer versions block it for apps from outside the store. The launcher then shows what to do: *App info → ⋮ → Allow restricted settings*, and opens the permission screen again.
 
 ## Phone

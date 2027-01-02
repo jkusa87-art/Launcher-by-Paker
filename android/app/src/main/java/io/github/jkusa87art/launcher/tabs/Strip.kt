@@ -40,7 +40,7 @@ object Strip {
     /** ile ekranów launchera jest widocznych; przez chwilę bywają dwa, a uchwyt na pulpicie jest niepotrzebny */
     private var home = 0
     /** Launcher na ekranie. true: trzeba odświeżyć pasek, bo otwarta była inna zakładka. */
-    fun enter(): Boolean { home++; hide(); io.github.jkusa87art.launcher.car.Split.drop(); return (Tabs.now != 0).also { Tabs.now = 0; Tabs.arrived() } }
+    fun enter(): Boolean { home++; hide(); io.github.jkusa87art.launcher.car.Split.drop(); return (Tabs.now != 0).also { Tabs.desk(); Tabs.arrived() } }
     fun leave(a: Activity) { if (--home > 0 || a.isChangingConfigurations) return; home = 0; if (Tabs.now == 0) Tabs.now = -1
         k = Tabs.unit(a); base = Point().also { @Suppress("DEPRECATION") a.windowManager.defaultDisplay.getRealSize(it) }; wide = base.x > base.y
         show(a.applicationContext)
@@ -83,8 +83,8 @@ object Strip {
     /** Mały pasek w samochodzie: dotknięcie otwiera zakładkę, przesunięcie wzdłuż krawędzi zmienia jego miejsce. */
     private fun column(x: Context) {
         val up = wide; val last = size(); val edge = if (up) last.y else last.x; val m = (4 * k).toInt(); val slop = 12 * k
-        val sp = Prefs(x).dev; val key = if (up) "barY" else "barX"; var part = sp.getFloat(key, .5f); var space = 1
-        val list = Tabs.mini(x, up, k, { n -> Log.i("CarLauncher", "pasek: $n"); Tabs.open(x, n); ui.post { if (c != null) hold() } }) { turn(x, false) }
+        val sp = Prefs(x).dev; val key = if (up) "barY" else "barX"; var part = sp.getFloat(key, 1f); var space = 1; val tall = up && Prefs(x).tall
+        val list = Tabs.mini(x, up, k, { n -> Log.i("CarLauncher", "pasek: $n"); Tabs.open(x, n); ui.post { if (c != null) hold() } }, { a -> Tabs.beside(x, a); ui.post { if (c != null) hold() } }) { turn(x, false) }
         val v = object : FrameLayout(x) {
             var from = 0f; var start = 0f; var drag = false
             override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
@@ -104,11 +104,11 @@ object Strip {
                 return true
             }
         }
-        v.background = GradientDrawable().apply { setColor(Look.alpha(Look.back, 0xD0)); cornerRadius = 15 * k; setStroke(maxOf(1, k.toInt()), 0x40808080) }; v.setPadding(m, m, m, m)
-        v.addView(list, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        v.background = GradientDrawable().apply { setColor(Look.alpha(Look.back, 0xD0)); if (!tall) cornerRadius = 15 * k; setStroke(maxOf(1, k.toInt()), 0x40808080) }; v.setPadding(m, m, m, m)
+        v.addView(list, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM))
         v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-        val long = minOf(if (up) v.measuredHeight else v.measuredWidth, edge - 2 * m); space = edge - long
-        if (put(x, v, if (up) WRAP_CONTENT else long, if (up) long else WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL, Gravity.TOP or Gravity.LEFT) { if (up) { it.x = m / 2; it.y = (part * space).toInt() } else { it.y = m / 2; it.x = (part * space).toInt() } }) bar = v
+        val long = minOf(if (up) v.measuredHeight else v.measuredWidth, edge - 2 * m).let { if (tall) edge else it }; space = edge - long
+        if (put(x, v, if (up) WRAP_CONTENT else long, if (tall) WindowManager.LayoutParams.MATCH_PARENT else if (up) long else WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL, Gravity.TOP or Gravity.LEFT) { if (up) { it.x = if (tall) 0 else m / 2; it.y = (part * space).toInt() } else { it.y = m / 2; it.x = (part * space).toInt() } }) bar = v
     }
 
     /** Uchwyt: dotknięcie otwiera zakładki, przesunięcie wzdłuż krawędzi zmienia jego miejsce. */

@@ -18,6 +18,8 @@ object Known {
     private const val P = "io.github.jkusa87art."
     /** Co proponujemy obok Map przy pierwszym uruchomieniu, w tej kolejności. */
     val RIGHT = listOf(P + "radio", P + "video", "app.revanced.android.youtube", "app.rvx.android.youtube", "com.google.android.youtube", P + "music", P + "iptv", P + "webbrowser")
+    /** Stałe miejsca w pasku nad aplikacjami, gdy akurat ich nie widać. */
+    val SIDE = listOf("pl.neptis.yanosik", P + "radio/")
     private val FIRST = listOf(MAPS, "pl.neptis.yanosik") + RIGHT + P
 
     /** Aplikacje do jazdy na początku, reszta alfabetycznie. */

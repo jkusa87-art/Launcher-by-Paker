@@ -311,7 +311,7 @@ class CarActivity : Base() {
         addView(ImageView(context).apply { setImageDrawable(a.icon) }, box(u(66), u(66)))
         addView(text(short(a.label), 15, Color.WHITE, 2).apply { gravity = Gravity.CENTER }, box(MATCH_PARENT, WRAP_CONTENT, top = 6))
         contentDescription = a.label
-        setOnClickListener { go { startActivity(Split.app(a.key).apply { removeFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT) }) } }
+        setOnClickListener { Tabs.opened(this@CarActivity, listOf(a.key)); go { startActivity(Split.app(a.key).apply { removeFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT) }) } }
     }
 
     private fun short(s: String) = s.removeSuffix(" by Paker")
@@ -328,8 +328,7 @@ class CarActivity : Base() {
     private fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "start: $it"); say(getString(R.string.c_fail)) } }
     private fun open(p: Pair2, way: Int = car.way) {
         if (!Split.works) say(getString(R.string.c_old))
-        car.last = p
-        Tabs.mark(this, p)
+        car.last = p; Tabs.opened(this, listOf(p.left, p.right))
         go { Split.open(applicationContext.takeIf { !front } ?: this, p, way) }
         ui.postDelayed({ if (!isDestroyed) build() }, 1500) // przycisk „Wznów” z nowym zestawem
     }
@@ -384,6 +383,7 @@ class CarActivity : Base() {
         l += getString(R.string.c_guard, if (car.guard) on else off) to { car.guard = !car.guard; build(); settings() }
         l += "${getString(R.string.tabs)}: ${if (Tabs.on(this)) on else off}" to { Tabs.turn(this, !Tabs.on(this)); build(); settings() }
         if (Tabs.on(this)) l += "${getString(R.string.t_over)}: ${if (Tabs.allowed(this)) on else off}" to { Tabs.permit(this) }
+        if (Tabs.on(this) && Tabs.allowed(this)) l += "${getString(R.string.t_tall)}: ${if (car.tall) on else off}" to { car.tall = !car.tall; settings() }
         l += getString(R.string.c_auto, if (car.auto) on else off) to { car.auto = !car.auto; if (car.auto && car.before != null && !Settings.canDrawOverlays(this)) overlay() else settings() }
         l += getString(R.string.c_before, car.before?.let { byKey[it]?.label } ?: off) to { ask(getString(R.string.c_before, ""), listOf(off) + apps.map { it.label }) { i -> car.before = if (i == 0) null else apps[i - 1].key; if (car.auto && i > 0 && !Settings.canDrawOverlays(this)) overlay() else settings() } }
         l += getString(R.string.c_way, car.way) to { car.way = car.way % 3 + 1; settings() }

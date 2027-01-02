@@ -14,6 +14,8 @@ class Prefs(c: Context) {
     var last: Pair2? get() = Pair2.of(sp.getString("last", null)); set(v) = sp.edit().putString("last", v?.toString()).apply()
     /** wolny pas przy lewej krawędzi, gdzie stoi pasek Yanosika */
     var guard: Boolean get() = sp.getBoolean("guard", true); set(v) = sp.edit().putBoolean("guard", v).apply()
+    /** pasek nad aplikacjami na całą wysokość ekranu */
+    var tall: Boolean get() = sp.getBoolean("tall", false); set(v) = sp.edit().putBoolean("tall", v).apply()
     /** po uruchomieniu auta otwórz ostatni zestaw */
     var auto: Boolean get() = sp.getBoolean("auto", false); set(v) = sp.edit().putBoolean("auto", v).apply()
     /** aplikacja uruchamiana przed zestawem, np. Yanosik */

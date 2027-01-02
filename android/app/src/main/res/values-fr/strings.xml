@@ -247,6 +247,7 @@
     <string name="t_one">Une seule application</string>
     <string name="t_color">Couleur suivante</string>
     <string name="t_over">Onglets par-dessus les applications</string>
+    <string name="t_tall">Menu au bord de l’écran sur toute la hauteur</string>
     <string name="t_ask">Pour changer d’onglet sans revenir au launcher, autorisez « Superposition aux autres applications » sur l’écran suivant. Un petit menu d’onglets ou une fine poignée qui l’ouvre apparaîtra au bord de l’écran. Vous pouvez le faire glisser le long du bord. Le launcher ne voit pas ce qui est à l’écran.</string>
     <string name="t_blocked">L’autorisation est toujours désactivée. Si l’interrupteur était grisé ou si Android a refusé l’accès, le système la bloque car le launcher ne vient pas du Store. Il suffit de la débloquer une fois :\n\n1. Touchez « Infos sur l’appli » ci-dessous.\n2. Touchez ⋮ en haut et choisissez « Autoriser les paramètres restreints ».\n3. Revenez ici : le launcher rouvrira l’écran d’autorisation.\n\nOption absente ? Touchez d’abord l’interrupteur grisé sur l’écran d’autorisation.</string>
 </resources>
