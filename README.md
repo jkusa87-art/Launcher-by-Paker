@@ -88,11 +88,12 @@ Kolory i sześć motywów są wspólne z **Menu Start i Paskiem Zadań by Paker*
 
 ## Zakładki
 
-Na telefonie i w samochodzie launcher ma zakładki jak przeglądarka: w pionie u góry, w poziomie po lewej. Pierwsza to zawsze pulpit, a w każdej następnej jest jedna aplikacja albo dwie obok siebie, na przykład mapa i radio. Każda ma swój kolor.
+Launcher ma zakładki jak przeglądarka: na telefonie w pionie u góry, w samochodzie, na tablecie w poziomie i na telewizorze po lewej. Pierwsza to zawsze pulpit, a w każdej następnej jest jedna aplikacja albo dwie obok siebie, na przykład mapa i radio. Każda ma swój kolor.
 
 - **Plus** dodaje zakładkę. **Przytrzymanie** zakładki zmienia kolor, kolejność i strony albo ją usuwa.
 - **Zakładki nad aplikacjami** wymagają jednej zgody Androida: „wyświetlanie nad innymi aplikacjami”. Przy krawędzi ekranu jest wtedy wąski uchwyt: dotknięcie pokazuje zakładki, przeciągnięcie przesuwa uchwyt. Launcher nie widzi tego, co jest na ekranie.
 - Aplikacja w nieaktywnej zakładce jest w tle, tak jak po zwykłym przełączeniu: film się zatrzymuje, a radio i nawigacja działają dalej.
+- **Na telewizorze** w zakładce jest jedna aplikacja. Pilotem: w lewo z pierwszego kafelka, przytrzymanie OK albo Menu zmienia zakładkę. Blokada PIN obowiązuje także tutaj.
 - Dwie aplikacje naraz wymagają Androida 12L lub nowszego. Zakładki można wyłączyć w ustawieniach.
 
 ## Telefon

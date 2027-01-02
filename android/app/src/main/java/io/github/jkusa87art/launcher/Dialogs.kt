@@ -149,6 +149,7 @@ object Dialogs {
             if (p.spot == null) city(a) else menu(a, "${a.getString(R.string.weather)}: ${p.placeName}", listOf(a.getString(R.string.city) to { city(a) }, a.getString(R.string.weather_off) to { p.place(null); a.weather.changed() }))
         }
         l += "${a.getString(R.string.hello)}: ${a.getString(if (p.hello) R.string.on else R.string.off)}" to { p.hello = !p.hello }
+        l += "${a.getString(R.string.tabs)}: ${a.getString(if (io.github.jkusa87art.launcher.tabs.Tabs.on(a)) R.string.on else R.string.off)}" to { io.github.jkusa87art.launcher.tabs.Tabs.turn(a, !io.github.jkusa87art.launcher.tabs.Tabs.on(a)); a.showTabs() }
         val hidden = p.hiddenNames()
         if (hidden.isNotEmpty()) l += "${a.getString(R.string.hidden)}: ${hidden.size}" to {
             menu(a, a.getString(R.string.hidden_pick), hidden.map { (k, n) -> n to { p.show(k); a.reload() } })

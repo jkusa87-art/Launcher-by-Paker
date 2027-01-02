@@ -29,6 +29,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import io.github.jkusa87art.launcher.tabs.Tabs
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -58,6 +59,8 @@ class HomeActivity : Base() {
     var apps: Map<Row, List<Item>> = emptyMap(); private set
     private var turn = 0
     private lateinit var top: View
+    /** zakładki po lewej: pilotem w lewo z pierwszego kafelka */
+    private lateinit var side: FrameLayout
     private lateinit var wall: WallView
     private var auto = false // czeka na uruchomienie po włączeniu telewizora
     private var tries = 0
@@ -96,6 +99,7 @@ class HomeActivity : Base() {
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         rows = Rows(this).apply { setPadding(0, px(96), 0, px(40)); addView(list, MATCH_PARENT, WRAP_CONTENT) }
         root.addView(rows, MATCH_PARENT, MATCH_PARENT)
+        side = FrameLayout(this).apply { clipChildren = false }; root.addView(side, FrameLayout.LayoutParams(px(92), MATCH_PARENT).apply { setMargins(px(24), px(54), 0, px(20)) })
         // górna belka przewija się razem z rzędami, więc nic na siebie nie nachodzi
         clock = text(34f, Color.WHITE); date = text(14f, 0xFFDCE4F0.toInt()); net = text(13f, ORANGE)
         val sky = text(14f, Color.WHITE); val sky2 = text(20f, Color.WHITE); skies = listOf(sky, sky2)
@@ -158,7 +162,7 @@ class HomeActivity : Base() {
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         (hello.getChildAt(0) as TextView).setText(if (hour in 5..11) R.string.hello_morning else if (hour in 12..17) R.string.hello_day else R.string.hello_evening)
         (hello.getChildAt(1) as TextView).text = today()
-        rows.animate().cancel(); rows.alpha = 0f; top.alpha = 0f
+        rows.animate().cancel(); rows.alpha = 0f; top.alpha = 0f; side.animate().cancel(); side.alpha = 0f
         hello.visibility = View.VISIBLE; hello.animate().alpha(1f).setDuration(500).start()
         ui.removeCallbacks(bye); ui.postDelayed(bye, 4_000)
     }
@@ -166,7 +170,7 @@ class HomeActivity : Base() {
         if (!greeting) return
         greeting = false; ui.removeCallbacks(bye)
         hello.animate().alpha(0f).setDuration(450).withEndAction { if (!greeting) hello.visibility = View.GONE }.start()
-        rows.animate().alpha(1f).setDuration(450).start(); place()
+        rows.animate().alpha(1f).setDuration(450).start(); side.animate().alpha(1f).setDuration(450).start(); place()
     }
     private fun today(): String {
         val l = Locale.getDefault(); val now = Date()
@@ -235,6 +239,7 @@ class HomeActivity : Base() {
         if (on && !hasWindowFocus()) { ui.postDelayed(rest, 60_000); return }
         idle = on
         rows.animate().alpha(if (on) 0f else 1f).setDuration(if (on) 900 else 150).start()
+        side.animate().alpha(if (on) 0f else 1f).setDuration(if (on) 900 else 150).start()
         if (on) drift() else place()
     }
     private fun drift() {
@@ -337,7 +342,7 @@ class HomeActivity : Base() {
 
     private fun build(all: Map<Row, List<Item>>) {
         apps = all; Tile.glass = prefs.glass
-        list.removeAllViews(); strips.clear()
+        list.removeAllViews(); strips.clear(); Tabs.forget(); Tabs.seedTv(this, all[Row.WATCH].orEmpty().filter { it.pkg != null }.map { it.key }); showTabs()
         val w = px(prefs.tile)
         for (r in Row.entries) {
             val items = all[r].orEmpty()
@@ -367,6 +372,33 @@ class HomeActivity : Base() {
         if (same != null) same.requestFocus() else focusStart()
     }
 
+    fun showTabs() {
+        val on = Tabs.on(this); side.removeAllViews(); side.visibility = if (on) View.VISIBLE else View.GONE
+        (rows.layoutParams as FrameLayout.LayoutParams).leftMargin = if (on) px(78) else 0; rows.requestLayout()
+        if (!on) return
+        Tabs.now = 0
+        val all = apps.values.flatten().filter { it.pkg != null }.distinctBy { it.key }
+        fun edit(n: Int) = Pin.guard(this) { Tabs.edit(this, n) { showTabs(); cell(0) } }
+        val bar = Tabs.bar(this, true, d, pick = { n -> if (n == 0) focusTile() else Tabs.list(this).getOrNull(n - 1)?.apps?.firstOrNull()?.let { k -> all.firstOrNull { it.key == k }?.let(::tap) ?: Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_LONG).show() } },
+            hold = ::edit, add = { Pin.guard(this) { Tabs.add(this, all.sortedBy { it.title.lowercase() }.map { it.key to it.title }) { showTabs(); cell(0) } } }) as android.view.ViewGroup
+        bar.clipChildren = false; side.addView(bar, MATCH_PARENT, WRAP_CONTENT)
+        val box = bar.getChildAt(0) as LinearLayout; box.clipChildren = false; box.setPadding(px(3), px(3), px(3), px(3)); bar.clipToPadding = false
+        for (i in 0 until box.childCount) box.getChildAt(i).setOnKeyListener { _, code, e ->
+            val down = e.action == KeyEvent.ACTION_DOWN
+            when (code) {
+                KeyEvent.KEYCODE_DPAD_UP -> { if (down) box.getChildAt(i - 1)?.requestFocus(); true }
+                KeyEvent.KEYCODE_DPAD_DOWN -> { if (down) box.getChildAt(i + 1)?.requestFocus(); true }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> { if (down) focusTile(); true }
+                KeyEvent.KEYCODE_DPAD_LEFT -> true
+                KeyEvent.KEYCODE_MENU -> { if (!down && i in 1 until box.childCount && i <= Tabs.list(this).size) edit(i); true }
+                else -> false
+            }
+        }
+    }
+    private fun cell(n: Int): Boolean = ((side.getChildAt(0) as? android.view.ViewGroup)?.getChildAt(0) as? LinearLayout)?.getChildAt(n)?.requestFocus() == true
+    /** Z zakładek z powrotem na kafelek, z którego się przyszło. */
+    private fun focusTile() { (strips.firstOrNull { it.first == focusRow }?.second?.let { find(it, focusKey) })?.requestFocus() ?: focusStart() }
+
     private fun menu(r: Row, i: Item) = i.pkg != null || r == Row.INPUTS
 
     private fun find(l: LinearLayout, key: String?): View? = (0 until l.childCount).map { l.getChildAt(it) as Tile }.firstOrNull { it.item.key == key }
@@ -384,7 +416,7 @@ class HomeActivity : Base() {
         val line = strips[i].second; val at = line.indexOfChild(t)
         val rtl = line.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val to: View? = when (code) {
-            KeyEvent.KEYCODE_DPAD_LEFT -> line.getChildAt(at + if (rtl) 1 else -1)
+            KeyEvent.KEYCODE_DPAD_LEFT -> line.getChildAt(at + if (rtl) 1 else -1) ?: run { if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0 && Tabs.on(this)) cell(minOf(1, Tabs.list(this).size)); null }
             KeyEvent.KEYCODE_DPAD_RIGHT -> line.getChildAt(at + if (rtl) -1 else 1)
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> strips.getOrNull(i + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1)?.let { n -> find(n.second, last[n.first]) ?: n.second.getChildAt(0) }
             KeyEvent.KEYCODE_MENU -> { if (e.action == KeyEvent.ACTION_UP) Pin.guard(this) { if (menu(r, t.item)) Dialogs.tile(this, r, t.item) else Dialogs.settings(this) }; return true }

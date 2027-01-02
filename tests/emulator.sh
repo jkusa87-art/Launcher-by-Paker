@@ -65,6 +65,15 @@ adb logcat -d -s Launcher | grep -q "pogoda: [-0-9]" && ok "pogoda" || no "pogod
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1.5; shot 36-powitanie; sleep 5; shot 37-po-powitaniu
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1; key 20; sleep 1; has "Pogoda" ; shot 38-powitanie-przerwane
 key 20 20 20 20 20; sleep 1; shot 39-dol; adb shell dumpsys gfxinfo $P reset > /dev/null; for i in 1 2 3; do key 19 19 19 20 20 20; done; adb shell dumpsys gfxinfo $P | grep -E 'Total frames|Janky frames:|50th|90th'
+echo "--- zakładki po lewej"
+go; key 21; sleep 1; shot 50-zakladki; python3 - <<'PY' && ok "pilot wchodzi na zakładki" || no "pilot nie wchodzi na zakładki"
+import subprocess,sys,re
+subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True,capture_output=True)
+t=subprocess.run('adb exec-out cat /sdcard/u.xml',shell=True,capture_output=True).stdout.decode('utf8','replace')
+n=[x for x in re.findall(r'<node [^>]*>',t) if 'focused="true"' in x]; print([re.search(r'content-desc="([^"]*)"',x)[1] for x in n]); sys.exit(0 if any('Zakładki: ' in x for x in n) else 1)
+PY
+key 23; sleep 6; top | grep -q "$P/" && no "zakładka nie otwiera aplikacji: $(top)" || ok "zakładka otwiera aplikację: $(top)"; key 3; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 2
+key 21; key 20 20 20 20; key 23; sleep 1; shot 51-nowa-zakladka; has "Aplikacja w zakładce" && ok "nowa zakładka" || no "nowa zakładka"; key 4; key 22 22; sleep 1; shot 52-powrot-na-kafelki
 echo "--- wybudzenie po minucie"; key 3; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 1; adb logcat -c; key 223; sleep 45; key 224; sleep 2; shot 40-wybudzenie; adb logcat -d -s Launcher | grep -q powitanie && ok "powitanie po wybudzeniu" || no "powitanie po wybudzeniu: $(top)"; sleep 5; shot 41-po-wybudzeniu
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
