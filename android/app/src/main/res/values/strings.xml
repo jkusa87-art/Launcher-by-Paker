@@ -247,4 +247,5 @@
     <string name="t_color">Next color</string>
     <string name="t_over">Tabs over apps</string>
     <string name="t_ask">To switch tabs without going back to the launcher, allow “display over other apps” on the next screen. A narrow handle will then appear at the edge of the screen: tap it to see the tabs, drag it to move it. The launcher does not see what is on the screen.</string>
+    <string name="t_blocked">The permission is still off. If the switch was greyed out or Android said the app was denied access, the system is blocking it because the launcher does not come from the store. You only need to unblock it once:\n\n1. Tap “App info” below.\n2. Tap ⋮ in the top corner and choose “Allow restricted settings”.\n3. Come back here: the launcher will open the permission screen again.\n\nNo such option? First tap the greyed-out switch on the permission screen.</string>
 </resources>

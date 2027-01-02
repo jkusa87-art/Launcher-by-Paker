@@ -116,7 +116,7 @@ class CarActivity : Base() {
         i.getStringExtra("boot")?.let { k -> ui.postDelayed({ car.auto = true; car.before = k; car.dev.edit().remove("carBoot").apply(); boot(true) }, 2000) }
     }
 
-    override fun onResume() { super.onResume(); front = true; showTime(); update.back(); update.tick(); weather.tick() }
+    override fun onResume() { super.onResume(); front = true; showTime(); update.back(); update.tick(); weather.tick(); Tabs.back(this) }
     override fun onPause() { front = false; super.onPause() }
     override fun onDestroy() { box?.dismiss(); update.close(); work.shutdown(); ui.removeCallbacksAndMessages(null); unregisterReceiver(time); unregisterReceiver(packages); super.onDestroy() }
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); build() }
@@ -403,7 +403,7 @@ class CarActivity : Base() {
     private fun overlay() {
         box?.dismiss()
         box = Win(this).setMessage(R.string.c_overlay).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
-            go { startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            Tabs.permit(this)
         }.setOnDismissListener { if (it === box) box = null }.show()
     }
 

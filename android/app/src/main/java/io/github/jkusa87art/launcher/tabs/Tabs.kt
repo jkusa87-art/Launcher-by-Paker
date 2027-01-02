@@ -11,6 +11,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -105,7 +106,17 @@ object Tabs {
         dev.edit().putBoolean("tabsAsked", true).apply()
         Win(a).setTitle(R.string.tabs).setMessage(R.string.t_ask).setNegativeButton(R.string.later) { _, _ -> open(a, n) }.setPositiveButton(android.R.string.ok) { _, _ -> permit(a) }.show()
     }
-    fun permit(a: Activity) { runCatching { a.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${a.packageName}"))) }.onFailure { fail(a) } }
+    private var asked = 0 // skąd wraca użytkownik: 1 ekran zgody, 2 informacje o aplikacji
+    private fun system(a: Activity, screen: String, from: Int) { asked = from; runCatching { a.startActivity(Intent(screen, Uri.parse("package:${a.packageName}"))) }.onFailure { asked = 0; fail(a) } }
+    fun permit(a: Activity) = system(a, Settings.ACTION_MANAGE_OVERLAY_PERMISSION, if (allowed(a)) 0 else 1)
+
+    /** Powrót do launchera bez zgody: nowsze Androidy blokują ją aplikacjom spoza sklepu, więc pokaż, jak ją odblokować. */
+    fun back(a: Activity) {
+        val from = asked; asked = 0
+        if (from == 0 || allowed(a) || Build.VERSION.SDK_INT < 33) return
+        if (from == 2) return permit(a)
+        Win(a).setTitle(R.string.t_over).setMessage(R.string.t_blocked).setNegativeButton(R.string.later, null).setPositiveButton(R.string.app_info) { _, _ -> system(a, Settings.ACTION_APPLICATION_DETAILS_SETTINGS, 2) }.show()
+    }
 
     // ---------- układanie ----------
 

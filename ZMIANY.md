@@ -1,11 +1,9 @@
-## Zakładki z aplikacjami
+## Gdy Android blokuje zgodę na zakładki
 
-- **Zakładki jak w przeglądarce** na telefonie i w samochodzie: w pionie u góry, w poziomie po lewej. Pierwsza to pulpit, a w każdej następnej jest jedna aplikacja albo dwie obok siebie, na przykład mapa i radio. Każda ma swój kolor
-- **Przełączanie bez wracania na pulpit**: po jednej zgodzie Androida przy krawędzi ekranu jest wąski uchwyt. Dotknij go, żeby zobaczyć zakładki, przeciągnij, żeby go przesunąć
-- Plus dodaje zakładkę, przytrzymanie zmienia kolor, kolejność i strony albo ją usuwa. Zakładki można wyłączyć w ustawieniach
-- Radio i nawigacja działają dalej, gdy otwarta jest inna zakładka
+- **Launcher pokazuje, jak odblokować „wyświetlanie nad innymi aplikacjami”.** Nowsze wersje Androida blokują tę zgodę aplikacjom spoza sklepu i piszą „Aplikacja nie otrzymała dostępu”. Gdy wrócisz do launchera bez zgody, zobaczysz kolejne kroki i przycisk do właściwego ekranu. Potem launcher sam otworzy ekran zgody jeszcze raz
+- Działa na telefonie i w samochodzie, w 14 językach
 
-Dwie aplikacje naraz wymagają Androida 12L lub nowszego, na starszym otwiera się pierwsza z nich. Na telewizorze bez zmian. Układ i ustawienia zostają.
+Poza tym bez zmian. Układ i ustawienia zostają.
 
 Wersja testowa: sprawdzona na emulatorach, jeszcze nie na prawdziwych telefonach i radiach.
 
@@ -15,4 +13,4 @@ Dane pogodowe: MET Norway.
 
 ---
 
-**Tabs with apps** (`Launcher-Android.apk`) on the phone and in the car: at the top in portrait, on the left in landscape. The first one is the desktop, each next one holds one app or two side by side, for example a map and the radio, and has its own colour. After one Android permission a narrow handle at the edge of the screen switches tabs without going back to the desktop: tap it to see the tabs, drag it to move it. The plus adds a tab, holding a tab changes its colour, order and sides or removes it. Radio and navigation keep working in the background. Two apps at once need Android 12L or newer; on older versions the first one opens. No changes on the TV. Test version, checked on emulators only. `Car-Launcher-Android.apk` is only for people who already have the separate Car Launcher: it moves them to the new program. Weather data: MET Norway.
+**When Android blocks the tabs permission** (`Launcher-Android.apk`): newer Android versions block “display over other apps” for apps from outside the store. If you come back without the permission, the launcher now shows the steps to unblock it, with a button to the right screen, and then opens the permission screen again. On the phone and in the car, in 14 languages. Nothing else changes. Test version, checked on emulators only. `Car-Launcher-Android.apk` is only for people who already have the separate Car Launcher: it moves them to the new program. Weather data: MET Norway.

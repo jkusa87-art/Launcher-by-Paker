@@ -247,4 +247,5 @@
     <string name="t_color">Nächste Farbe</string>
     <string name="t_over">Tabs über Apps</string>
     <string name="t_ask">Um Tabs ohne Rückkehr zum Launcher zu wechseln, erlauben Sie auf der nächsten Seite „Über anderen Apps einblenden“. Am Bildschirmrand erscheint dann ein schmaler Griff: Tippen zeigt die Tabs, Ziehen verschiebt ihn. Der Launcher sieht nicht, was auf dem Bildschirm ist.</string>
+    <string name="t_blocked">Die Erlaubnis ist noch aus. War der Schalter ausgegraut oder wurde der Zugriff verweigert, blockiert Android sie, weil der Launcher nicht aus dem Store stammt. Einmal freigeben genügt:\n\n1. Tippen Sie unten auf „App-Info“.\n2. Tippen Sie oben auf ⋮ und wählen Sie „Eingeschränkte Einstellungen zulassen“.\n3. Kommen Sie hierher zurück: Der Launcher öffnet den Bildschirm erneut.\n\nOption fehlt? Tippen Sie zuerst auf den ausgegrauten Schalter.</string>
 </resources>

@@ -92,6 +92,7 @@ Na telefonie i w samochodzie launcher ma zakładki jak przeglądarka: w pionie u
 
 - **Plus** dodaje zakładkę. **Przytrzymanie** zakładki zmienia kolor, kolejność i strony albo ją usuwa.
 - **Zakładki nad aplikacjami** wymagają jednej zgody Androida: „wyświetlanie nad innymi aplikacjami”. Przy krawędzi ekranu jest wtedy wąski uchwyt: dotknięcie pokazuje zakładki, przeciągnięcie przesuwa uchwyt. Launcher nie widzi tego, co jest na ekranie.
+- **Android nie pozwala włączyć tej zgody?** Nowsze wersje blokują ją aplikacjom spoza sklepu. Launcher pokaże wtedy, co zrobić: *Informacje o aplikacji → ⋮ → Zezwól na ustawienia z ograniczeniami*. Potem sam otworzy ekran zgody jeszcze raz.
 - Aplikacja w nieaktywnej zakładce jest w tle, tak jak po zwykłym przełączeniu: film się zatrzymuje, a radio i nawigacja działają dalej.
 - Dwie aplikacje naraz wymagają Androida 12L lub nowszego. Zakładki można wyłączyć w ustawieniach.
 

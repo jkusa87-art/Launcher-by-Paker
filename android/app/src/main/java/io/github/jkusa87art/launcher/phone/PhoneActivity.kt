@@ -167,7 +167,7 @@ class PhoneActivity : Base() {
 
     override fun onStart() { super.onStart(); if (Strip.enter() && apps.isNotEmpty()) showTabs(); walls.start(); widgets.start() }
     override fun onStop() { walls.stop(); widgets.stop(); Strip.leave(this); super.onStop() }
-    override fun onResume() { super.onResume(); front = true; showTime(); dots(); update.back(); update.tick(); weather.tick() }
+    override fun onResume() { super.onResume(); front = true; showTime(); dots(); update.back(); update.tick(); weather.tick(); Tabs.back(this) }
     override fun onPause() { front = false; super.onPause() }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_UI_HIDDEN) walls.drop() }
     override fun onDestroy() { Dots.changed = null; update.close(); work.shutdown(); ui.removeCallbacksAndMessages(null); unregisterReceiver(time); unregisterReceiver(packages); super.onDestroy() }

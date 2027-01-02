@@ -34,6 +34,11 @@ set_tabs(){ printf '<map><string name="lang">pl</string><string name="weather">o
 set_tabs; for x in $L $R $V; do adb shell am start -n $x > /dev/null; sleep 9; done; adb logcat -c
 home; sleep 4; shot 02-samochod
 sleep 6; for n in 1 2; do python3 tests/stuk.py "Zakładki: All Your Video*|Zakładki: Całe*"; sleep 2; python3 tests/stuk.py --jest "wyświetlanie nad innymi" && break; done; shot 03-pytanie-o-zgode; python3 tests/stuk.py --jest "wyświetlanie nad innymi" && ok "pytanie o zgodę" || no "pytanie o zgodę"; python3 tests/stuk.py "PÓŹNIEJ|Później|Later|LATER"; sleep 6; one "bez zgody otwiera aplikację"; grip && no "uchwyt bez zgody" || ok "bez zgody nie ma uchwytu"
+adb shell am force-stop $P; adb shell "run-as $P sed -i '/tabsAsked/d' shared_prefs/device.xml"; home; sleep 8; python3 tests/stuk.py "Zakładki: All Your Video*|Zakładki: Całe*"; python3 tests/stuk.py "OK"; sleep 3; adb shell input keyevent 4; sleep 2
+shot 03b-zablokowana-zgoda; python3 tests/stuk.py --jest "ustawienia z ograniczeniami" && ok "instrukcja odblokowania" || no "instrukcja odblokowania"; python3 tests/stuk.py "INFORMACJE O APLIKACJI|Informacje o aplikacji"; sleep 3; shot 03c-informacje
+top(){ adb shell dumpsys activity activities | grep -m1 topResumedActivity; }
+top | grep -q settings && ok "informacje o aplikacji" || no "informacje o aplikacji: $(top)"; adb shell input keyevent 4; sleep 3; shot 03d-znowu-zgoda; top | grep -q settings && ok "ponownie ekran zgody" || no "ponownie ekran zgody: $(top)"
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 4; sleep 3; python3 tests/stuk.py --jest "ustawienia z ograniczeniami" && no "instrukcja mimo zgody" || ok "po zgodzie bez instrukcji"
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 3; sleep 3; grip && no "uchwyt na pulpicie" || ok "na pulpicie nie ma uchwytu"
 home --ei tab 1; sleep 11; pair "zakładka z parą"; grip && ok "uchwyt nad aplikacjami" || no "brak uchwytu"; shot 04-para-i-uchwyt
 # miejsca w poziomie 1920x720, jednostka 1,5 px: uchwyt na 80% wysokości, pasek na środku

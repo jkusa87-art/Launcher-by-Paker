@@ -247,4 +247,5 @@
     <string name="t_color">Sonraki renk</string>
     <string name="t_over">Uygulamaların üzerinde sekmeler</string>
     <string name="t_ask">Launcher’a dönmeden sekme değiştirmek için sonraki ekranda “diğer uygulamaların üzerinde göster” iznini verin. Ekranın kenarında ince bir tutamak belirir: sekmeleri görmek için dokunun, taşımak için sürükleyin. Launcher ekranda ne olduğunu görmez.</string>
+    <string name="t_blocked">İzin hâlâ kapalı. Anahtar griyse veya Android erişimi reddettiyse, launcher mağazadan gelmediği için sistem izni engelliyor. Bir kez açmanız yeterli:\n\n1. Aşağıdaki “Uygulama bilgisi”ne dokunun.\n2. Üstteki ⋮ simgesine dokunup “Kısıtlanmış ayarlara izin ver”i seçin.\n3. Buraya dönün: launcher izin ekranını yeniden açar.\n\nSeçenek yok mu? Önce izin ekranındaki gri anahtara dokunun.</string>
 </resources>
