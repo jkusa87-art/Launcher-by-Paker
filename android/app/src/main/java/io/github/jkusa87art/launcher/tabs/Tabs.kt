@@ -77,7 +77,7 @@ object Tabs {
     // ---------- otwieranie ----------
 
     fun home(c: Context) {
-        now = 0; two = false; ui.removeCallbacksAndMessages(null)
+        now = 0; two = false; ui.removeCallbacksAndMessages(null); Split.drop()
         c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP))
     }
 
@@ -88,11 +88,13 @@ object Tabs {
         if (apps.isEmpty()) return fail(c)
         Log.i("CarLauncher", "zakładka $n: $t")
         ui.removeCallbacksAndMessages(null)
-        val pair = apps.size == 2 && Split.works; val split = two
+        val pair = apps.size == 2 && Split.works; val split = two; val seen = two && now > 0
         now = n; two = pair
         fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "zakładka: $it"); fail(c) } }
-        if (pair) go { Split.open(c, Pair2(apps[0], apps[1]), Prefs(c).way) }
+        // z pary na parę: wspólna aplikacja zostaje na miejscu; ponowne dotknięcie tej samej zakładki układa ją od nowa
+        if (pair) go { val p = Pair2(apps[0], apps[1]); val way = Prefs(c).way; if (!seen || !Split.swap(c, p, way)) Split.open(c, p, way) }
         else {
+            Split.drop()
             if (apps.size == 2) Toast.makeText(c, R.string.c_old, Toast.LENGTH_LONG).show()
             // z podzielonego ekranu najpierw na pulpit, inaczej aplikacja zajęłaby tylko jedną połowę
             if (split && c !is Activity) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; ui.postDelayed({ now = n; go { c.startActivity(Split.app(apps[0])) } }, 700) }
@@ -187,6 +189,28 @@ object Tabs {
         })
         return if (upright) ScrollView(c).apply { isVerticalScrollBarEnabled = false; addView(box, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT)) }
         else HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false; addView(box, FrameLayout.LayoutParams(WRAP_CONTENT, MATCH_PARENT)) }
+    }
+
+    /** Mały pasek nad aplikacjami: pulpit, zakładki i na końcu strzałka, która go chowa. */
+    fun mini(c: Context, upright: Boolean, k: Float, pick: (Int) -> Unit, hide: () -> Unit): View {
+        fun u(n: Int) = (n * k).toInt()
+        val box = LinearLayout(c).apply { orientation = if (upright) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL }
+        fun put(v: View, about: String, color: Int, here: Boolean, long: Int, f: () -> Unit) {
+            v.contentDescription = about; v.setOnClickListener { f() }
+            v.background = RippleDrawable(ColorStateList.valueOf(0x55FFFFFF), GradientDrawable().apply { setColor(color); cornerRadius = u(11).toFloat(); if (here) setStroke(u(3), Look.accent) }, null)
+            box.addView(v, LinearLayout.LayoutParams(u(if (upright) 42 else long), u(if (upright) long else 42)).apply { if (box.childCount > 0) { if (upright) topMargin = u(5) else marginStart = u(5) } })
+        }
+        fun icon(d: Drawable, pad: Int) = ImageView(c).apply { setImageDrawable(d); setPadding(u(pad), u(pad), u(pad), u(pad)) }
+        put(icon(c.getDrawable(R.drawable.i_home)!!.mutate().apply { setTint(0xFF101828.toInt()) }, 8), c.getString(R.string.t_desk), 0xFFF97316.toInt(), false, 42) { pick(0) }
+        for ((i, t) in list(c).withIndex()) {
+            val l = t.apps.mapNotNull { app(c, it) }; if (l.isEmpty()) continue
+            val v = FrameLayout(c)
+            for ((n, a) in l.withIndex()) v.addView(ImageView(c).apply { setImageDrawable(a.second.constantState?.newDrawable(c.resources) ?: a.second) },
+                if (l.size == 1) FrameLayout.LayoutParams(u(30), u(30), Gravity.CENTER) else FrameLayout.LayoutParams(u(21), u(21), if (n == 0) Gravity.TOP or Gravity.LEFT else Gravity.BOTTOM or Gravity.RIGHT).apply { setMargins(u(4), u(4), u(4), u(4)) })
+            put(v, c.getString(R.string.tabs) + ": " + l.joinToString(" + ") { it.first }, Look.alpha(Tab.TINTS[t.tint], 0xD0), now == i + 1, 42) { pick(i + 1) }
+        }
+        put(icon(c.getDrawable(R.drawable.i_back)!!.mutate().apply { setTint(Look.ink) }, 4).apply { if (!upright) rotation = 90f }, c.getString(R.string.hide), Look.alpha(Look.tile, 0xC0), false, 26) { hide() }
+        return if (upright) ScrollView(c).apply { isVerticalScrollBarEnabled = false; addView(box) } else HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false; addView(box) }
     }
     fun upright(c: Context) = c.resources.displayMetrics.let { it.widthPixels > it.heightPixels }
 }

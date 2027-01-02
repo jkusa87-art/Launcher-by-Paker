@@ -24,7 +24,29 @@ object Split {
     fun blank(c: Context, p: Pair2, turn: Int): Intent = Intent(c, SplitActivity::class.java).putExtra("set", p.toString()).putExtra("turn", turn)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
 
+    // Po ułożeniu pary puste okna zostają pod obiema aplikacjami. Dzięki nim następna para podmienia tylko to, co się zmienia:
+    // wspólna aplikacja, na przykład mapa, stoi nietknięta (burzenie podziału zostawiało ją w niektórych radiach czarną).
+    private var pair: Pair2? = null
+    private val lefts = HashSet<String>(); private val rights = HashSet<String>()
+    internal val kept get() = pair != null
+    internal fun keep(p: Pair2) { pair = p; lefts.clear(); rights.clear(); lefts += p.left; rights += p.right }
+    /** Koniec podziału: puste okna nie mogą po nim zostać. */
+    fun drop(): Boolean { val had = pair != null; pair = null; if (had) { SideActivity.close(); SplitActivity.close() }; return had }
+
+    /** Następna para w tym samym podziale. false: trzeba ułożyć go od nowa. */
+    fun swap(c: Context, p: Pair2, way: Int): Boolean {
+        val old = pair ?: return false; val l = SplitActivity.get() ?: return false; val r = SideActivity.get() ?: return false
+        if (way != 1 || old == p || !l.isInMultiWindowMode || !r.isInMultiWindowMode || p.left in rights || p.right in lefts) return false
+        Log.i("CarLauncher", "podmiana $old na $p")
+        if (runCatching { if (p.right != old.right) r.startActivity(app(p.right)); if (p.left != old.left) l.startActivity(app(p.left)) }.onFailure { Log.w("CarLauncher", "podmiana: $it") }.isFailure) return false
+        pair = p; lefts += p.left; rights += p.right
+        ui.removeCallbacksAndMessages(null)
+        ui.postDelayed({ if (pair == p && SideActivity.get()?.isInMultiWindowMode != true) { Log.i("CarLauncher", "podmiana bez podziału"); open(c, p, way) } }, 1500)
+        return true
+    }
+
     fun open(c: Context, p: Pair2, way: Int) {
+        if (drop()) { ui.removeCallbacksAndMessages(null); ui.postDelayed({ runCatching { open(c, p, way) }.onFailure { Log.w("CarLauncher", "zestaw: $it") } }, 250); return }
         Log.i("CarLauncher", "zestaw $p, sposób $way")
         ui.removeCallbacksAndMessages(null)
         when (way) {
@@ -45,8 +67,10 @@ class SplitActivity : Activity() {
         now = WeakReference(this)
         startActivity(Intent(this, SideActivity::class.java).putExtra("set", s).putExtra("turn", intent.getIntExtra("turn", 1))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NO_ANIMATION))
-        window.decorView.postDelayed({ finish() }, 8000)
+        window.decorView.postDelayed({ if (!Split.kept) finish() }, 8000)
     }
+    /** Wyszło na wierzch, czyli aplikacja nad nim została zamknięta: podział nie ma już sensu. */
+    override fun onResume() { super.onResume(); if (Split.kept && get() === this) Split.drop() }
     companion object { private var now: WeakReference<SplitActivity>? = null; fun get() = now?.get(); fun close() { get()?.finish(); now = null } }
 }
 
@@ -61,8 +85,9 @@ class SideActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (step == 3 && Split.kept && get() === this) Split.drop()
         if (step > 0) return
-        step = 1
+        step = 1; now = WeakReference(this)
         ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 450 else 2000)
     }
     @Deprecated("Deprecated in Java")
@@ -76,16 +101,20 @@ class SideActivity : Activity() {
         go(this, p.left)
         ui.postDelayed({
             go(SplitActivity.get() ?: this, p.right)
-            ui.postDelayed({ SplitActivity.close(); ui.postDelayed({ end(p) }, 600) }, 600)
+            ui.postDelayed({ end(p) }, 1200)
         }, 500)
     }
     /** To okno leży pod prawą aplikacją, więc widzi, czy podział przetrwał. Jeśli nie, zaczynamy od nowa. */
     private fun end(p: Pair2) {
         val turn = intent.getIntExtra("turn", 1)
         Log.i("CarLauncher", "próba $turn, podział: $isInMultiWindowMode")
+        val l = SplitActivity.get()
+        if (isInMultiWindowMode && l != null && l.isInMultiWindowMode && !l.isFinishing) { step = 3; Split.keep(p); return }
+        SplitActivity.close()
         if (!isInMultiWindowMode && turn < 3 && Split.works) runCatching { startActivity(Split.blank(this, p, turn + 1)) }
         finish()
     }
     private fun go(c: Context, key: String) = runCatching { c.startActivity(Split.beside(key)) }.onFailure { Log.w("CarLauncher", "$key: $it") }
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy() }
+    companion object { private var now: WeakReference<SideActivity>? = null; fun get() = now?.get(); fun close() { get()?.finish(); now = null } }
 }
