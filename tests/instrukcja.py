@@ -44,7 +44,15 @@ class Lang:
         im.resize((1280, 720), Image.LANCZOS).save(self.dir / f"{name}.webp", "WEBP", quality=72, method=6); print(self.l, name, flush=True)
     def settings(self, name):
         """Otwiera ustawienia i schodzi pilotem do pozycji, której napis zaczyna się od tekstu name (lista z czasem rośnie, więc nie liczymy wierszy)."""
-        self.to_settings(3); key("DPAD_CENTER"); time.sleep(1); key("DPAD_DOWN", "DPAD_CENTER"); time.sleep(1); self.down(name)
+        self.to_settings(3); key("DPAD_CENTER"); time.sleep(1); self.menu(); key("DPAD_CENTER"); time.sleep(1); self.down(name)
+    def menu(self):
+        """Krótkie menu: schodzi pilotem na wiersz „Ustawienia launchera” (zaznaczony jest cały wiersz, a napis leży w środku)."""
+        w = self.T["launcher_settings"]
+        for _ in range(8):
+            N = nodes(); t = next((n["b"] for n in N if n["t"] == w), None); f = next((n["b"] for n in N if n["f"]), None)
+            if t and f and f[0] <= t[0] and f[1] <= t[1] and f[2] >= t[2] and f[3] >= t[3] and f[3] - f[1] < 200: return
+            key("DPAD_DOWN")
+        raise AssertionError(f"{self.l}: pilot nie dochodzi do „{w}”: {[(n['t'], n['f'], n['b']) for n in N if n['t'] or n['f']][:14]}")
     def down(self, name):
         w = self.T[name]
         for _ in range(40):
@@ -57,7 +65,7 @@ class Lang:
         self.start(asked=False); self.shot("home1", "home_default"); key("DPAD_CENTER"); time.sleep(3); key("BACK"); time.sleep(1.5); self.shot("home2", "home_access"); key("BACK")
         self.start(); self.to_settings(4); self.shot("home3", "*")
         self.start(); key("DPAD_DOWN"); self.shot("ord1", "*"); key("MENU"); self.shot("ord2", "hide")
-        self.start('<set name="hidden"><string>a/b</string></set><string name="label.a/b">Demo</string>'); self.to_settings(3); self.shot("ord3", "*"); key("DPAD_CENTER"); time.sleep(1); key("DPAD_DOWN"); self.shot("menu-ust", "launcher_settings"); key("DPAD_CENTER"); time.sleep(1); self.down("hidden"); self.shot("ord4", "hidden")
+        self.start('<set name="hidden"><string>a/b</string></set><string name="label.a/b">Demo</string>'); self.to_settings(3); self.shot("ord3", "*"); key("DPAD_CENTER"); time.sleep(1); self.menu(); self.shot("menu-ust", "launcher_settings"); key("DPAD_CENTER"); time.sleep(1); self.down("hidden"); self.shot("ord4", "hidden")
         self.start(); key("DPAD_UP"); self.shot("hd1", "*"); key("MENU"); self.shot("hd2", "name"); key("DPAD_DOWN", "DPAD_DOWN", "DPAD_CENTER"); time.sleep(.6); key("DPAD_DOWN"); self.shot("hd3", "n_box"); key("DPAD_CENTER"); time.sleep(1.5); self.shot("hd4", "*")
         self.start(); self.shot("au1", "*"); key("MENU"); time.sleep(.5); key("DPAD_DOWN"); self.shot("au2", "auto_on")
         self.start('<string name="auto">HDMI1</string><string name="autoName">HDMI 1</string>'); self.settings("auto_is"); self.shot("au3", "auto_is")
