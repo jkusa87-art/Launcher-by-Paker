@@ -1,0 +1,85 @@
+Success
+Success
+Success
+OK   pierwsze zakładki założone
+lewa=com.google.android.apps.maps/com.google.android.maps.MapsActivity prawa=io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity wideo=io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity
+Success
+c.xml: 1 file pushed, 0 skipped. 5.6 MB/s (490 bytes in 0.000s)
+OK   pytanie o zgodę
+OK   bez zgody otwiera aplikację: pełny
+OK   bez zgody nie ma uchwytu
+OK   instrukcja odblokowania
+OK   informacje o aplikacji
+OK   ponownie ekran zgody
+NIE MA: ['ustawienia z ograniczeniami']
+OK   po zgodzie bez instrukcji
+OK   na pulpicie nie ma uchwytu
+OK   zakładka z parą: lewa/prawa
+OK   pasek nad aplikacjami
+OK   z pary na parę z tą samą mapą: lewa/prawa
+OK   mapa nie była ruszana
+OK   podmiana zamiast układania
+OK   i z powrotem: lewa/prawa
+OK   mapa nadal nietknięta
+OK   tam 1: lewa/prawa
+OK   z powrotem 1: lewa/prawa
+OK   tam 2: lewa/prawa
+OK   z powrotem 2: lewa/prawa
+OK   mapa nietknięta po sześciu przejściach
+BŁĄD ta sama zakładka układa od nowa: brak/prawa
+OK   po zamknięciu aplikacji bez pustego okna
+OK   z pary na jedną aplikację: pełny
+OK   z jednej aplikacji na parę: lewa/prawa
+OK   pasek schowany
+OK   pasek wrócił z uchwytu
+OK   zakładka Pulpit
+OK   pasek znika na pulpicie
+OK   bez pustego okna na pulpicie
+OK   z pulpitu na drugą parę: lewa/prawa
+OK   i na pierwszą: lewa/prawa
+OK   Home z pary
+OK   zakładka z jedną: pełny
+    <float name="barY" value="0.0" />
+OK   miejsce paska zapamiętane
+OK   nowa zakładka zapisana
+OK   zestaw z kafelka (opóźnienie 0 ms): lewa/prawa
+OK   z kafelka na wideo (0 ms, 1): lewa/prawa
+OK   i znów radio (0 ms, 1): lewa/prawa
+OK   z kafelka na wideo (0 ms, 2): lewa/prawa
+OK   i znów radio (0 ms, 2): lewa/prawa
+OK   układanie od nowa (0 ms): lewa/prawa
+OK   bez czarnej połowy (0 ms)
+OK   dwa szybkie dotknięcia (0 ms): lewa/prawa
+OK   zestaw z kafelka (opóźnienie 2500 ms): lewa/prawa
+OK   z kafelka na wideo (2500 ms, 1): lewa/prawa
+OK   i znów radio (2500 ms, 1): lewa/prawa
+OK   z kafelka na wideo (2500 ms, 2): lewa/prawa
+OK   i znów radio (2500 ms, 2): lewa/prawa
+OK   układanie od nowa (2500 ms): lewa/prawa
+OK   bez czarnej połowy (2500 ms)
+OK   dwa szybkie dotknięcia (2500 ms): lewa/prawa
+OK   przełączenie w trakcie układania: lewa/prawa
+OK   bez czarnej połowy w trakcie
+OK   pusta lewa połowa sama się wypełnia (1): lewa/prawa
+BŁĄD pusta połowa niezauważona (1)
+OK   pusta lewa połowa sama się wypełnia (2): lewa/prawa
+BŁĄD pusta połowa niezauważona (2)
+OK   pusta lewa połowa sama się wypełnia (3): lewa/prawa
+BŁĄD pusta połowa niezauważona (3)
+--------- beginning of main
+01-02 16:55:35.706  7234  7234 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 9
+--- telefon
+c.xml: 1 file pushed, 0 skipped. 5.9 MB/s (490 bytes in 0.000s)
+OK   telefon: aplikacja: pełny
+uchwyt: 414 63 666 105 
+para na telefonie: lewa / lewa
+OK   po obróceniu uchwyt po lewej: 0 725 42 977 
+OK   telefon: Home
+--------- beginning of main
+01-02 16:55:35.706  7234  7234 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 9
+01-02 16:55:59.253 10452 10452 I CarLauncher: zakładka 2: 4;io.github.jkusa87art.video/io.github.jkusa87art.video.MainActivity
+01-02 16:56:14.446 10452 10452 I CarLauncher: zakładka 1: 0;com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity
+01-02 16:56:14.446 10452 10452 I CarLauncher: zestaw com.google.android.apps.maps/com.google.android.maps.MapsActivity|io.github.jkusa87art.radio/io.github.jkusa87art.radio.MainActivity, sposób 1
+01-02 16:56:15.280 10452 10452 I CarLauncher: w podziale: true
+01-02 16:56:17.057 10452 10452 I CarLauncher: próba 1, podział: true
+OK   bez awarii
