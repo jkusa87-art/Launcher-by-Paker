@@ -57,7 +57,7 @@ abstract class Base : Activity() {
     /** Wspólne menu Paker: wygląd (gdy ekran ma jasny i ciemny), język, ustawienia launchera, instrukcja i strona. */
     fun quick(modes: Boolean, program: () -> Unit) {
         val l = Locale.getDefault().language
-        PakerSettings(this, Look.dark, l, Look.tile to Look.accent).show(getString(R.string.app_name), getString(android.R.string.cancel),
+        PakerSettings(this, Look.dark, l, Look.tile to Look.accent, this is io.github.jkusa87art.launcher.car.CarActivity).show(getString(R.string.app_name), getString(android.R.string.cancel),
             if (modes) listOf(R.string.m_system, R.string.m_light, R.string.m_dark).map(::getString) else emptyList(), if (modes) prefs.mode else 0, getString(R.string.language), getString(R.string.language_system),
             LANGS.map { c -> c to Locale(c).let { x -> x.getDisplayLanguage(x).replaceFirstChar { it.titlecase(x) } } }, prefs.lang,
             listOf(getString(R.string.launcher_settings) to program, PakerSettings.guide(this, "launcher", l, Look.dark), getString(R.string.site) to { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://pakersoft.com/?app=launcher"))) }; Unit }),
