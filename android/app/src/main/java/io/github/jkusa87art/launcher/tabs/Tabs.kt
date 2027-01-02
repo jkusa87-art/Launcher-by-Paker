@@ -92,12 +92,18 @@ object Tabs {
         now = n; two = pair
         fun go(f: () -> Unit) { runCatching(f).onFailure { Log.w("CarLauncher", "zakładka: $it"); fail(c) } }
         // z pary na parę: wspólna aplikacja zostaje na miejscu; ponowne dotknięcie tej samej zakładki układa ją od nowa
-        if (pair) go { val p = Pair2(apps[0], apps[1]); val way = Prefs(c).way; if (!seen || !Split.swap(c, p, way)) Split.open(c, p, way) }
+        fun desk(f: () -> Unit) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; ui.postDelayed({ now = n; two = pair; go(f) }, 700) }
+        if (pair) {
+            val p = Pair2(apps[0], apps[1]); val way = Prefs(c).way
+            // układanie od nowa zawsze przez pulpit: wprost z innego podziału jedna połowa potrafi zostać czarna
+            fun whole() { Split.drop(); if (split && c !is Activity) desk { Split.open(c, p, way) } else go { Split.open(c, p, way) } }
+            if (!seen || !Split.swap(c, p, way, ::whole)) whole()
+        }
         else {
             Split.drop()
             if (apps.size == 2) Toast.makeText(c, R.string.c_old, Toast.LENGTH_LONG).show()
             // z podzielonego ekranu najpierw na pulpit, inaczej aplikacja zajęłaby tylko jedną połowę
-            if (split && c !is Activity) { go { c.startActivity(Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; ui.postDelayed({ now = n; go { c.startActivity(Split.app(apps[0])) } }, 700) }
+            if (split && c !is Activity) desk { c.startActivity(Split.app(apps[0])) }
             else go { c.startActivity(Split.app(apps[0])) }
         }
     }
@@ -209,7 +215,7 @@ object Tabs {
                 if (l.size == 1) FrameLayout.LayoutParams(u(30), u(30), Gravity.CENTER) else FrameLayout.LayoutParams(u(21), u(21), if (n == 0) Gravity.TOP or Gravity.LEFT else Gravity.BOTTOM or Gravity.RIGHT).apply { setMargins(u(4), u(4), u(4), u(4)) })
             put(v, c.getString(R.string.tabs) + ": " + l.joinToString(" + ") { it.first }, Look.alpha(Tab.TINTS[t.tint], 0xD0), now == i + 1, 42) { pick(i + 1) }
         }
-        put(icon(c.getDrawable(R.drawable.i_back)!!.mutate().apply { setTint(Look.ink) }, 4).apply { if (!upright) rotation = 90f }, c.getString(R.string.hide), Look.alpha(Look.tile, 0xC0), false, 26) { hide() }
+        put(TextView(c).apply { text = if (upright) "‹" else "⌃"; gravity = Gravity.CENTER; includeFontPadding = false; setTextColor(Look.ink); setTextSize(TypedValue.COMPLEX_UNIT_PX, u(22).toFloat()); typeface = Typeface.DEFAULT_BOLD }, c.getString(R.string.hide), Look.alpha(Look.tile, 0xC0), false, 26) { hide() }
         return if (upright) ScrollView(c).apply { isVerticalScrollBarEnabled = false; addView(box) } else HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false; addView(box) }
     }
     fun upright(c: Context) = c.resources.displayMetrics.let { it.widthPixels > it.heightPixels }

@@ -34,14 +34,14 @@ object Split {
     fun drop(): Boolean { val had = pair != null; pair = null; if (had) { SideActivity.close(); SplitActivity.close() }; return had }
 
     /** Następna para w tym samym podziale. false: trzeba ułożyć go od nowa. */
-    fun swap(c: Context, p: Pair2, way: Int): Boolean {
+    fun swap(c: Context, p: Pair2, way: Int, again: () -> Unit): Boolean {
         val old = pair ?: return false; val l = SplitActivity.get() ?: return false; val r = SideActivity.get() ?: return false
         if (way != 1 || old == p || !l.isInMultiWindowMode || !r.isInMultiWindowMode || p.left in rights || p.right in lefts) return false
         Log.i("CarLauncher", "podmiana $old na $p")
         if (runCatching { if (p.right != old.right) r.startActivity(app(p.right)); if (p.left != old.left) l.startActivity(app(p.left)) }.onFailure { Log.w("CarLauncher", "podmiana: $it") }.isFailure) return false
         pair = p; lefts += p.left; rights += p.right
         ui.removeCallbacksAndMessages(null)
-        ui.postDelayed({ if (pair == p && SideActivity.get()?.isInMultiWindowMode != true) { Log.i("CarLauncher", "podmiana bez podziału"); open(c, p, way) } }, 1500)
+        ui.postDelayed({ if (pair == p && SideActivity.get()?.isInMultiWindowMode != true) { Log.i("CarLauncher", "podmiana bez podziału"); drop(); again() } }, 1500)
         return true
     }
 
@@ -71,6 +71,7 @@ class SplitActivity : Activity() {
     }
     /** Wyszło na wierzch, czyli aplikacja nad nim została zamknięta: podział nie ma już sensu. */
     override fun onResume() { super.onResume(); if (Split.kept && get() === this) Split.drop() }
+    override fun onRestart() { super.onRestart(); if (Split.kept && get() === this) Split.drop() }
     companion object { private var now: WeakReference<SplitActivity>? = null; fun get() = now?.get(); fun close() { get()?.finish(); now = null } }
 }
 
@@ -90,6 +91,8 @@ class SideActivity : Activity() {
         step = 1; now = WeakReference(this)
         ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 450 else 2000)
     }
+    /** Aplikacja nad tym oknem została zamknięta. Android nie zawsze je wtedy wznawia, ale zawsze pokazuje. */
+    override fun onRestart() { super.onRestart(); if (step == 3 && Split.kept && get() === this) Split.drop() }
     @Deprecated("Deprecated in Java")
     override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 450) }
 

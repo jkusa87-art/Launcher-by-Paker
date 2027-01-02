@@ -42,7 +42,8 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 4; s
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell input keyevent 3; sleep 3; grip && no "uchwyt na pulpicie" || ok "na pulpicie nie ma uchwytu"
 home --ei tab 1; sleep 11; pair "zakładka z parą"; grip && ok "pasek nad aplikacjami" || no "brak paska"; shot 04-para-i-uchwyt
 # mały pasek w poziomie 1920x720, jednostka 1,5 px: domek, trzy zakładki i strzałka, od góry
-c(){ adb shell input tap 40 $1; }; DESK=230; T1=301; T2=371; T3=442; HIDE=500
+y0(){ adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+\]' | tr -d ']'; }
+c(){ local y; y=$(y0); adb shell input tap 40 $((y+$1)); }; DESK=37; T1=108; T2=178; T3=249; HIDE=304
 pv(){ local a b; a=$(side ${L%%/*}); b=$(side ${V%%/*}); [ "$a" = lewa ] && [ "$b" = prawa ] && ok "$1: $a/$b" || no "$1: $a/$b"; }
 maps(){ adb logcat -b events -d | grep -E 'wm_(on_(stop|destroy|restart|create)_called|relaunch)' | grep -c "${L##*/}"; }
 blank(){ adb shell dumpsys window windows | grep -A30 -E 'Window #.*(SideActivity|SplitActivity)' | grep -q 'isVisible=true'; }
@@ -58,7 +59,7 @@ adb shell input tap 8 533; sleep 2; shot 08b-pasek-wrocil; adb shell "run-as $P 
 c $DESK; sleep 4; desk "zakładka Pulpit"; grip && no "pasek został na pulpicie" || ok "pasek znika na pulpicie"; blank && no "puste okno na pulpicie" || ok "bez pustego okna na pulpicie"
 home --ei tab 3; sleep 11; pv "z pulpitu na drugą parę"; c $T1; sleep 5; pair "i na pierwszą"
 adb shell input keyevent 3; sleep 4; desk "Home z pary"
-home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 40 $T1 40 80 600; sleep 1; shot 09-pasek-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep barY && ok "miejsce paska zapamiętane" || no "miejsce paska"
+home --ei tab 2; sleep 6; one "zakładka z jedną"; adb shell input swipe 40 $(($(y0)+T1)) 40 80 600; sleep 1; shot 09-pasek-przesuniety; adb shell "run-as $P cat shared_prefs/device.xml" | grep barY && ok "miejsce paska zapamiętane" || no "miejsce paska"
 adb shell input keyevent 3; sleep 3; python3 tests/stuk.py "Nowa zakładka"; sleep 1; shot 10-nowa; python3 tests/stuk.py "Radio by Paker"; sleep 1; shot 11-druga; python3 tests/stuk.py "Tylko jedna aplikacja"; sleep 2; shot 12-dodana
 adb shell "run-as $P cat shared_prefs/carlauncher.xml" | grep -qE '#10;1;io.github.jkusa87art.radio' && ok "nowa zakładka zapisana" || { no "nowa zakładka"; adb shell "run-as $P cat shared_prefs/carlauncher.xml"; }
 echo "--- telefon"
