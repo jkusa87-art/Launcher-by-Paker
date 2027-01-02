@@ -87,7 +87,35 @@ class Lang:
             self.shot("c-set1", s); hold(s); self.shot("c-set2", self.find("c_swap")); back()
             self.shot("c-maps", self.find("c_fuel")); g = self.find("c_settings"); self.shot("c-auto1", g); tap(g); m = self.find("launcher_settings"); self.shot("c-menu-ust", m); tap(m); self.shot("c-auto2", self.find("c_auto"))
             self.start("CAR"); self.tabs("c-")
+            self.strip()
         finally: sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4)
+    def strip(self):
+        """Stałe menu przy krawędzi ekranu nad dwiema aplikacjami: druga zakładka i powrót na pulpit."""
+        own = dict(pl="Polski", en="English", de="Deutsch", fr="Français", es="Español", it="Italiano", pt="Português", nl="Nederlands", cs="Čeština", sk="Slovenčina", uk="Українська", ru="Русский", tr="Türkçe", zh="中文")[self.l]
+        keys = []
+        for a in ("iptv", "pakerreader", "qr"):  # pierwsze uruchomienie pyta o język, więc odpowiadamy
+            k = sh("cmd", "package", "resolve-activity", "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "io.github.jkusa87art." + a).split()[-1]; p, c = k.split("/"); keys.append(f"{p}/{p + c if c[0] == '.' else c}")
+            sh("am", "start", "-n", k); time.sleep(12)
+            for _ in range(6):  # strona w programie bywa czytelna dla uiautomatora dopiero po chwili
+                N = nodes(); hit = [n["b"] for n in N if own in (n["t"].strip(), n["d"].strip())]
+                if hit: tap(hit[0]); time.sleep(3); break
+                time.sleep(2)
+            for _ in range(4):  # dalsze pytania po wyborze języka: główny przycisk jest ostatni
+                N = nodes(); print(self.l, a, [n["t"] or n["d"] for n in N if n["t"] or n["d"]][:25], flush=True); hit = [n["b"] for n in N if (n["t"] or n["d"]).strip() in ("Dalej", "Next", "Weiter", "Suivant", "Siguiente", "Avanti", "Avançar", "Seguinte", "Volgende", "Další", "Ďalej", "Далі", "Далее", "İleri", "Sonraki", "下一步", "继续", "OK")]
+                if not hit: break
+                tap(hit[-1]); time.sleep(3)
+        sh("appops", "set", P, "SYSTEM_ALERT_WINDOW", "allow"); sh("am", "force-stop", P)
+        self.xml("carlauncher", f'<string name="weather">off</string><boolean name="guard" value="false" /><string name="tabs">0;{keys[0]}|{keys[1]}&#10;7;{keys[0]}|{keys[2]}</string>'); sh("am", "start", "-W", "-n", P + "/.HomeActivity"); time.sleep(6)
+        def frame():
+            for _ in range(10):
+                m = re.search(r"Window #\d+ Window\{[^}]*Zakładki.*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", sh("dumpsys", "window", "windows"), re.S)
+                if m: return [int(v) for v in m.groups()]
+                time.sleep(1)
+            raise AssertionError(self.l + ": nie ma menu przy krawędzi")
+        tab = next(n["b"] for n in nodes() if n["d"].startswith(self.T["tabs"]) and n["d"] != self.T["tabs"] and " + " in n["d"]); tap(tab); time.sleep(8)
+        for name, dy in (("c-strip1", 160), ("c-strip2", 37)):  # odległości przycisków od góry menu przy gęstości 200
+            x0, y0, x1, y1 = frame(); b = [x0 + 2, y0 + dy - 30, x1 - 2, y0 + dy + 30]; im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p", raw=True))).convert("RGB")
+            self.meta[name] = dict(size=im.size, box=None, tap=[b]); k = 1280 / im.width; im.resize((1280, round(im.height * k)), Image.LANCZOS).save(self.dir / f"{name}.webp", "WEBP", quality=72, method=6); print(self.l, name, flush=True); tap(b); time.sleep(6)
     def run(self): self.phone(); self.car(); (self.dir / "telefon.json").write_text(json.dumps(self.meta))
 
 adb("root"); time.sleep(3); adb("wait-for-device")
