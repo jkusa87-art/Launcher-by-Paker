@@ -38,7 +38,9 @@ object Split {
         val old = pair ?: return false; val l = SplitActivity.get() ?: return false; val r = SideActivity.get() ?: return false
         if (way != 1 || old == p || !l.isInMultiWindowMode || !r.isInMultiWindowMode || p.left in rights || p.right in lefts) return false
         Log.i("CarLauncher", "podmiana $old na $p")
-        if (runCatching { if (p.right != old.right) r.startActivity(app(p.right)); if (p.left != old.left) l.startActivity(app(p.left)) }.onFailure { Log.w("CarLauncher", "podmiana: $it") }.isFailure) return false
+        // aplikację, która już leży w tej połowie, wyciąga na wierzch tylko prośba spoza podziału; nowa trafia do połowy okna, które ją otwiera
+        fun put(from: Activity, key: String, here: Set<String>) { if (key in here) c.applicationContext.startActivity(app(key)) else from.startActivity(app(key)) }
+        if (runCatching { if (p.right != old.right) put(r, p.right, rights); if (p.left != old.left) put(l, p.left, lefts) }.onFailure { Log.w("CarLauncher", "podmiana: $it") }.isFailure) return false
         pair = p; lefts += p.left; rights += p.right
         ui.removeCallbacksAndMessages(null)
         ui.postDelayed({ if (pair == p && SideActivity.get()?.isInMultiWindowMode != true) { Log.i("CarLauncher", "podmiana bez podziału"); drop(); again() } }, 1500)

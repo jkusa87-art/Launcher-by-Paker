@@ -50,6 +50,7 @@ blank(){ adb shell dumpsys window windows | grep -A30 -E 'Window #.*(SideActivit
 adb logcat -b events -c; c $T3; sleep 5; pv "z pary na parę z tą samą mapą"; shot 05-podmiana; n=$(maps); [ "$n" = 0 ] && ok "mapa nie była ruszana" || { no "mapa ruszona: $n"; adb logcat -b events -d | grep "${L##*/}" | tail; }
 adb logcat -d -s CarLauncher | grep -q podmiana && ok "podmiana zamiast układania" || no "podmiana zamiast układania"
 adb logcat -b events -c; c $T1; sleep 5; pair "i z powrotem"; [ "$(maps)" = 0 ] && ok "mapa nadal nietknięta" || no "mapa ruszona w drodze powrotnej"; shot 05b-z-powrotem
+for i in 1 2; do c $T3; sleep 4; pv "tam $i"; c $T1; sleep 4; pair "z powrotem $i"; done; [ "$(maps)" = 0 ] && ok "mapa nietknięta po sześciu przejściach" || no "mapa ruszona przy kolejnych przejściach"
 c $T1; sleep 11; pair "ta sama zakładka układa od nowa"
 c $T3; sleep 5; adb shell am force-stop ${V%%/*}; sleep 4; shot 05c-po-zamknieciu; blank && no "po zamknięciu aplikacji zostało puste okno" || ok "po zamknięciu aplikacji bez pustego okna"
 c $T2; sleep 9; one "z pary na jedną aplikację"; shot 06-jedna
@@ -70,6 +71,6 @@ Y=$(adb shell dumpsys window windows | grep -A45 'Zakładki' | grep -oE 'frame=\
 home --ei tab 1; sleep 11; shot 23-telefon-para; echo "para na telefonie: $(side ${L%%/*}) / $(side ${R%%/*})"
 adb shell wm user-rotation lock 1; sleep 4; shot 24-telefon-bokiem; w=$(adb shell dumpsys window windows | grep -A45 "Zakładki" | grep -oE "frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1 | grep -oE "[0-9]+" | tr "\n" " "); set -- $w; [ -n "$4" ] && [ $(($4-$2)) -gt $(($3-$1)) ] && ok "po obróceniu uchwyt po lewej: $w" || no "uchwyt po obróceniu: $w"; adb shell wm user-rotation lock 0
 adb shell input keyevent 3; sleep 3; desk "telefon: Home"; shot 25-telefon-pulpit
-adb logcat -d -s CarLauncher | tail -25
+adb logcat -d -s CarLauncher | tail -120
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria" || ok "bez awarii"
 exit $bad
