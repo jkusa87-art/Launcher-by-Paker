@@ -75,6 +75,9 @@ class Lang:
     def tabs(self, p):
         """Nowa zakładka: plus, pierwsza aplikacja, druga obok, gotowa."""
         item = lambda i: [n["b"] for n in nodes() if n["id"] == "android:id/text1"][i]
+        if p == "p-":  # na wąskim ekranie plus jest za krawędzią: przewijamy pasek
+            d = self.find("t_desk"); y = (d[1] + d[3]) // 2
+            for _ in range(3): sh("input", "swipe", "950", str(y), "150", str(y), "400"); time.sleep(.6)
         b = self.find("t_add"); self.shot(p + "tab1", b); tap(b); a = item(0); self.shot(p + "tab2", a); tap(a); a = item(1); self.shot(p + "tab3", a); tap(a); time.sleep(2); self.shot(p + "tab4")
     def car(self):
         sh("wm", "size", "1920x720"); sh("wm", "density", "200"); time.sleep(5)
