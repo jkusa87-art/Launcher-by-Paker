@@ -1,0 +1,7 @@
+0
+0
+total 464
+drwxr-xr-x 2 runner runner   4096 Jan  2 16:31 .
+drwxr-xr-x 3 runner runner   4096 Jan  2 16:31 ..
+-rw-r--r-- 1 runner runner 462494 Jan  2 16:31 app-release-unsigned.apk
+-rw-r--r-- 1 runner runner    428 Jan  2 16:31 output-metadata.json

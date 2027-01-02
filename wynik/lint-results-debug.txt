@@ -1,0 +1,285 @@
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/car/CarActivity.kt:132: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        e.commit(); Log.i("CarLauncher", "ustawienia przeniesione: ${old.size()}")
+          ~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Device.kt:31: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    fun save(c: Context, k: Kind) { sp(c).edit().putString("kind", k.name).commit() }
+                                                                           ~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Update.kt:106: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            dev.edit().putString(GO, v).putLong(GO_AT, System.currentTimeMillis()).commit() // po zgodzie Android potrafi zamknąć program
+                                                                                   ~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Update.kt:163: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            dev.edit().putLong(BACK, System.currentTimeMillis()).putString(FROM, BuildConfig.VERSION_NAME).commit()
+                                                                                                           ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/phone/Widgets.kt:46: Warning: Field requires API level 31 (current min is 28): android.appwidget.AppWidgetProviderInfo#WIDGET_FEATURE_CONFIGURATION_OPTIONAL [InlinedApi]
+        val need = i.configure != null && !(Build.VERSION.SDK_INT >= 28 && i.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL != 0 && i.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE != 0)
+                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Base.kt:33: Warning: Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the bundle configuration [AppBundleLocaleChanges]
+        super.attachBaseContext(if (l == null) c else c.createConfigurationContext(Configuration(c.resources.configuration).apply { setLocale(l) }))
+                                                                                                                                    ~~~~~~~~~~~~
+
+   Explanation for issues of type "AppBundleLocaleChanges":
+   When changing locales at runtime (e.g. to provide an in-app language
+   switcher), the Android App Bundle must be configured to not split by locale
+   or the Play Core library must be used to download additional locales at
+   runtime.
+
+   https://developer.android.com/guide/app-bundle/configure-base#handling_language_changes
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/AndroidManifest.xml:11: Warning: Your app is currently not handling Selected Photos Access introduced in Android 14+ [SelectedPhotoAccess]
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SelectedPhotoAccess":
+   Selected Photo Access is a new ability for users to share partial access to
+   their photo library when apps request access to their device storage on
+   Android 14+.
+
+   Instead of letting the system manage the selection lifecycle, we recommend
+   you adapt your app to handle partial access to the photo library.
+
+   https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/phone/PhoneActivity.kt:134: Warning: You should not lock orientation of your activities, so that you can support a good user experience for any device or orientation [SourceLockedOrientationActivity]
+        if (resources.configuration.smallestScreenWidthDp < 600 && !Device.wide(this)) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SourceLockedOrientationActivity":
+   The Activity should not be locked to a portrait orientation so that users
+   can take advantage of the multi-window environments and larger
+   landscape-first screens that Android runs on such as ChromeOS, tablets, and
+   foldables. To fix the issue, consider calling setRequestedOrientation with
+   the ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR or
+   ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED options or removing the call
+   all together.
+
+   https://developer.android.com/guide/topics/large-screens/large-screen-cookbook#restricted_app_orientation
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Device.kt:25: Warning: Do not place Android context classes in static fields (static reference to Device which has field app pointing to Context); this is a memory leak [StaticFieldLeak]
+object Device {
+^
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Device.kt:27: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    lateinit var app: Context
+    ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:28: Warning: Do not place Android context classes in static fields (static reference to Strip which has field c pointing to Context); this is a memory leak [StaticFieldLeak]
+/**
+^
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:36: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    private var c: Context? = null
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:37: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    private var grip: View? = null
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:38: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    private var bar: View? = null
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:61: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    /** Niewidoczna linia na całą szerokość, przez którą przechodzi dotyk: po jej długości widać, że ekran się obrócił. */
+    ^
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:135: Warning: The resource R.string.mode appears to be unused [UnusedResources]
+    <string name="mode">Mode</string>
+            ~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:157: Warning: The resource R.string.p_start appears to be unused [UnusedResources]
+    <string name="p_start">Start</string>
+            ~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:160: Warning: The resource R.string.p_all appears to be unused [UnusedResources]
+    <string name="p_all">All apps</string>
+            ~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:197: Warning: The resource R.string.c_language appears to be unused [UnusedResources]
+    <string name="c_language">Language</string>
+            ~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:198: Warning: The resource R.string.c_language_system appears to be unused [UnusedResources]
+    <string name="c_language_system">System language</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:205: Warning: The resource R.string.c_up_title appears to be unused [UnusedResources]
+    <string name="c_up_title">New version found</string>
+            ~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:206: Warning: The resource R.string.c_up_text appears to be unused [UnusedResources]
+    <string name="c_up_text">Version %1$s is available, and you have %2$s.</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:207: Warning: The resource R.string.c_up_yes appears to be unused [UnusedResources]
+    <string name="c_up_yes">Update</string>
+            ~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:208: Warning: The resource R.string.c_up_skip appears to be unused [UnusedResources]
+    <string name="c_up_skip">Skip</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:210: Warning: The resource R.string.c_up_none appears to be unused [UnusedResources]
+    <string name="c_up_none">You have the latest version (%1$s).</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:211: Warning: The resource R.string.c_up_get appears to be unused [UnusedResources]
+    <string name="c_up_get">Downloading version %1$s…</string>
+            ~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/values/strings.xml:212: Warning: The resource R.string.c_up_fail appears to be unused [UnusedResources]
+    <string name="c_up_fail">The update did not work. Check the internet connection and try again later.</string>
+            ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res/drawable/ic_launcher.png: Warning: Found bitmap drawable res/drawable/ic_launcher.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/res: Warning: Missing density variation folders in src/main/res: drawable-hdpi, drawable-mdpi, drawable-xxhdpi [IconMissingDensityFolder]
+
+   Explanation for issues of type "IconMissingDensityFolder":
+   Icons will look best if a custom version is provided for each of the major
+   screen density classes (low, medium, high, extra-high, extra-extra-high).
+   This lint check identifies folders which are missing, such as
+   drawable-hdpi.
+
+   Low density is not really used much anymore, so this check ignores the ldpi
+   density. To force lint to include it, set the environment variable
+   ANDROID_LINT_INCLUDE_LDPI=true. For more information on current density
+   usage, see https://developer.android.com/about/dashboards
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/phone/Glass.kt:64: Warning: Custom view Grid is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class Grid(c: Context, private val cols: Int, private val gap: Int, private val ratio: Float) : ViewGroup(c) {
+      ~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Views.kt:27: Warning: Custom view Tile is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class Tile(c: Context, val item: Item, private val small: Boolean, private val wall: WallView? = null) : View(c) {
+      ~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/PakerSettings.kt:93: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            val open = grid.visibility != View.VISIBLE; later.removeCallbacksAndMessages(null); grid.visibility = if (open) View.VISIBLE else View.GONE; t.text = "$current  " + if (open) "▴" else "▾"
+                                                                                                                                                                  ~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/PakerSettings.kt:93: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            val open = grid.visibility != View.VISIBLE; later.removeCallbacksAndMessages(null); grid.visibility = if (open) View.VISIBLE else View.GONE; t.text = "$current  " + if (open) "▴" else "▾"
+                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/phone/PhoneActivity.kt:321: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        date?.text = SimpleDateFormat("EEEE", l).format(now).replaceFirstChar { it.titlecase(l) } + "\n" + SimpleDateFormat(DateFormat.getBestDateTimePattern(l, "dMMMM"), l).format(now)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/phone/PhoneActivity.kt:321: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        date?.text = SimpleDateFormat("EEEE", l).format(now).replaceFirstChar { it.titlecase(l) } + "\n" + SimpleDateFormat(DateFormat.getBestDateTimePattern(l, "dMMMM"), l).format(now)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/Pin.kt:60: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        fun paint() { dots.text = "●".repeat(typed.length) + "○".repeat(4 - typed.length) }
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:70: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (put(x, v, WindowManager.LayoutParams.MATCH_PARENT, 1, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, Gravity.TOP or Gravity.LEFT) { it.alpha = 0f; it.title = "Linia" }) line = v
+                                                                                                                                        ~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:111: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (put(x, v, if (up) WRAP_CONTENT else long, if (up) long else WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL, Gravity.TOP or Gravity.LEFT) { if (up) { it.x = m / 2; it.y = (part * space).toInt() } else { it.y = m / 2; it.x = (part * space).toInt() } }) bar = v
+                                                                                                                                                              ~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:144: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (put(x, v, if (up) thin else long, if (up) long else thin, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL, Gravity.TOP or Gravity.LEFT) { if (up) it.y = (part * space).toInt() else it.x = (part * space).toInt() }) grip = v
+                                                                                                                                              ~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Strip.kt:157: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (put(x, v, WRAP_CONTENT, WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, if (up) Gravity.LEFT or Gravity.CENTER_VERTICAL else Gravity.TOP or Gravity.CENTER_HORIZONTAL) { if (up) it.x = m / 2 else it.y = m / 2 }) bar = v
+                                                                                                                                                                          ~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Tabs.kt:225: Warning: Use "Gravity.END" instead of "Gravity.RIGHT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+                if (l.size == 1) FrameLayout.LayoutParams(u(30), u(30), Gravity.CENTER) else FrameLayout.LayoutParams(u(21), u(21), if (n == 0) Gravity.TOP or Gravity.LEFT else Gravity.BOTTOM or Gravity.RIGHT).apply { setMargins(u(4), u(4), u(4), u(4)) })
+                                                                                                                                                                                                           ~~~~~
+/home/runner/work/Launcher-by-Paker/Launcher-by-Paker/android/app/src/main/java/io/github/jkusa87art/launcher/tabs/Tabs.kt:225: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+                if (l.size == 1) FrameLayout.LayoutParams(u(30), u(30), Gravity.CENTER) else FrameLayout.LayoutParams(u(21), u(21), if (n == 0) Gravity.TOP or Gravity.LEFT else Gravity.BOTTOM or Gravity.RIGHT).apply { setMargins(u(4), u(4), u(4), u(4)) })
+                                                                                                                                                                       ~~~~
+
+   Explanation for issues of type "RtlHardcoded":
+   Using Gravity#LEFT and Gravity#RIGHT can lead to problems when a layout is
+   rendered in locales where text flows from right to left. Use Gravity#START
+   and Gravity#END instead. Similarly, in XML gravity and layout_gravity
+   attributes, use start rather than left.
+
+   For XML attributes such as paddingLeft and layout_marginLeft, use
+   paddingStart and layout_marginStart. NOTE: If your minSdkVersion is less
+   than 17, you should add both the older left/right attributes as well as the
+   new start/end attributes. On older platforms, where RTL is not supported
+   and the start/end attributes are unknown and therefore ignored, you need
+   the older left/right attributes. There is a separate lint check which
+   catches that type of error.
+
+   (Note: For Gravity#LEFT and Gravity#START, you can use these constants even
+   when targeting older platforms, because the start bitmask is a superset of
+   the left bitmask. Therefore, you can use gravity="start" rather than
+   gravity="left|start".)
+
+0 errors, 42 warnings
