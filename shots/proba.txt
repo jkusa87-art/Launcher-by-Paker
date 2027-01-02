@@ -1,0 +1,158 @@
+Android 12, Physical size: 1920x1080
+Performing Streamed Install
+Success
+--- źródło tapet
+{"batchcomplete":"","continue":{"cmcontinue":"file|3230313320434f4744454e204252494447452e4a5047|49065289","continue":"-||"},"query":{"categorymembers":[{"pageid":62891762,"ns":6,"title":"File:01-\u0e1e\u0e23\u0e30\u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e07\u0e04\u0e39\u0e2b\u0e32\u0e04\u0e24\u0e2b\u0e32\u0e2a\u0e19\u0e4c.jpg"},{"pageid":54739240,"ns":6,"title":"File:1 pano cuiping yangshuo 2016.jpg"},{"pageid":15457199,"ns":6,"title":"File:20110419 Ani North Walls Turkey Panorama.jpg"}]}}
+{"batchcomplete":"","query":{"pages":{"80761958":{"pageid":80761958,"ns":6,"title":"File:Hvannhagi 9.jpg","imagerepository":"local","imageinfo":[{"size":3122294,"width":4200,"height":2800,"thumburl":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hvannhagi_9.jpg/1920px-Hvannhagi_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","thumbwidth":1920,"thumbheight":1280,"responsiveUrls":{"2":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hvannhagi_9.jpg/3840px-Hvannhagi_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},"thumbattribs":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hvannhagi_9.jpg/1920px-Hvannhagi_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","decoding":"async","loading":"lazy","width":1920,"height":1280,"srcset":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hvannhagi_9.jpg/3840px-Hvannhagi_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"},"url":"https://upload.wikimedia.org/wikipedia/commons/c/c8/Hvannhagi_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_cont
+--- dyna.wikimedia.org ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+--- widok z przykładowymi wejściami (tylko wersja debug)
+Starting: Intent { cmp=io.github.jkusa87art.launcher/.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: io.github.jkusa87art.launcher/.HomeActivity
+TotalTime: 1574
+WaitTime: 1588
+Complete
+po Ustaw jako domyślny:     mResumedActivity: ActivityRecord{baa7ee2 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.role.ui.RequestRoleActivity t5}
+dalej:     mResumedActivity: ActivityRecord{4f8f0e3 u0 io.github.jkusa87art.launcher/.HomeActivity t5}
+jez.xml: 1 file pushed, 0 skipped. 0.5 MB/s (43 bytes in 0.000s)
+OK   tapety z internetu: 12
+--------- beginning of main
+01-02 16:46:58.809  3039  3089 I Launcher: aktualizacja: najnowsza 0.8.1, jest 0.9.0
+01-02 16:46:59.609  3039  3090 I Launcher: tapety: 24 propozycji
+01-02 16:47:00.377  3039  3090 I Launcher: tapety: 16 pasuje
+total 6740
+drwx------ 2 u0_a80 u0_a80   4096 2027-01-02 16:47 .
+drwxrwx--x 3 u0_a80 u0_a80   4096 2027-01-02 16:46 ..
+-rw------- 1 u0_a80 u0_a80   4747 2027-01-02 16:47 index.json
+-rw------- 1 u0_a80 u0_a80 507017 2027-01-02 16:47 p113397985.jpg
+-rw------- 1 u0_a80 u0_a80 395753 2027-01-02 16:47 p121048633.jpg
+-rw------- 1 u0_a80 u0_a80 693662 2027-01-02 16:47 p131723103.jpg
+-rw------- 1 u0_a80 u0_a80 391382 2027-01-02 16:47 p144957945.jpg
+-rw------- 1 u0_a80 u0_a80 361945 2027-01-02 16:47 p194163402.jpg
+-rw------- 1 u0_a80 u0_a80 608676 2027-01-02 16:47 p34259360.jpg
+-rw------- 1 u0_a80 u0_a80 643981 2027-01-02 16:47 p39944937.jpg
+-rw------- 1 u0_a80 u0_a80 472842 2027-01-02 16:47 p43978592.jpg
+-rw------- 1 u0_a80 u0_a80 690841 2027-01-02 16:47 p47636972.jpg
+-rw------- 1 u0_a80 u0_a80 717276 2027-01-02 16:47 p52734824.jpg
+-rw------- 1 u0_a80 u0_a80 706986 2027-01-02 16:47 p82057203.jpg
+-rw------- 1 u0_a80 u0_a80 607669 2027-01-02 16:47 p84344084.jpg
+--- nowe funkcje 0.2 (stukanie po napisach)
+OK   nazwa wejścia
+OK   języki w menu ustawień
+OK   zły PIN odrzucony
+OK   zablokowana aplikacja pyta o PIN
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+po wybudzeniu:     mResumedActivity: ActivityRecord{72bb7d7 u0 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity t9}
+OK   uruchamianie po włączeniu
+OK   kopia wczytana z pamięci
+total 8
+-rwxrwx--- 1 u0_a78 media_rw 330 2027-01-02 16:49 Launcher-TV-kopia.json
+{
+ "app": "launcher-by-paker",
+ "format": 1,
+ "data": {
+  "name.HDMI1": "Dekoder",
+  "auto": "com.google.android.youtube.tv\/com.google.android.apps.youtube.tv.activity.ShellActivity",
+  "autoName": "YouTube",
+  "lang": "pl",
+  "locked": [
+   "com.android.vending\/com.google.android.finsky.tvmainactivity.TvMainActivity"
+  ]
+ }
+}--- kopia otwarta z menedżera plików
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/external/downloads/21 typ=application/json flg=0x1 cmp=io.github.jkusa87art.launcher/.ImportActivity }
+OK   kopia wczytana z pliku po wyczyszczeniu danych
+--- kontynuuj oglądanie
+Row: 0 duration_millis=NULL, poster_art_uri=NULL, canonical_genre=NULL, logo_uri=NULL, season_display_number=NULL, interaction_type=NULL, version_number=NULL, audio_language=NULL, type=0, internal_provider_id=NULL, end_time_utc_millis=NULL, preview_video_uri=NULL, episode_display_number=NULL, item_c
+jez.xml: 1 file pushed, 0 skipped. 1.1 MB/s (79 bytes in 0.000s)
+OK   kontynuuj oglądanie: widać tytuł innej aplikacji
+01-02 16:47:00.377  3039  3090 I Launcher: tapety: 16 pasuje
+01-02 16:50:27.786  5444  5470 I Launcher: aktualizacja: najnowsza 0.8.1, jest 0.9.0
+01-02 16:50:28.090  5444  5471 I Launcher: tapety: 24 propozycji
+01-02 16:50:28.807  5444  5471 I Launcher: tapety: 18 pasuje
+--- przezroczystość kafelków
+jez.xml: 1 file pushed, 0 skipped. 0.1 MB/s (43 bytes in 0.000s)
+Success
+Success
+OK   suwak przezroczystości
+OK   OK zamyka suwak
+OK   przezroczystość zapamiętana
+--- 0.4: matowe szkło, kafelki, pogoda, powitanie
+{"batchcomplete":true,"continue":{"gpsoffset":5,"continue":"gpsoffset||"},"query":{"redirects":[{"index":4,"from":"Krasocin-Bucovia Krasocin","to":"Bucovia Bukowa"}],"pages":[{"pageid":224841,"ns":0,"title":"Krasocin (gmina)","index":2,"coordinates":[{"lat":50.889167,"lon":20.1175,"primary":true,"globe":"earth"}],"description":"gmina wiejska w województwie świętokrzyskim","descriptionsource":"central"},{"pageid":359972,"ns":0,"title":"Krasocin","index":1,"coordinates":[{"lat":50.889722,"lon":20.1175,"primary":true,"type":"airport","globe":"earth"}],"description":"wieś w województwie świętokrzyskim","descriptionsource":"central"},{"pageid":2056759,"ns":0,"title":"Bucovia Bukowa","index
+jez.xml: 1 file pushed, 0 skipped. 1.0 MB/s (74 bytes in 0.000s)
+OK   wyłączenie szkła
+OK   pogoda
+Total frames rendered: 72
+Janky frames: 72 (100.00%)
+50th percentile: 150ms
+90th percentile: 200ms
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+--- zakładki po lewej
+['Zakładki: YouTube']
+OK   pilot wchodzi na zakładki
+OK   zakładka otwiera aplikację:     mResumedActivity: ActivityRecord{1ddb1b3 u0 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity t21}
+OK   nowa zakładka
+--- wybudzenie po minucie
+OK   powitanie po wybudzeniu
+--- bezczynność i telefon
+OK   motyw
+--- plik wydania (zmniejszony przez R8)
+--- aktualizacja: prawdziwy GitHub
+Success
+OK   pytanie o nową wersję
+OK   pobranie z GitHuba
+01-02 16:56:09.816  7974  7996 I Launcher: aktualizacja: najnowsza 0.8.1, jest 0.0.1
+01-02 16:56:27.687  7974  7996 I Launcher: aktualizacja: suma zgodna, 474371 B
+01-02 16:56:28.536  7974  7974 W Launcher: instalator: 5 INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package io.github.jkusa87art.launcher signatures do not match previously installed version; ignoring!
+--- aktualizacja: od pytania do nowej wersji
+Success
+ekran zgody:     mResumedActivity: ActivityRecord{a1cdada u0 com.android.tv.settings/.device.apps.specialaccess.ExternalSourcesActivity t24}
+OK   zaktualizowany do 0.9.0
+OK   po aktualizacji wraca ekran główny
+01-02 16:56:32.318  8163  8190 I Launcher: aktualizacja: najnowsza 0.9.0, jest 0.0.1
+01-02 16:57:02.760  8163  8190 I Launcher: aktualizacja: suma zgodna, 478459 B
+po aktualizacji:     mResumedActivity: ActivityRecord{397d136 u0 io.github.jkusa87art.launcher/.HomeActivity t26}
+-rw-r--r-- 1 runner runner 478459 Jan  2 16:44 t.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 707 ms
+Starting: Intent { cmp=io.github.jkusa87art.launcher/.HomeActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.jkusa87art.launcher/.HomeActivity
+TotalTime: 1711
+WaitTime: 1721
+Complete
+--- drugi, zimny start
+LaunchState: COLD
+TotalTime: 677
+OK   ekran główny działa
+procesor w spoczynku: 40 setnych sekundy w 20 s
+  Native Heap    22653    22632        0       35    23700    38820    24574     2861
+        TOTAL    32197    26984       36      260   123968    43420    26874     5161
+           Java Heap:     2304                          16152
+         Native Heap:    22632                          23700
+            Graphics:        0                              0
+           TOTAL PSS:    32197            TOTAL RSS:   123968       TOTAL SWAP PSS:      260
+--- przycisk Home przez usługę ułatwień dostępu
+bez usługi:     mResumedActivity: ActivityRecord{f61cd03 u0 com.google.android.tvlauncher/.MainActivity t4}
+ustawienia:     mResumedActivity: ActivityRecord{872d8a8 u0 com.android.tv.settings/.MainSettings t29}
+OK   Home otwiera launcher (usługa)
+fabryczny: com.google.android.tvlauncher/.MainActivity
+OK   fabryczny ekran zastąpiony launcherem
+--- przycisk Home jako ekran domyślny
+Success
+Warning: Activity not started, its current task has been brought to the front
+INFO ten telewizor nie pozwala zmienić domyślnego:     mResumedActivity: ActivityRecord{f61cd03 u0 com.google.android.tvlauncher/.MainActivity t4}
+OK   bez awarii
+01-02 16:56:33.865  8163  8192 I Launcher: tapety: 16 pasuje
+01-02 16:57:02.760  8163  8190 I Launcher: aktualizacja: suma zgodna, 478459 B
+01-02 16:57:18.247  8979  9000 I Launcher: aktualizacja: najnowsza 0.8.1, jest 0.9.0
+01-02 16:57:18.929  8979  9001 I Launcher: tapety: 24 propozycji
+01-02 16:57:19.509  8979  9001 I Launcher: tapety: 12 pasuje
