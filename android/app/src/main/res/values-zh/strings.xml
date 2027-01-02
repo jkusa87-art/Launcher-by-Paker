@@ -39,6 +39,7 @@
     <string name="backup_none">未找到副本。请在电视上用文件管理器打开 .json 文件。</string>
     <string name="backup_bad">这不是此启动器的设置副本。</string>
     <string name="load">载入</string>
+    <string name="site">程序网站</string>
     <string name="language">语言</string>
     <string name="language_system">系统语言</string>
     <string name="on">开</string>

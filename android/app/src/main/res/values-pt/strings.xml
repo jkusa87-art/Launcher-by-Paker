@@ -39,6 +39,7 @@
     <string name="backup_none">Nenhuma cópia encontrada. Abra o arquivo .json com um gerenciador de arquivos na TV.</string>
     <string name="backup_bad">Isto não é uma cópia das configurações deste launcher.</string>
     <string name="load">Carregar</string>
+    <string name="site">Site do programa</string>
     <string name="language">Idioma</string>
     <string name="language_system">Idioma do sistema</string>
     <string name="on">ativado</string>

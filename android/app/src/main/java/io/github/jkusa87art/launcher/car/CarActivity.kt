@@ -184,7 +184,7 @@ class CarActivity : Base() {
             gravity = Gravity.CENTER; background = plate(plateColor(0x90), 18)
             addView(ImageView(this@CarActivity).apply { setImageResource(R.drawable.i_gear); imageTintList = ColorStateList.valueOf(Color.WHITE) }, box(u(26), u(26), end = 10))
             addView(text(getString(R.string.c_settings), 19))
-            setOnClickListener { settings() }
+            setOnClickListener { quick(false) { settings() } }
         }, box(MATCH_PARENT, u(60), top = 12))
         if (Tabs.on(this)) root.addView(Tabs.bar(this, true, pick = { Tabs.tap(this, it) }, hold = { Tabs.edit(this, it) { build() } }, add = { Tabs.add(this, apps.map { it.key to it.label }) { build() } }), box(WRAP_CONTENT, MATCH_PARENT, end = 16))
         root.addView(side, box(u(250), MATCH_PARENT, end = 22))
@@ -394,7 +394,6 @@ class CarActivity : Base() {
         l += lookRows()
         val walls4 = listOf(0 to R.string.wall_photos, 1 to R.string.wall_drawn, 4 to R.string.wall_theme)
         l += "${getString(R.string.wallpaper)}: ${getString((walls4.firstOrNull { it.first == prefs.wall } ?: walls4[2]).second)}" to { ask(getString(R.string.wallpaper), walls4.map { getString(it.second) }) { i -> prefs.wall = walls4[i].first; walls.changed() } }
-        l += getString(R.string.c_language) to { language() }
         l += getString(R.string.c_up_check) to { update.check(true) }
         l += getString(R.string.c_feedback) to { go { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://pakersoft.com/feedback/index.html#app=launcher&version=${BuildConfig.VERSION_NAME}&platform=android&lang=${if (resources.configuration.locales[0].language == "pl") "pl" else "en"}"))) } }
         ask("${getString(R.string.app_name)} ${BuildConfig.VERSION_NAME}", l.map { it.first }) { l[it].second() }
@@ -405,10 +404,5 @@ class CarActivity : Base() {
         box = Win(this).setMessage(R.string.c_overlay).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
             Tabs.permit(this)
         }.setOnDismissListener { if (it === box) box = null }.show()
-    }
-
-    private fun language() {
-        val k = "en pl de fr es it pt nl cs sk uk ru tr zh".split(' ')
-        ask(getString(R.string.c_language), listOf(getString(R.string.c_language_system)) + k.map { c -> Locale(c).let { it.getDisplayLanguage(it).replaceFirstChar(Char::uppercase) } }) { i -> prefs.lang = if (i == 0) null else k[i - 1]; restart() }
     }
 }

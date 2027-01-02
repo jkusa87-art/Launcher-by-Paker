@@ -39,6 +39,7 @@
     <string name="backup_none">Geen kopie gevonden. Open het .json-bestand met een bestandsbeheerder op de tv.</string>
     <string name="backup_bad">Dit is geen kopie van de instellingen van deze launcher.</string>
     <string name="load">Laden</string>
+    <string name="site">Website van het programma</string>
     <string name="language">Taal</string>
     <string name="language_system">Systeemtaal</string>
     <string name="on">aan</string>

@@ -39,6 +39,7 @@
     <string name="backup_none">Kopie nenalezena. Otevřete soubor .json ve správci souborů na televizi.</string>
     <string name="backup_bad">Toto není kopie nastavení tohoto launcheru.</string>
     <string name="load">Načíst</string>
+    <string name="site">Web programu</string>
     <string name="language">Jazyk</string>
     <string name="language_system">Jazyk systému</string>
     <string name="on">zapnuto</string>

@@ -39,6 +39,7 @@
     <string name="backup_none">Nie znaleziono kopii. Otwórz plik .json w menedżerze plików na telewizorze.</string>
     <string name="backup_bad">To nie jest kopia ustawień tego launchera.</string>
     <string name="load">Wczytaj</string>
+    <string name="site">Strona programu</string>
     <string name="language">Język</string>
     <string name="language_system">Język systemu</string>
     <string name="on">włączone</string>

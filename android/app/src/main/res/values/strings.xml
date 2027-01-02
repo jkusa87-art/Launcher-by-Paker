@@ -39,6 +39,7 @@
     <string name="backup_none">No copy found. Open the .json file with a file manager on this TV.</string>
     <string name="backup_bad">This is not a copy of this launcher’s settings.</string>
     <string name="load">Load</string>
+    <string name="site">Program website</string>
     <string name="language">Language</string>
     <string name="language_system">System language</string>
     <string name="on">on</string>

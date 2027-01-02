@@ -39,6 +39,7 @@
     <string name="backup_none">Копия не найдена. Откройте файл .json в файловом менеджере на телевизоре.</string>
     <string name="backup_bad">Это не копия настроек этого лаунчера.</string>
     <string name="load">Загрузить</string>
+    <string name="site">Сайт программы</string>
     <string name="language">Язык</string>
     <string name="language_system">Язык системы</string>
     <string name="on">включено</string>

@@ -54,9 +54,21 @@ abstract class Base : Activity() {
         if (Device.all) l += "${getString(R.string.kind)}: ${getString(KINDS[Device.kind(this).ordinal])}" to { kindMenu() }
         return l
     }
+    /** Wspólne menu Paker: wygląd (gdy ekran ma jasny i ciemny), język, ustawienia launchera, instrukcja i strona. */
+    fun quick(modes: Boolean, program: () -> Unit) {
+        val l = Locale.getDefault().language
+        PakerSettings(this, Look.dark, l, Look.tile to Look.accent).show(getString(R.string.app_name), getString(android.R.string.cancel),
+            if (modes) listOf(R.string.m_system, R.string.m_light, R.string.m_dark).map(::getString) else emptyList(), if (modes) prefs.mode else 0, getString(R.string.language), getString(R.string.language_system),
+            LANGS.map { c -> c to Locale(c).let { x -> x.getDisplayLanguage(x).replaceFirstChar { it.titlecase(x) } } }, prefs.lang,
+            listOf(getString(R.string.launcher_settings) to program, PakerSettings.guide(this, "launcher", l, Look.dark), getString(R.string.site) to { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://pakersoft.com/?app=launcher"))) }; Unit }),
+            onTheme = { prefs.mode = it; restart() }, onLanguage = { prefs.lang = it; restart() })
+    }
     fun kindMenu() = pick(R.string.kind, KINDS.map(::getString), Device.kind(this).ordinal) { Device.save(this, Kind.entries[it]); restart() }
 
-    companion object { val KINDS = listOf(R.string.k_tv, R.string.k_car, R.string.k_phone) }
+    companion object {
+        val LANGS = listOf("pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh")
+        val KINDS = listOf(R.string.k_tv, R.string.k_car, R.string.k_phone)
+    }
 }
 
 /** Okienko w kolorach motywu. */

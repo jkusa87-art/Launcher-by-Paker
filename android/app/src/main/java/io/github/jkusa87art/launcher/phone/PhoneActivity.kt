@@ -584,14 +584,13 @@ class PhoneActivity : Base() {
 
     private fun section(b: LinearLayout, t: Int) = b.addView(text(getString(t), 14).apply { typeface = Typeface.DEFAULT_BOLD }, at(MATCH_PARENT, WRAP_CONTENT, top = 18))
     private fun button(t: String, on: Boolean, f: () -> Unit) = text(t, 14, if (on) Look.onAccent else Look.ink, 2).apply { gravity = Gravity.CENTER; setPadding(px(6), px(4), px(6), px(4)); minimumHeight = px(42); background = touch(plate(if (on) Look.accent else card, 12 * d), 12 * d); isFocusable = true; setOnClickListener { f() } }
-    private fun choice(b: LinearLayout, l: List<String>, now: Int, pick: (Int) -> Unit) = b.addView(LinearLayout(this).apply { l.forEachIndexed { i, t -> addView(button(t, i == now) { pick(i) }, at(0, MATCH_PARENT, 1f, end = if (i < l.size - 1) 8 else 0)) } }, at(MATCH_PARENT, px(44), top = 8))
     private fun row(b: LinearLayout, t: String, v: String = "", f: () -> Unit) = b.addView(LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(px(14), px(8), px(14), px(8)); minimumHeight = px(48); background = touch(plate(card, 12 * d), 12 * d); isFocusable = true; addView(text(t, 15, Look.ink, 2), at(0, WRAP_CONTENT, 1f, end = 10)); if (v.isNotEmpty()) addView(text(v, 14, Look.accent, 2).apply { gravity = Gravity.END }, at(WRAP_CONTENT, WRAP_CONTENT)); setOnClickListener { f() } }, at(MATCH_PARENT, WRAP_CONTENT, top = 6))
     private fun onOff(v: Boolean) = getString(if (v) R.string.on else R.string.off)
 
     /** Po zmianie wyglądu ekran powstaje od nowa, a ustawienia zostają otwarte. */
     private fun redo() { again3 = true; restart() }
 
-    private fun settings() = Pin.guard(this) { showSettings() }
+    private fun settings() = Pin.guard(this) { quick(true) { showSettings() } }
     private fun showSettings() {
         closeAll()
         val b = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(14), px(14), px(14), px(20)) }
@@ -600,7 +599,6 @@ class PhoneActivity : Base() {
             addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; addView(text(getString(R.string.app_name), 20).apply { typeface = Typeface.DEFAULT_BOLD }); addView(text("${BuildConfig.VERSION_NAME} · pakersoft.com", 12, Look.dim), at(WRAP_CONTENT, WRAP_CONTENT, top = 3)) }, at(0, WRAP_CONTENT, 1f))
             addView(image(R.drawable.i_close).apply { setPadding(px(10), px(10), px(10), px(10)); background = touch(null, 22 * d); contentDescription = getString(android.R.string.cancel); setOnClickListener { closeAll() } }, at(px(44), px(44)))
         }, at(MATCH_PARENT, WRAP_CONTENT))
-        section(b, R.string.mode); choice(b, listOf(R.string.m_system, R.string.m_light, R.string.m_dark).map(::getString), prefs.mode) { prefs.mode = it; redo() }
         section(b, R.string.theme)
         b.addView(Grid(this, 3, px(8), .62f).apply {
             for (i in 0..5) addView(FrameLayout(context).apply {
@@ -632,7 +630,6 @@ class PhoneActivity : Base() {
         section(b, R.string.launcher_settings)
         if (!HomeActivity.isHome(this)) row(b, getString(R.string.p_home_set)) { if (!askHome(1)) say(getString(R.string.c_fail)) }
         row(b, getString(R.string.kind), getString(R.string.k_phone)) { kindMenu() }
-        row(b, getString(R.string.language), prefs.lang?.let { Locale(it).getDisplayLanguage(Locale(it)) } ?: getString(R.string.language_system)) { language { redo() } }
         row(b, getString(R.string.backup_save)) { Backup.save(this, prefs) }
         row(b, getString(R.string.backup_load)) { Backup.load(this, prefs) { restart() } }
         row(b, getString(R.string.reset)) { Win(this).setMessage(R.string.reset_ask).setPositiveButton(R.string.reset) { _, _ -> prefs.resetLayout(); prefs.home = null; prefs.dock = null; closeAll(); load() }.setNegativeButton(android.R.string.cancel, null).show() }

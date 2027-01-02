@@ -39,6 +39,7 @@
     <string name="backup_none">Kópia sa nenašla. Otvorte súbor .json v správcovi súborov na televízore.</string>
     <string name="backup_bad">Toto nie je kópia nastavení tohto launchera.</string>
     <string name="load">Načítať</string>
+    <string name="site">Web programu</string>
     <string name="language">Jazyk</string>
     <string name="language_system">Jazyk systému</string>
     <string name="on">zapnuté</string>

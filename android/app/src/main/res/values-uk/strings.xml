@@ -39,6 +39,7 @@
     <string name="backup_none">Копію не знайдено. Відкрийте файл .json у файловому менеджері на телевізорі.</string>
     <string name="backup_bad">Це не копія налаштувань цього лаунчера.</string>
     <string name="load">Завантажити</string>
+    <string name="site">Сайт програми</string>
     <string name="language">Мова</string>
     <string name="language_system">Мова системи</string>
     <string name="on">увімкнено</string>

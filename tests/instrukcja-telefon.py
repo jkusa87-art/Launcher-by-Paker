@@ -70,7 +70,7 @@ class Lang:
         self.start("PHONE"); f = next(n["b"] for n in nodes() if n["d"] == "Paker" or n["t"] == "Paker"); self.shot("p-fold1", f); tap(f); self.shot("p-fold2"); back()
         W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm", "size"))[-1]); y = self.find("p_menu")[1] - 260; empty = [W // 2 - 90, y - 60, W // 2 + 90, y + 60]
         self.shot("p-wid1", empty); hold(empty); self.shot("p-wid2", self.find("p_widget"))
-        self.start("PHONE"); g = self.find("launcher_settings"); self.shot("p-look1", g); tap(g); o = self.find("sk_3"); self.shot("p-look2", o); tap(o); time.sleep(3); self.shot("p-look3"); back(); time.sleep(1); self.shot("p-look4")
+        self.start("PHONE"); g = self.find("launcher_settings"); self.shot("p-look1", g); tap(g); tap(self.find("launcher_settings")); o = self.find("sk_3"); self.shot("p-look2", o); tap(o); time.sleep(3); self.shot("p-look3"); back(); time.sleep(1); self.shot("p-look4")
         self.start("PHONE"); self.tabs("p-")
     def tabs(self, p):
         """Nowa zakładka: plus, pierwsza aplikacja, druga obok, gotowa."""

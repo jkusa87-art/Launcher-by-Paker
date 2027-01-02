@@ -39,6 +39,7 @@
     <string name="backup_none">Kopya bulunamadı. .json dosyasını TV’deki bir dosya yöneticisiyle açın.</string>
     <string name="backup_bad">Bu, bu launcher’ın ayar kopyası değil.</string>
     <string name="load">Yükle</string>
+    <string name="site">Program web sitesi</string>
     <string name="language">Dil</string>
     <string name="language_system">Sistem dili</string>
     <string name="on">açık</string>

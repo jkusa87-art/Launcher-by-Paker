@@ -35,13 +35,13 @@ PY
 go(){ adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true "$@" > /dev/null; sleep 4; }
 go; t "HDMI 1" dlugo; shot 10-menu-wejscia; t "Nazwa"; shot 11-nazwy; t "Dekoder"; sleep 1; has "Dekoder, HDMI 1" || has "Dekoder" && ok "nazwa wejścia" || no "nazwa wejścia"
 t "YouTube" dlugo; t "Uruchamiaj po włączeniu telewizora"; adb shell am force-stop com.google.android.youtube.tv
-t "Ustawienia launchera"; shot 12-ustawienia; key 20 20 20 20 20 20 20 20 20 20 20; t "Blokada PIN*"; shot 13-pin-opis; t "Ustaw PIN"; key 9 10 11 12; sleep 1; key 9 10 11 12; sleep 2
+t "Ustawienia launchera"; shot 12a-menu; t "Język"; shot 12b-jezyki; jest "Deutsch" && ok "języki w menu ustawień" || no "języki w menu ustawień"; t "Ustawienia launchera"; shot 12-ustawienia; key 20 20 20 20 20 20 20 20 20 20 20; t "Blokada PIN*"; shot 13-pin-opis; t "Ustaw PIN"; key 9 10 11 12; sleep 1; key 9 10 11 12; sleep 2
 t "Play Store" dlugo; shot 14-pin; key 9 10 11 11; sleep 1; has "Zły PIN" && ok "zły PIN odrzucony" || no "zły PIN"; key 9 10 11 12; sleep 1; t "Zablokuj PIN-em"; sleep 2; shot 15-klodka
 t "Play Store"; sleep 2; has "Podaj PIN" && ok "zablokowana aplikacja pyta o PIN" || no "blokada aplikacji"; key KEYCODE_BACK
 adb shell am start -n $P/.HomeActivity --ez woke true > /dev/null; sleep 6; echo "po wybudzeniu: $(top)"; adb shell dumpsys activity activities | grep -q "com.google.android.youtube.tv" && ok "uruchamianie po włączeniu" || no "uruchamianie po włączeniu"
 adb shell am force-stop com.google.android.youtube.tv
-go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 18); do key KEYCODE_DPAD_DOWN; done; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; for i in $(seq 19); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
-adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; sleep 1
+go; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Ustawienia launchera"; for i in $(seq 18); do key KEYCODE_DPAD_DOWN; done; t "Zapisz kopię ustawień"; sleep 2; t "Dekoder" dlugo; key 9 10 11 12; sleep 1; t "Nazwa"; t "Nazwa z telewizora"; sleep 2; t "Ustawienia launchera"; key 9 10 11 12; sleep 1; t "Ustawienia launchera"; for i in $(seq 19); do key KEYCODE_DPAD_DOWN; done; t "Wczytaj kopię ustawień"; t "Wczytaj"; sleep 4; adb shell am force-stop $P; go; has "Dekoder" && ok "kopia wczytana z pamięci" || no "kopia z pamięci"; adb shell ls -la "/sdcard/Download/Paker/Launcher\ TV/"; adb shell cat "/sdcard/Download/Paker/Launcher\ TV/Launcher-TV-kopia.json"
+adb shell pm clear $P > /dev/null; adb shell am start -W -n $P/.HomeActivity --ez demo true > /dev/null; sleep 4; key KEYCODE_BACK; t "Launcher settings"; t "Launcher settings"; sleep 1
 shot 16-bez-kopii
 
 echo "--- kopia otwarta z menedżera plików"; id=$(adb shell content query --uri content://media/external/downloads --projection _id:_display_name | grep Launcher-TV | sed 's/.*_id=\([0-9]*\).*/\1/' | tail -1)
@@ -52,15 +52,15 @@ adb shell content query --uri content://android.media.tv/watch_next_program 2>&1
 adb shell am force-stop $P; jez pl '<boolean name="next" value="true" />'; go; has "Film" && ok "kontynuuj oglądanie: widać tytuł innej aplikacji" || echo "INFO kontynuuj oglądanie: tytuł niewidoczny"; shot 18-kontynuuj; adb logcat -d -s Launcher | tail -4
 echo "--- przezroczystość kafelków"
 adb shell am force-stop $P; jez pl; for r in Radio-by-Paker/Radio IPTV-by-Paker/IPTV; do curl -fsSL -o b.apk https://github.com/jkusa87-art/${r%/*}/releases/latest/download/${r#*/}-Android.apk && adb install -r b.apk | tail -1; done # banery z ciemnym tłem
-go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 60%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
+go; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 22-szklo-40; t "Ustawienia launchera"; t "Ustawienia launchera"; t "Przezroczystość kafelków*"; key 22 22 22; sleep 1; shot 23-suwak; has "Przezroczystość kafelków: 60%" && ok "suwak przezroczystości" || no "suwak przezroczystości"
 key 22 22 22; sleep 1; shot 24-szklo-100; key 21 21 21 21 21 21 21 21 21 21; sleep 1; shot 25-szklo-0; key 22 22 22 22 KEYCODE_DPAD_CENTER; sleep 1; has "Przezroczystość kafelków" && no "OK nie zamyka suwaka" || ok "OK zamyka suwak"
-t "Ustawienia launchera"; has "Przezroczystość kafelków: 40%" && ok "przezroczystość zapamiętana" || no "przezroczystość niezapamiętana"; key KEYCODE_BACK
+t "Ustawienia launchera"; t "Ustawienia launchera"; has "Przezroczystość kafelków: 40%" && ok "przezroczystość zapamiętana" || no "przezroczystość niezapamiętana"; key KEYCODE_BACK
 echo "--- 0.4: matowe szkło, kafelki, pogoda, powitanie"
 curl -s -A "$UA" "https://pl.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&generator=prefixsearch&gpslimit=5&redirects=1&prop=coordinates%7Cdescription&coprop=type%7Cglobe&colimit=20&gpssearch=Krasocin" | head -c 700; echo
 adb shell am force-stop $P; jez pl '<int name="glass" value="80" />'; go; shot 30-szklo-80
-t "Ustawienia launchera"; t "Matowe szkło*"; sleep 1; shot 31-bez-szkla; t "Ustawienia launchera"; has "Matowe szkło: wyłączone" && ok "wyłączenie szkła" || no "wyłączenie szkła"; t "Matowe szkło*"; sleep 1
-t "Ustawienia launchera"; t "Kafelki aplikacji*"; t "ikona i nazwa"; sleep 3; shot 32-ikony
-t "Ustawienia launchera"; key 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20; t "Pogoda*"; sleep 1; shot 33-miasto; adb shell input text Krasocin; sleep 1; key 66; sleep 5; shot 34-wyniki; t "Krasocin*" || no "wyszukiwanie miasta"; sleep 6
+t "Ustawienia launchera"; t "Ustawienia launchera"; t "Matowe szkło*"; sleep 1; shot 31-bez-szkla; t "Ustawienia launchera"; t "Ustawienia launchera"; has "Matowe szkło: wyłączone" && ok "wyłączenie szkła" || no "wyłączenie szkła"; t "Matowe szkło*"; sleep 1
+t "Ustawienia launchera"; t "Ustawienia launchera"; t "Kafelki aplikacji*"; t "ikona i nazwa"; sleep 3; shot 32-ikony
+t "Ustawienia launchera"; t "Ustawienia launchera"; key 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20; t "Pogoda*"; sleep 1; shot 33-miasto; adb shell input text Krasocin; sleep 1; key 66; sleep 5; shot 34-wyniki; t "Krasocin*" || no "wyszukiwanie miasta"; sleep 6
 adb logcat -d -s Launcher | grep -q "pogoda: [-0-9]" && ok "pogoda" || no "pogoda: $(adb logcat -d -s Launcher | grep -E 'pogoda|miasto' | tail -2)"; shot 35-pogoda
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1.5; shot 36-powitanie; sleep 5; shot 37-po-powitaniu
 adb shell am force-stop $P; adb shell am start -W -n $P/.HomeActivity --ez demo true --ez hello true > /dev/null; sleep 1; key 20; sleep 1; has "Pogoda" ; shot 38-powitanie-przerwane
@@ -77,7 +77,7 @@ key 21; key 20 20 20 20; key 23; sleep 1; shot 51-nowa-zakladka; has "Aplikacja 
 echo "--- wybudzenie po minucie"; key 3; adb shell am start -W -n $P/.HomeActivity > /dev/null; sleep 1; adb logcat -c; key 223; sleep 45; key 224; sleep 2; shot 40-wybudzenie; adb logcat -d -s Launcher | grep -q powitanie && ok "powitanie po wybudzeniu" || no "powitanie po wybudzeniu: $(top)"; sleep 5; shot 41-po-wybudzeniu
 echo "--- bezczynność i telefon"
 go --ez idle true; sleep 7; shot 19-bezczynnosc; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 20-powrot
-t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; t "Motyw*"; shot 21-motywy; t "Ocean"; sleep 4; shot 21b-ocean; t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; jest "Motyw: Ocean" && ok "motyw" || no "motyw"; key KEYCODE_BACK
+t "Ustawienia launchera"; t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; t "Motyw*"; shot 21-motywy; t "Ocean"; sleep 4; shot 21b-ocean; t "Ustawienia launchera"; t "Ustawienia launchera"; for i in 1 2 3; do key 20; done; jest "Motyw: Ocean" && ok "motyw" || no "motyw"; key KEYCODE_BACK
 adb logcat -d | grep -A14 'FATAL EXCEPTION' | grep -A14 $P && no "awaria (debug)"
 echo "--- plik wydania (zmniejszony przez R8)"
 adb uninstall $P > /dev/null

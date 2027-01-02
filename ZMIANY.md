@@ -1,8 +1,8 @@
-## Zakładki także na telewizorze
+## Nowe, mniejsze menu ustawień
 
-- **Telewizor**: po lewej stronie jest pulpit i zakładki z aplikacjami. Wejdź na nie pilotem, w lewo z pierwszego kafelka. Plus dodaje zakładkę, przytrzymanie OK albo Menu zmienia kolor i kolejność albo ją usuwa. Można je wyłączyć w ustawieniach launchera
-- Blokada PIN działa też w zakładkach
-- Samochód i telefon: zaznaczona zakładka jest wyraźna także przy sterowaniu pokrętłem albo klawiaturą
+- **Ustawienia launchera** otwierają najpierw krótkie menu, takie jak w innych programach Paker: język, ustawienia launchera, instrukcja i strona programu. Język jest domyślnie systemowy, a lista rozwija się po dotknięciu
+- **Telefon**: w tym samym menu jeden przycisk zmienia wygląd: automatyczny, jasny albo ciemny
+- Menu ma kolory wybranego motywu, a na telewizorze działa z pilotem
 
 Układ i ustawienia zostają. Wersja testowa: sprawdzona na emulatorach.
 

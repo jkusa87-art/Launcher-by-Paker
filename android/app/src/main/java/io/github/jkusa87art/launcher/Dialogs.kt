@@ -89,12 +89,6 @@ object Dialogs {
         w.show(); bar.requestFocus()
     }
 
-    private fun language(a: HomeActivity) {
-        val codes = listOf(null, "pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh")
-        val names = codes.map { c -> if (c == null) a.getString(R.string.language_system) else java.util.Locale(c).let { l -> l.getDisplayLanguage(l).replaceFirstChar { it.titlecase(l) } } }
-        choose(a, R.string.language, names, codes.indexOf(a.prefs.lang)) { a.prefs.lang = codes[it]; a.restart() }
-    }
-
     /** Miasto wpisuje się klawiaturą telewizora, a potem wybiera z listy, bo nazwy się powtarzają. */
     private fun city(a: HomeActivity) {
         val m = a.px(24)
@@ -117,7 +111,9 @@ object Dialogs {
         w.show(); edit.requestFocus()
     }
 
-    fun settings(a: HomeActivity) {
+    fun settings(a: HomeActivity) = a.quick(false) { program(a) }
+
+    private fun program(a: HomeActivity) {
         val p = a.prefs
         val modes = listOf(a.getString(R.string.wall_photos), a.getString(R.string.wall_drawn), a.getString(R.string.wall_black), a.getString(R.string.wall_own), a.getString(R.string.wall_theme))
         val sizes = listOf(120, 144, 176)
@@ -157,7 +153,6 @@ object Dialogs {
         l += a.getString(R.string.home_button) to { homeButton(a) }
         l += a.getString(R.string.backup_save) to { Backup.save(a, p) }
         l += a.getString(R.string.backup_load) to { Backup.load(a, p) { a.restart() } }
-        l += a.getString(R.string.language) to { language(a) }
         l += a.getString(R.string.feedback) to {
             val u = "https://pakersoft.com/feedback/index.html#app=launcher&version=${BuildConfig.VERSION_NAME}&platform=Android&lang=${if (java.util.Locale.getDefault().language == "pl") "pl" else "en"}"
             try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) } catch (e: Exception) { android.widget.Toast.makeText(a, "pakersoft@gmail.com", android.widget.Toast.LENGTH_LONG).show() }
