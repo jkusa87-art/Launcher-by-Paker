@@ -17,10 +17,13 @@ home(){ adb shell am start -W -n $P/.HomeActivity "$@" > /dev/null; }
 # strona: położenie widocznego okna aplikacji
 side(){ adb shell dumpsys activity activities > d.txt; python3 - "$1" <<'PY'
 import re,sys
-t=open('d.txt',encoding='utf8',errors='replace').read(); p=sys.argv[1]; out='brak'
+t=open('d.txt',encoding='utf8',errors='replace').read(); p=sys.argv[1]; out='brak'; half=None
 for b in re.split(r'\n\s+\* Task\{',t)[1:]:
     h=b.split('\n',1)[0]
+    box=next((q for q in (tuple(map(int,z)) for z in re.findall(r'(?:mBounds=Rect\(|bounds=\[)(-?\d+), ?(-?\d+)(?: - |\]\[)(-?\d+), ?(-?\d+)',b)) if q[2]>q[0]),None)
+    if 'multi-window' in h and ' A=' not in h: half=box  # połowa ekranu; zadania w środku nie zawsze mają własny rozmiar
     if ':'+p+' ' not in h or 'visible=true' not in h: continue
+    if 'multi-window' in h and (box or half): x=(box or half)[0]; out='lewa' if x<300 else 'prawa'; break
     m=re.search(r'mode=([\w-]+)',h); r=re.search(r'mBounds=Rect\((-?\d+), (-?\d+) - (-?\d+), (-?\d+)\)',b) or re.search(r'bounds=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]',b)
     if r:
         x,y,X,Y=map(int,r.groups()); out='pełny' if X-x>1500 or X-x==0 else ('lewa' if x<300 else 'prawa'); break

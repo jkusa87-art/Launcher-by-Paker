@@ -29,9 +29,29 @@ object Split {
     private var pair: Pair2? = null
     private val lefts = HashSet<String>(); private val rights = HashSet<String>()
     internal val kept get() = pair != null
-    internal fun keep(p: Pair2) { pair = p; lefts.clear(); rights.clear(); lefts += p.left; rights += p.right }
+    internal fun keep(p: Pair2) { pair = p; lefts.clear(); rights.clear(); lefts += p.left; rights += p.right; watch(p) }
     /** Koniec podziału: puste okna nie mogą po nim zostać. */
-    fun drop(): Boolean { val had = pair != null; pair = null; if (had) { SideActivity.close(); SplitActivity.close() }; return had }
+    fun drop(): Boolean { val had = pair != null; pair = null; mending = false; if (had) { SideActivity.close(); SplitActivity.close() }; return had }
+
+    /** Trwa dokładanie aplikacji do pustej połowy: wyjście naszego okna na wierzch nie kończy wtedy podziału. */
+    internal var mending = false; private set
+    /** Próba: lewa aplikacja celowo nie jest otwierana (tylko wersja debug, sposób 9). */
+    internal var hole = false
+    private val eye = Handler(Looper.getMainLooper())
+    /** Android czasem nie wpuszcza aplikacji do podziału i zostaje nasze puste, czarne okno. Okno, nad którym coś jest, nie jest wznowione, więc widać, której strony brakuje. */
+    private fun watch(p: Pair2, n: Int = 0) {
+        if (n == 0) { eye.removeCallbacksAndMessages(null); mending = false }
+        eye.postDelayed({
+            val l = SplitActivity.get(); val r = SideActivity.get()
+            if (pair != p || l == null || r == null || !l.isInMultiWindowMode) return@postDelayed
+            if (!l.bare && !r.bare) { mending = false; return@postDelayed }
+            Log.i("CarLauncher", "pusta połowa: ${if (l.bare) "lewa" else "prawa"}, próba ${n + 1}")
+            if (n >= 3) { drop(); return@postDelayed }
+            mending = true
+            runCatching { if (l.bare) l.startActivity(app(p.left)); if (r.bare) r.startActivity(app(p.right)) }.onFailure { Log.w("CarLauncher", "pusta połowa: $it") }
+            watch(p, n + 1)
+        }, longArrayOf(1800, 2500, 4000, 7000)[n])
+    }
 
     /** Następna para w tym samym podziale. false: trzeba ułożyć go od nowa. */
     fun swap(c: Context, p: Pair2, way: Int, again: () -> Unit): Boolean {
@@ -41,7 +61,7 @@ object Split {
         // aplikację, która już leży w tej połowie, wyciąga na wierzch tylko prośba spoza podziału; nowa trafia do połowy okna, które ją otwiera
         fun put(from: Activity, key: String, here: Set<String>) { if (key in here) c.applicationContext.startActivity(app(key)) else from.startActivity(app(key)) }
         if (runCatching { if (p.right != old.right) put(r, p.right, rights); if (p.left != old.left) put(l, p.left, lefts) }.onFailure { Log.w("CarLauncher", "podmiana: $it") }.isFailure) return false
-        pair = p; lefts += p.left; rights += p.right
+        pair = p; lefts += p.left; rights += p.right; watch(p)
         ui.removeCallbacksAndMessages(null)
         ui.postDelayed({ if (pair == p && SideActivity.get()?.isInMultiWindowMode != true) { Log.i("CarLauncher", "podmiana bez podziału"); drop(); again() } }, 1500)
         return true
@@ -50,9 +70,9 @@ object Split {
     fun open(c: Context, p: Pair2, way: Int) {
         if (drop()) { ui.removeCallbacksAndMessages(null); ui.postDelayed({ runCatching { open(c, p, way) }.onFailure { Log.w("CarLauncher", "zestaw: $it") } }, 250); return }
         Log.i("CarLauncher", "zestaw $p, sposób $way")
-        ui.removeCallbacksAndMessages(null)
+        ui.removeCallbacksAndMessages(null); hole = way == 9 && c.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
         when (way) {
-            1 -> c.startActivity(blank(c, p, 1))
+            1, 9 -> c.startActivity(blank(c, p, 1))
             2 -> c.startActivities(arrayOf(app(p.left), beside(p.right)))
             else -> { c.startActivity(app(p.left)); ui.postDelayed({ runCatching { c.startActivity(beside(p.right)) }.onFailure { Log.w("CarLauncher", "druga strona: $it") } }, 1200) }
         }
@@ -72,8 +92,11 @@ class SplitActivity : Activity() {
         window.decorView.postDelayed({ if (!Split.kept) finish() }, 8000)
     }
     /** Wyszło na wierzch, czyli aplikacja nad nim została zamknięta: podział nie ma już sensu. */
-    override fun onResume() { super.onResume(); if (Split.kept && get() === this) Split.drop() }
-    override fun onRestart() { super.onRestart(); if (Split.kept && get() === this) Split.drop() }
+    override fun onResume() { super.onResume(); bare = true; if (Split.kept && !Split.mending && get() === this) Split.drop() }
+    override fun onRestart() { super.onRestart(); if (Split.kept && !Split.mending && get() === this) Split.drop() }
+    /** Jest na wierzchu swojej połowy, czyli nie ma nad nim żadnej aplikacji, nawet małego okna. */
+    var bare = false; private set
+    override fun onPause() { bare = false; super.onPause() }
     companion object { private var now: WeakReference<SplitActivity>? = null; fun get() = now?.get(); fun close() { get()?.finish(); now = null } }
 }
 
@@ -87,14 +110,16 @@ class SideActivity : Activity() {
     private var step = 0
 
     override fun onResume() {
-        super.onResume()
-        if (step == 3 && Split.kept && get() === this) Split.drop()
+        super.onResume(); bare = true
+        if (step == 3 && Split.kept && !Split.mending && get() === this) Split.drop()
         if (step > 0) return
         step = 1; now = WeakReference(this)
         ui.postDelayed({ if (!isInMultiWindowMode) Log.i("CarLauncher", "bez podziału"); left() }, if (isInMultiWindowMode) 450 else 2000)
     }
     /** Aplikacja nad tym oknem została zamknięta. Android nie zawsze je wtedy wznawia, ale zawsze pokazuje. */
-    override fun onRestart() { super.onRestart(); if (step == 3 && Split.kept && get() === this) Split.drop() }
+    override fun onRestart() { super.onRestart(); if (step == 3 && Split.kept && !Split.mending && get() === this) Split.drop() }
+    var bare = false; private set
+    override fun onPause() { bare = false; super.onPause() }
     @Deprecated("Deprecated in Java")
     override fun onMultiWindowModeChanged(on: Boolean) { @Suppress("DEPRECATION") super.onMultiWindowModeChanged(on); if (on && step == 1) ui.postDelayed({ left() }, 450) }
 
@@ -103,7 +128,7 @@ class SideActivity : Activity() {
         if (step != 1) return
         step = 2; ui.removeCallbacksAndMessages(null); Log.i("CarLauncher", "w podziale: $isInMultiWindowMode")
         val p = Pair2.of(intent.getStringExtra("set")) ?: return finish()
-        go(this, p.left)
+        if (Split.hole) Split.hole = false else go(this, p.left)
         ui.postDelayed({
             go(SplitActivity.get() ?: this, p.right)
             ui.postDelayed({ end(p) }, 1200)
